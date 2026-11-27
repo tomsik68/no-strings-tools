@@ -930,6 +930,12 @@
     "description": "Speak and let your browser transcribe it to text. Works in most browsers on most devices."
   },
   {
+    "id": "speed-distance-time",
+    "title": "Speed, Distance & Time",
+    "emoji": "🚗",
+    "description": "Enter any two of speed, distance and time to get the third, plus pace. Metric and imperial units; time as minutes or h:mm:ss."
+  },
+  {
     "id": "speed-reader",
     "title": "Speed Reader",
     "emoji": "👁️",

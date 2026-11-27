@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Speed, Distance &amp; Time Calculator | nostrings.tools</title>
+  <meta name="description" content="Enter any two of speed, distance and time to get the third, plus pace. Metric and imperial units; time as minutes or h:mm:ss." />
+  <link rel="canonical" href="https://nostrings.tools/speed-distance-time/" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+  <meta property="og:title" content="Speed, Distance &amp; Time Calculator — Free, Offline | nostrings.tools" />
+  <meta property="og:description" content="Enter any two of speed, distance and time to get the third, plus pace. Metric and imperial units; time as minutes or h:mm:ss." />
+  <meta property="og:url" content="https://nostrings.tools/speed-distance-time/" />
+  <meta property="og:image" content="https://nostrings.tools/og-image.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="No Strings Tools" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Speed, Distance & Time Calculator", "url": "https://nostrings.tools/speed-distance-time/", "description": "Enter any two of speed, distance and time to get the third, plus pace. Metric and imperial units; time as minutes or h:mm:ss.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript", "author": {"@type": "Person", "name": "Tomáš Jašek", "url": "https://jasku.xyz"}}</script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
+  <style>/* W3 colours darkened to meet WCAG AA contrast */ .w3-text-blue{color:#1565c0!important} .w3-blue{background-color:#1976d2!important} .w3-text-grey{color:#616161!important} .w3-green{background-color:#2e7d32!important} .w3-red{background-color:#d32f2f!important} .w3-text-red{color:#c62828!important} .w3-text-green{color:#2e7d32!important}</style>
+  <style>
+    .row { display: flex; gap: 8px; align-items: center; }
+    .row input { flex: 1; min-width: 0; font: 18px monospace; }
+    .row select { width: 7em; }
+    .calc { background: #e8f5e9; }
+    .pace { font: bold 24px monospace; }
+  </style>
+</head>
+<body class="w3-light-grey">
+  <div role="main" class="w3-container w3-padding-large w3-card w3-margin-top" style="max-width: 700px; margin-left: auto; margin-right: auto;">
+    <a href="../" onclick="if(location.protocol==='file:'){location.href='../index.html';return false}" class="w3-text-blue" style="text-decoration: none;">← Back</a>
+
+    <h1>Speed, Distance &amp; Time</h1>
+    <p class="w3-text-grey w3-small">Fill in any two; the third is calculated (highlighted green).</p>
+
+    <div class="w3-bar w3-border w3-round" role="group" aria-label="Unit system">
+      <button id="metric" class="w3-bar-item w3-button" aria-pressed="true">Metric</button>
+      <button id="imperial" class="w3-bar-item w3-button" aria-pressed="false">Imperial</button>
+    </div>
+
+    <label for="speed" class="w3-block w3-margin-top">Speed</label>
+    <div class="row">
+      <input id="speed" class="w3-input w3-border" inputmode="decimal" autocomplete="off" placeholder="e.g. 50" />
+      <select id="speedUnit" class="w3-select w3-border" aria-label="Speed unit">
+        <option value="1">km/h</option><option value="1.609344">mph</option><option value="3.6">m/s</option><option value="1.852">knots</option>
+      </select>
+    </div>
+
+    <label for="distance" class="w3-block w3-margin-top">Distance</label>
+    <div class="row">
+      <input id="distance" class="w3-input w3-border" inputmode="decimal" autocomplete="off" placeholder="e.g. 120" />
+      <select id="distanceUnit" class="w3-select w3-border" aria-label="Distance unit">
+        <option value="1">km</option><option value="0.001">m</option><option value="1.609344">mi</option><option value="0.0003048">ft</option><option value="1.852">nmi</option>
+      </select>
+    </div>
+
+    <label for="time" class="w3-block w3-margin-top">Time <span class="w3-text-grey w3-small">(minutes, 1:30 or 1h 30m)</span></label>
+    <div class="row">
+      <input id="time" class="w3-input w3-border" autocomplete="off" placeholder="e.g. 90" />
+    </div>
+
+    <p class="w3-margin-top" aria-live="polite">
+      <span id="minutes" class="w3-text-grey"></span><br />
+      <span class="w3-text-grey w3-small">PACE</span><br />
+      <span id="pace" class="pace">—</span><br />
+      <span id="msg" class="w3-text-red w3-small"></span>
+    </p>
+
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+      <h2 class="w3-medium">Frequently asked questions</h2>
+      <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
+        <summary>How do I calculate speed, distance or time?</summary>
+        <p>Speed = distance ÷ time. Enter any two values and the third appears instantly.</p>
+      </details>
+      <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
+        <summary>How do I enter time?</summary>
+        <p>A plain number is minutes. You can also type 1:30 (h:mm), 1:30:15 (h:mm:ss) or 1h 30m 15s.</p>
+      </details>
+      <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
+        <summary>What if all three fields are filled?</summary>
+        <p>The field you edited longest ago is recalculated from the other two.</p>
+      </details>
+    </section>
+
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+      <h2 class="w3-medium">Related tools</h2>
+      <p class="w3-small w3-text-grey">
+        <a href="../pace-calculator/" class="w3-text-blue" style="text-decoration: none;">Pace Calculator</a> ·
+        <a href="../unit-converter/" class="w3-text-blue" style="text-decoration: none;">Unit Converter</a> ·
+        <a href="../transfer-time/" class="w3-text-blue" style="text-decoration: none;">Transfer Time Calculator</a>
+      </p>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

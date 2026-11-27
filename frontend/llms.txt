@@ -161,6 +161,7 @@ Data a tool saves stays in the browser's localStorage on the user's device; the 
 - [Speaker Test](https://nostrings.tools/speaker-test/): Left, right & sweep.
 - [Speaking Clock](https://nostrings.tools/speaking-clock/): Browser announces time.
 - [Speech to Text](https://nostrings.tools/speech-to-text/): Speak and let your browser transcribe it to text. Works in most browsers on most devices.
+- [Speed, Distance & Time](https://nostrings.tools/speed-distance-time/): Enter any two of speed, distance and time to get the third, plus pace. Metric and imperial units; time as minutes or h:mm:ss.
 - [Speed Reader](https://nostrings.tools/speed-reader/): Speed reading website: paste text, set your reading speed (WPM) and read one word at a time. Practice speed reading for free, offline.
 - [Spirit Level](https://nostrings.tools/spirit-level/): Check if surface is level.
 - [SQL Formatter](https://nostrings.tools/sql-formatter/): Pretty-print SQL as you paste.
