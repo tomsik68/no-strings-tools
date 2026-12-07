@@ -531,7 +531,7 @@
     "id": "light-detector",
     "title": "Light Meter (Lux)",
     "emoji": "💡",
-    "description": "Free online light meter: measure ambient light in lux with your device's light sensor. Useful for photography, plants, lighting design and accessibility."
+    "description": "Free online light meter: measure ambient light in lux with your device's light sensor, or estimate brightness with the camera when there's no sensor. Useful for photography, plants, lighting design and accessibility."
   },
   {
     "id": "line-tools",

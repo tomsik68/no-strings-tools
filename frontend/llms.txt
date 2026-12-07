@@ -94,7 +94,7 @@ Data a tool saves stays in the browser's localStorage on the user's device; the 
 - [Kitchen Timer](https://nostrings.tools/kitchen-timer/): Up to 4 named countdowns.
 - [Knot Guide](https://nostrings.tools/knot-guide/): Essential knot reference.
 - [LED Resistor](https://nostrings.tools/led-resistor/): Calculate resistor value for LED circuits. Free LED resistor calculator — works offline in your browser.
-- [Light Meter (Lux)](https://nostrings.tools/light-detector/): Free online light meter: measure ambient light in lux with your device's light sensor. Useful for photography, plants, lighting design and accessibility.
+- [Light Meter (Lux)](https://nostrings.tools/light-detector/): Free online light meter: measure ambient light in lux with your device's light sensor, or estimate brightness with the camera when there's no sensor. Useful for photography, plants, lighting design and accessibility.
 - [Line Tools](https://nostrings.tools/line-tools/): Sort, dedupe & shuffle lines.
 - [Live Pad](https://nostrings.tools/live-pad/): Shared real-time scratchpad. Both can type. Vanishes when you close the tab.
 - [Loan Calculator](https://nostrings.tools/loan-calculator/): Calculate loan payments.
