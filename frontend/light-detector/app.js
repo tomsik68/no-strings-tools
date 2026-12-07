@@ -37,9 +37,55 @@ function handleLightLevel(event) {
   lightIndicator.style.left = percentage + "%";
 }
 
+const cameraBox = document.getElementById("camera-box");
+const cameraButton = document.getElementById("camera-button");
+
 function showError(msg) {
   permissionMessage.textContent = msg;
+  cameraBox.hidden = !msg || !window.isSecureContext || !navigator.mediaDevices?.getUserMedia;
 }
+
+// Camera fallback: average brightness of tiny frames. Auto-exposure makes it relative, not lux.
+async function startCamera() {
+  cameraButton.disabled = true;
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false });
+    const video = document.createElement("video");
+    video.muted = true;
+    video.playsInline = true;
+    video.srcObject = stream;
+    await video.play();
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 32;
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    permissionMessage.textContent = "";
+    cameraBox.hidden = true;
+    setInterval(() => {
+      ctx.drawImage(video, 0, 0, 32, 32);
+      const px = ctx.getImageData(0, 0, 32, 32).data;
+      let sum = 0;
+      for (let i = 0; i < px.length; i += 4) sum += 0.2126 * px[i] + 0.7152 * px[i + 1] + 0.0722 * px[i + 2];
+      showCameraLevel(sum / (px.length / 4) / 255);
+    }, 500);
+  } catch (error) {
+    cameraButton.disabled = false;
+    permissionMessage.textContent = error.name === "NotAllowedError"
+      ? "Camera access was denied. Allow the camera in this site's settings, then try again."
+      : "The camera couldn't start: " + error.message;
+  }
+}
+
+function showCameraLevel(brightness) {
+  const pct = Math.round(brightness * 100);
+  const [level, className] = pct < 15 ? ["Very Dark", "dim"] : pct < 35 ? ["Dim", "dim"] : pct < 65 ? ["Normal", "normal"] : ["Bright", "bright"];
+  lightValue.textContent = pct + "%";
+  levelText.textContent = "camera estimate, not lux";
+  lightLabel.textContent = level;
+  lightDisplay.className = "light-display " + className;
+  lightIndicator.style.left = pct + "%";
+}
+
+cameraButton.addEventListener("click", startCamera);
 
 function flagsPrefix() {
   const ua = navigator.userAgent;
