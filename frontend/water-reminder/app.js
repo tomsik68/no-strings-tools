@@ -1,5 +1,6 @@
 function todayStr() {
-  return new Date().toISOString().slice(0, 10);
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
 let s = { goal: 8, date: '', count: 0, start: 8, end: 22, ...JSON.parse(localStorage.getItem('water-reminder')) };
