@@ -64,6 +64,15 @@
     <button id="undo-btn" hidden>↩ Undo last</button>
 
     <div class="goal-row">
+      <button class="w3-button w3-round w3-border" id="remind-btn" aria-pressed="false">🔔 Remind me</button>
+    </div>
+    <div class="goal-row">
+      <label>From <input type="number" id="start-h" min="0" max="23" style="width:52px" aria-label="Reminders start hour">:00</label>
+      <label>to <input type="number" id="end-h" min="1" max="24" style="width:52px" aria-label="Reminders end hour">:00</label>
+    </div>
+    <div class="hint" id="remind-info"></div>
+
+    <div class="goal-row">
       Daily goal:
       <button class="goal-btn" id="goal-minus">−</button>
       <span id="goal-val">8</span>
@@ -84,6 +93,10 @@
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>Can I change my goal?</summary>
         <p>Yes.</p>
+      </details>
+      <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
+        <summary>How do reminders work?</summary>
+        <p>Your remaining glasses are spread evenly until your end hour (default 8:00–22:00). Logging a glass restarts the countdown, and reminders stop once you hit your goal. Keep the tab open — browsers can't alert a closed page without a server.</p>
       </details>
     </section>
 
