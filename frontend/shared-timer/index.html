@@ -26,7 +26,7 @@
     .status.info { background: #ede7f6; color: #4a148c; }
     .status.success { background: #e8f5e9; color: #2e7d32; }
     .status.error { background: #ffebee; color: #c62828; }
-    .field-label { font-size: 12px; color: #666; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 8px; display: block; }
+    .field-label { font-size: 12px; color: #465065; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 8px; display: block; }
     /* Duration picker */
     .preset-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
     .preset-btn { padding: 10px 16px; border-radius: 8px; border: 2px solid #e0e0e0; background: white; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer; transition: border-color .12s, background .12s; }
@@ -42,9 +42,9 @@
     #start-guest-btn { background: white; color: #4a148c; border: 2px solid #4a148c; }
     #start-guest-btn:hover { background: #ede7f6; }
     /* Code display */
-    .sync-code-display { font-family: monospace; font-size: 42px; font-weight: 700; letter-spacing: 10px; text-align: center; padding: 16px 0 10px; color: #222; }
+    .sync-code-display { font-family: monospace; font-size: 42px; font-weight: 700; letter-spacing: 10px; text-align: center; padding: 16px 0 10px; color: #0e1525; }
     .copy-row { display: flex; justify-content: center; gap: 8px; margin-bottom: 4px; }
-    .copy-btn { padding: 7px 18px; border-radius: 6px; border: 1px solid #ccc; background: white; color: #555; font-size: 13px; font-family: inherit; cursor: pointer; }
+    .copy-btn { padding: 7px 18px; border-radius: 6px; border: 1px solid #ccc; background: white; color: #465065; font-size: 13px; font-family: inherit; cursor: pointer; }
     .copy-btn:hover { background: #f5f5f5; }
     /* Join */
     .join-row { display: flex; gap: 8px; margin-top: 6px; }
@@ -53,14 +53,14 @@
     .join-row button { padding: 11px 20px; border-radius: 8px; border: none; background: #4a148c; color: white; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer; }
     .join-row button:hover { background: #38006b; }
     /* Timer */
-    #timer-display { font-family: monospace; font-size: 80px; font-weight: 700; text-align: center; letter-spacing: 4px; padding: 28px 0 20px; transition: color 0.5s; color: #222; }
+    #timer-display { font-family: monospace; font-size: 80px; font-weight: 700; text-align: center; letter-spacing: 4px; padding: 28px 0 20px; transition: color 0.5s; color: #0e1525; }
     #timer-done-msg { display: none; text-align: center; font-size: 22px; font-weight: 700; color: #c62828; margin-bottom: 6px; }
     .timer-controls { display: flex; gap: 12px; justify-content: center; }
     .timer-controls button { padding: 12px 28px; border-radius: 8px; border: none; font-size: 16px; font-weight: 700; font-family: inherit; cursor: pointer; }
     #start-btn { background: #4a148c; color: white; }
     #start-btn:hover:not(:disabled) { background: #38006b; }
     #start-btn:disabled { opacity: 0.4; cursor: default; }
-    #reset-btn { background: #e0e0e0; color: #333; }
+    #reset-btn { background: #e0e0e0; color: #0e1525; }
     #reset-btn:hover { background: #bdbdbd; }
   </style>
 </head>
@@ -82,7 +82,7 @@
       </div>
       <div class="custom-row">
         <input id="custom-min" type="number" min="1" max="999" placeholder="—" aria-label="Custom duration in minutes" />
-        <span style="color:#666; font-size:14px;">min custom</span>
+        <span style="color:#465065; font-size:14px;">min custom</span>
       </div>
       <div class="role-btns">
         <button id="start-host-btn">Start &amp; share</button>

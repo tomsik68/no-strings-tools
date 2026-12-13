@@ -26,8 +26,8 @@
     .drop-zone { background: white; border: 2px dashed #ccc; border-radius: 12px; padding: 52px 24px; text-align: center; cursor: pointer; transition: border-color .15s, background .15s; }
     .drop-zone:hover, .drop-zone.drag-over { border-color: #e65100; background: #fff8f5; }
     .drop-icon { font-size: 52px; margin-bottom: 14px; }
-    .drop-title { font-size: 17px; font-weight: 700; color: #333; margin: 0 0 6px; }
-    .drop-sub { font-size: 14px; color: #666; margin: 0 0 22px; }
+    .drop-title { font-size: 17px; font-weight: 700; color: #0e1525; margin: 0 0 6px; }
+    .drop-sub { font-size: 14px; color: #465065; margin: 0 0 22px; }
     .choose-btn { display: inline-block; padding: 11px 28px; background: #bf360c; color: white; border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; }
     .choose-btn:hover { background: #bf360c; }
     /* Processing spinner */
@@ -35,10 +35,10 @@
     .spinner { width: 34px; height: 34px; border: 3px solid #fbe9e7; border-top-color: #e65100; border-radius: 50%; animation: spin .8s linear infinite; margin: 0 auto 16px; }
     /* Preview */
     #preview-canvas { display: block; margin: 0 auto 14px; box-shadow: 0 2px 20px rgba(0,0,0,.18); border: 1px solid #e0e0e0; max-width: 100%; }
-    .grid-info { text-align: center; font-size: 15px; color: #333; margin: 0 0 16px; }
+    .grid-info { text-align: center; font-size: 15px; color: #0e1525; margin: 0 0 16px; }
     .grid-info strong { color: #e65100; }
     /* Margin buttons */
-    .field-label { font-size: 12px; color: #666; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 10px; display: block; }
+    .field-label { font-size: 12px; color: #465065; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 10px; display: block; }
     .margin-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
     .margin-btn { padding: 9px 16px; border-radius: 8px; border: 2px solid #e0e0e0; background: white; font-size: 13px; font-family: inherit; cursor: pointer; transition: all .12s; }
     .margin-btn:hover { border-color: #e65100; color: #e65100; }
@@ -49,7 +49,7 @@
     #download-btn { background: #bf360c; color: white; }
     #download-btn:hover:not(:disabled) { background: #bf360c; }
     #download-btn:disabled { opacity: .5; cursor: default; }
-    #reset-btn, #retry-btn { background: #e0e0e0; color: #333; }
+    #reset-btn, #retry-btn { background: #e0e0e0; color: #0e1525; }
     #reset-btn:hover, #retry-btn:hover { background: #bdbdbd; }
     /* Paper size select */
     #paper-size-select { width: 100%; padding: 10px 12px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 14px; font-family: inherit; margin-bottom: 20px; outline: none; cursor: pointer; background: white; appearance: auto; }
@@ -76,13 +76,13 @@
           <input type="file" id="file-input" accept=".pdf" hidden />
         </label>
       </div>
-      <p style="font-size:12px; color:#666; text-align:center; margin-top:12px;">Processed entirely in your browser — file never leaves your device. Requires internet on first use.</p>
+      <p style="font-size:12px; color:#465065; text-align:center; margin-top:12px;">Processed entirely in your browser — file never leaves your device. Requires internet on first use.</p>
     </div>
 
     <!-- Processing state -->
     <div id="state-processing" class="panel" style="text-align:center; padding:40px 24px;" hidden>
       <div class="spinner"></div>
-      <p style="color:#666; margin:0; font-size:14px;">Rendering PDF and detecting content…</p>
+      <p style="color:#465065; margin:0; font-size:14px;">Rendering PDF and detecting content…</p>
     </div>
 
     <!-- Result state -->
@@ -115,7 +115,7 @@
     <div id="state-error" class="error-panel" hidden>
       <div class="error-icon">⚠️</div>
       <p style="font-weight:700; color:#c62828; margin:0 0 8px;">Could not read this PDF</p>
-      <p id="error-msg" style="font-size:14px; color:#666; margin:0 0 20px;"></p>
+      <p id="error-msg" style="font-size:14px; color:#465065; margin:0 0 20px;"></p>
       <button id="retry-btn" style="padding:10px 28px; border-radius:8px; border:none; font-size:14px; font-weight:700; font-family:inherit; cursor:pointer;">Try another file</button>
     </div>
 

@@ -46,7 +46,7 @@ function testRegex() {
     }
 
     if (matches.length === 0) {
-      results.innerHTML = '<div style="color: #666;">No matches found</div>';
+      results.innerHTML = '<div style="color: #465065;">No matches found</div>';
       return;
     }
 
@@ -55,8 +55,8 @@ function testRegex() {
 
     matches.forEach((m, idx) => {
       html += `<div class="match-item">
-        <strong>#${idx + 1}:</strong> "${escapeHtml(m.text)}" <span style="color: #666;">(pos ${m.index})</span>
-        ${m.groups.length > 0 ? `<div style="margin-top: 4px; color: #666;">Groups: ${m.groups.map((g, i) => `$${i + 1}="${escapeHtml(g ?? "")}"`).join(", ")}</div>` : ""}
+        <strong>#${idx + 1}:</strong> "${escapeHtml(m.text)}" <span style="color: #465065;">(pos ${m.index})</span>
+        ${m.groups.length > 0 ? `<div style="margin-top: 4px; color: #465065;">Groups: ${m.groups.map((g, i) => `$${i + 1}="${escapeHtml(g ?? "")}"`).join(", ")}</div>` : ""}
       </div>`;
     });
 
