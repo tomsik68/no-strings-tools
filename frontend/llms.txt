@@ -20,6 +20,7 @@ Data a tool saves stays in the browser's localStorage on the user's device; the 
 - [Blood Pressure Log](https://nostrings.tools/blood-pressure/): Log readings with automatic classification.
 - [BMR / TDEE](https://nostrings.tools/bmr-tdee/): Daily calorie estimate from stats.
 - [Body Weight Log](https://nostrings.tools/body-weight/): Log your weight and track the trend.
+- [Bookmarks Home](https://nostrings.tools/bookmarks/): Bookmarks as a home page: folders in columns, instant search. Import from any browser.
 - [Breathing Pacer](https://nostrings.tools/breathing-pacer/): Box breathing to calm down.
 - [Business Days](https://nostrings.tools/business-days/): Add or count working days.
 - [Capacitor Decoder](https://nostrings.tools/capacitor-decoder/): Decode capacitor color bands.

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bookmarks Home Page | nostrings.tools</title>
+  <meta name="description" content="Your bookmarks as a home page: folders in columns, instant search. Import from any browser." />
+  <link rel="canonical" href="https://nostrings.tools/bookmarks/" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+  <meta property="og:title" content="Bookmarks Home — Free, Offline &amp; No Signup | nostrings.tools" />
+  <meta property="og:description" content="Your bookmarks as a home page: folders in columns, instant search. Import from any browser." />
+  <meta property="og:url" content="https://nostrings.tools/bookmarks/" />
+  <meta property="og:image" content="https://nostrings.tools/og-image.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="No Strings Tools" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Bookmarks Home","url":"https://nostrings.tools/bookmarks/","description": "Use this free 📑 bookmarks home directly in your browser. No signup, no ads, no tracking — works offline.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"Requires JavaScript","author":{"@type":"Person","name":"Tomáš Jašek","url":"https://jasku.xyz"}}</script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
+  <style>/* W3 colours darkened to meet WCAG AA contrast */ .w3-text-blue{color:#1565c0!important} .w3-blue{background-color:#1976d2!important} .w3-text-grey{color:#616161!important} .w3-green{background-color:#2e7d32!important} .w3-red{background-color:#d32f2f!important} .w3-text-red{color:#c62828!important} .w3-text-green{color:#2e7d32!important}</style>
+  <style>
+    .cols { columns: 260px; column-gap: 16px; }
+    .folder { break-inside: avoid; margin: 0 0 16px; background: #fff; border-radius: 6px; padding: 10px 12px; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+    .folder h2 { font-size: 15px; margin: 0 0 6px; color: #333; }
+    .folder ul { list-style: none; margin: 0; padding: 0; }
+    .folder li { display: flex; align-items: center; gap: 8px; padding: 3px 0; }
+    .folder li a { flex: 1; color: #1565c0; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .folder li a:hover, .folder li a:focus { text-decoration: underline; }
+    .ico { width: 20px; height: 20px; border-radius: 4px; color: #fff; font: 700 12px/20px sans-serif; text-align: center; flex: none; }
+    .del { background: none; border: none; color: #757575; cursor: pointer; font-size: 14px; padding: 0 4px; visibility: hidden; }
+    .folder li:hover .del, .del:focus { visibility: visible; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0 16px; }
+    .bar input[type=search] { flex: 1; min-width: 200px; }
+    #add-form { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    #add-form input { flex: 1; min-width: 140px; }
+  </style>
+</head>
+<body class="w3-light-grey">
+  <main class="w3-container w3-padding-large">
+    <a href="../" onclick="if(location.protocol==='file:'){location.href='../index.html';return false}" class="w3-text-blue" style="text-decoration: none;">← Back</a>
+    <h1>📑 Bookmarks Home</h1>
+    <p class="w3-text-grey w3-small">Your bookmarks as a home page: every folder in its own column, filtered as you type. No signup, no ads, no tracking — works offline.</p>
+
+    <div class="bar">
+      <input type="search" id="q" class="w3-input w3-border w3-round" placeholder="Search bookmarks… (Enter opens first match)" aria-label="Search bookmarks" autofocus />
+      <button class="w3-button w3-blue w3-round" id="add-btn" aria-expanded="false">+ Add</button>
+      <label class="w3-button w3-border w3-round">Import…<input type="file" id="imp" accept=".html,.htm" hidden /></label>
+    </div>
+
+    <form id="add-form" hidden>
+      <input class="w3-input w3-border w3-round" id="f-url" placeholder="https://example.com" aria-label="URL" required />
+      <input class="w3-input w3-border w3-round" id="f-title" placeholder="Title (optional)" aria-label="Title" />
+      <input class="w3-input w3-border w3-round" id="f-folder" placeholder="Folder (optional)" aria-label="Folder" list="folders" />
+      <datalist id="folders"></datalist>
+      <button class="w3-button w3-blue w3-round">Save</button>
+    </form>
+
+    <p id="msg" class="w3-text-grey" role="status"></p>
+    <div id="cols" class="cols"></div>
+
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd; max-width: 700px;">
+      <h2 class="w3-medium">Frequently asked questions</h2>
+      <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
+        <summary>How do I bring in my browser bookmarks?</summary>
+        <p>Websites can't read your browser's bookmarks directly. Export them as HTML (Firefox: Bookmarks → Manage → Import and Backup → Export; Chrome: Bookmark manager → ⋮ → Export) and pick that file with Import. Importing replaces the current list.</p>
+      </details>
+      <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
+        <summary>Can I use it as my new tab page?</summary>
+        <p>Yes — set this page as your home page, or save it and open it as a file. Your bookmarks stay in this browser's storage.</p>
+      </details>
+      <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
+        <summary>What does search match?</summary>
+        <p>Title, URL and folder name, all words in any order.</p>
+      </details>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

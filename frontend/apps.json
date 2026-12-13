@@ -84,6 +84,12 @@
     "description": "Log your weight and track the trend."
   },
   {
+    "id": "bookmarks",
+    "title": "Bookmarks Home",
+    "emoji": "📑",
+    "description": "Bookmarks as a home page: folders in columns, instant search. Import from any browser."
+  },
+  {
     "id": "breathing-pacer",
     "title": "Breathing Pacer",
     "emoji": "🫁",
