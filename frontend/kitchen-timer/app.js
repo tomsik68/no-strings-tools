@@ -44,7 +44,7 @@ function render() {
         <input class="w3-input w3-border w3-round name" aria-label="Timer name" data-id="${t.id}" value="${esc(t.name)}" style="flex:1;" ${running ? "readonly" : ""} />
         <button class="w3-button w3-small w3-text-grey del" data-id="${t.id}" aria-label="Remove">×</button>
       </div>
-      <div style="font-size:40px;font-weight:700;text-align:center;margin:8px 0;font-variant-numeric:tabular-nums;${done ? "color:#c62828;" : ""}">${fmt(rem)}${done ? " ✓" : ""}</div>
+      <div style="font-size:40px;font-weight:700;text-align:center;margin:8px 0;font-variant-numeric:tabular-nums;${done ? "color:#a4161a;" : ""}">${fmt(rem)}${done ? " ✓" : ""}</div>
       <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
         ${!running && !done ? `
           <input type="number" min="0" class="w3-input w3-border w3-round mins" data-id="${t.id}" value="${t.minutes}" style="width:70px;" aria-label="Minutes" />

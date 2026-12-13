@@ -11,7 +11,7 @@ function calculate() {
   const power = parseFloat(powerRating.value) || 0;
 
   if (supply <= led || current === 0) {
-    result.innerHTML = '<div style="color: #c62828;">Invalid values</div>';
+    result.innerHTML = '<div style="color: #a4161a;">Invalid values</div>';
     return;
   }
 

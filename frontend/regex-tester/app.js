@@ -50,7 +50,7 @@ function testRegex() {
       return;
     }
 
-    let html = `<div style="margin-bottom: 12px; color: #2e7d32; font-weight: 600;">✓ ${matches.length} match${matches.length !== 1 ? "es" : ""}</div>`;
+    let html = `<div style="margin-bottom: 12px; color: #146c2e; font-weight: 600;">✓ ${matches.length} match${matches.length !== 1 ? "es" : ""}</div>`;
     html += '<div class="match-list">';
 
     matches.forEach((m, idx) => {
