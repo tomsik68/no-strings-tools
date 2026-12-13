@@ -55,7 +55,7 @@ function render() {
       return `<div style="display: flex; align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap;">
         <span style="min-width: 90px; font-size: 13px;">${c.label}</span>
         <span class="w3-tag w3-round ${st.cls}" style="font-size: 11px;">${esc(st.text)}</span>
-        <button class="w3-button w3-small w3-border w3-round log-btn" data-pet="${pet.id}" data-type="${c.id}" style="padding: 2px 10px;">
+        <button class="w3-button w3-small w3-border w3-round log-btn nst-btn nst-primary" data-pet="${pet.id}" data-type="${c.id}" style="padding: 2px 10px;">
           ${c.id === "weight" ? "Log" : "Done today"}
         </button>
       </div>`;

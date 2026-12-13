@@ -39,7 +39,7 @@ function render() {
           <option value="reading" ${b.status === 'reading' ? 'selected' : ''}>Reading</option>
           <option value="read" ${b.status === 'read' ? 'selected' : ''}>Read</option>
         </select>
-        <button class="del-btn" data-id="${b.id}" aria-label="Delete">×</button>
+        <button class="del-btn nst-icon" data-id="${b.id}" aria-label="Delete">×</button>
       </div>
     </div>`).join('');
 }

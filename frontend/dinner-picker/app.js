@@ -32,7 +32,7 @@ function render() {
   list.innerHTML = meals.map(m => `
     <div class="meal-row${current?.id === m.id ? ' active' : ''}">
       <span class="meal-name">${escHtml(m.name)}</span>
-      <button class="del-btn" data-id="${m.id}" title="Remove">×</button>
+      <button class="del-btn nst-icon" data-id="${m.id}" title="Remove">×</button>
     </div>`).join('');
 }
 

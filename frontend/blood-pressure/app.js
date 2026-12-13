@@ -48,7 +48,7 @@ function render() {
         <div class="reading-pulse">${pulse}</div>
       </div>
       <span class="badge ${cls}">${label}</span>
-      <button class="del-btn" data-id="${r.id}" title="Delete">×</button>
+      <button class="del-btn nst-icon" data-id="${r.id}" title="Delete">×</button>
     </div>`;
   }).join('');
 }

@@ -170,7 +170,7 @@ function showDisplay() {
       <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px; flex-wrap:wrap;">
         <span class="ok" style="font-size:14px;">📍 GPS saved (±${spot.gps.accuracy} m)</span>
         <a href="${url}" target="_blank" rel="noopener"
-           class="w3-button w3-green w3-round nav-btn">🗺 Navigate</a>
+           class="w3-button w3-green w3-round nav-btn nst-btn">🗺 Navigate</a>
       </div>`;
   } else {
     document.getElementById('display-gps').innerHTML = '';

@@ -80,7 +80,7 @@ function render() {
       return `<div class="period-row">
         <span class="period-date">${fmtShort(p.date)}</span>
         <span class="period-cycle">${cycleLen}</span>
-        <button class="del-btn" data-id="${p.id}" title="Remove">×</button>
+        <button class="del-btn nst-icon" data-id="${p.id}" title="Remove">×</button>
       </div>`;
     }).join('');
   }

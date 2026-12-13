@@ -109,7 +109,7 @@ function complete() {
 // Preset buttons
 presets.forEach(minutes => {
   const btn = document.createElement("button");
-  btn.className = "preset-btn";
+  btn.className = "preset-btn nst-chip";
   btn.textContent = `${minutes}m`;
   btn.addEventListener("click", () => {
     totalSeconds = minutes * 60;

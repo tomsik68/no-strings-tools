@@ -48,10 +48,10 @@ function render() {
         <span class="plant-icon">🪴</span>
         <div class="plant-name">${escHtml(p.name)}</div>
         <span class="status-badge ${cls}">${text}</span>
-        <button class="plant-del" data-id="${p.id}" title="Remove">×</button>
+        <button class="plant-del nst-icon" data-id="${p.id}" title="Remove">×</button>
       </div>
       <div class="plant-meta">Last watered: ${fmtDate(p.lastWatered)} · ${interval}</div>
-      <button class="water-btn" data-id="${p.id}">💧 Watered today</button>
+      <button class="water-btn nst-btn nst-primary" data-id="${p.id}">💧 Watered today</button>
     </div>`;
   }).join('');
 }

@@ -46,7 +46,7 @@ function addToHistory(ssid) {
   const span = document.createElement("span");
   span.textContent = ssid;
   const btn = document.createElement("button");
-  btn.className = "w3-button w3-blue w3-round copy-btn-small";
+  btn.className = "w3-button w3-blue w3-round copy-btn-small nst-btn";
   btn.textContent = "Copy";
   btn.addEventListener("click", () => copyText(ssid, "Copied"));
   item.appendChild(span);

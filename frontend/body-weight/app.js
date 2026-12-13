@@ -38,7 +38,7 @@ function render() {
     return `<div class="weight-row">
       <span class="weight-date">${fmtDate(e.date)}</span>
       <span class="weight-val">${e.weight.toFixed(1)}${diffHtml(diff)}</span>
-      <button class="del-btn" data-id="${e.id}" title="Delete">×</button>
+      <button class="del-btn nst-icon" data-id="${e.id}" title="Delete">×</button>
     </div>`;
   }).join('');
 }

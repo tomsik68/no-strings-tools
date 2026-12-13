@@ -58,7 +58,7 @@ function render() {
         <div class="visit-top">
           <div class="visit-name">${escHtml(v.name)}</div>
           <span class="status-badge ${statusClass}">${statusText}</span>
-          <button class="visit-del" data-id="${v.id}" title="Remove">×</button>
+          <button class="visit-del nst-icon" data-id="${v.id}" title="Remove">×</button>
         </div>
         <div class="visit-meta">
           <span>Last: ${formatDate(v.lastVisit)}</span>
@@ -67,7 +67,7 @@ function render() {
           <span>·</span>
           <span>Every ${intervalLabel}</span>
         </div>
-        <button class="log-btn" data-id="${v.id}">✓ Log visit today</button>
+        <button class="log-btn nst-btn nst-primary" data-id="${v.id}">✓ Log visit today</button>
       </div>`;
   }).join('');
 }

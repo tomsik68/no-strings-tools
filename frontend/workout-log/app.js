@@ -35,7 +35,7 @@ function render() {
       return `<div class="exercise-row">
         <span class="exercise-name">${esc(e.exercise)}</span>
         <span class="exercise-sets">${e.sets}×${e.reps}${weight}</span>
-        <button class="del-entry" data-id="${e.id}" aria-label="Delete">×</button>
+        <button class="del-entry nst-icon" data-id="${e.id}" aria-label="Delete">×</button>
       </div>`;
     }).join('');
     return `<div class="day-block"><div class="day-heading">${fmtDate(d)}</div>${rows}</div>`;

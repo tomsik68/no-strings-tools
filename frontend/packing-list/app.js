@@ -31,7 +31,7 @@ function render() {
     <li class="item-row" data-id="${item.id}">
       <input type="checkbox" ${item.checked ? 'checked' : ''} data-id="${item.id}" />
       <span class="item-label${item.checked ? ' done' : ''}">${escHtml(item.text)}</span>
-      <button class="item-del" data-id="${item.id}" title="Remove item">×</button>
+      <button class="item-del nst-icon" data-id="${item.id}" title="Remove item">×</button>
     </li>`).join('');
 }
 

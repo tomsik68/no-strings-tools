@@ -45,8 +45,8 @@ function renderCars() {
     return;
   }
   section.innerHTML = state.cars.map(c => `
-    <button class="car-tab ${c.id === activeCar ? 'active' : ''}" data-car-id="${c.id}">${esc(c.name)}</button>
-  `).join('') + `<button class="car-add-btn" id="add-car-btn" title="Add car">+ Car</button>`;
+    <button class="car-tab ${c.id === activeCar ? 'active' : ''} nst-chip" data-car-id="${c.id}">${esc(c.name)}</button>
+  `).join('') + `<button class="car-add-btn nst-btn nst-primary" id="add-car-btn" title="Add car">+ Car</button>`;
   document.getElementById('add-car-btn').addEventListener('click', promptAddCar);
 }
 
@@ -92,7 +92,7 @@ function renderList(fups) {
         </div>
         <div class="fillup-bottom">${f.litres} L &middot; <strong>${total}</strong> &middot; ${d} &middot; ${c}</div>
       </div>
-      <button class="del-btn" data-id="${f.id}" title="Delete">×</button>
+      <button class="del-btn nst-icon" data-id="${f.id}" title="Delete">×</button>
     </div>`;
   }).join('');
 }
@@ -101,8 +101,8 @@ function renderCarActions() {
   const section = document.getElementById('car-actions');
   if (!activeCar) { section.innerHTML = ''; return; }
   const car = state.cars.find(c => c.id === activeCar);
-  section.innerHTML = car ? `<button class="rename-car-btn" id="rename-car-btn">Rename</button>
-    <button class="delete-car-btn" id="delete-car-btn">Delete car</button>` : '';
+  section.innerHTML = car ? `<button class="rename-car-btn nst-btn" id="rename-car-btn">Rename</button>
+    <button class="delete-car-btn nst-btn nst-danger" id="delete-car-btn">Delete car</button>` : '';
   document.getElementById('rename-car-btn')?.addEventListener('click', () => {
     const name = prompt('New name:', car.name);
     if (!name || !name.trim()) return;

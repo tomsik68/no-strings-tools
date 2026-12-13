@@ -55,7 +55,7 @@ function render() {
     info.append(count, sub);
 
     const del = document.createElement("button");
-    del.className = "delete-btn";
+    del.className = "delete-btn nst-icon";
     del.textContent = "×";
     del.setAttribute("aria-label", `Delete ${entry.label || formatDate(entry.date)}`);
     del.addEventListener("click", () => {

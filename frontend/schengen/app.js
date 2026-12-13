@@ -117,7 +117,7 @@ function render() {
         <div style="font-weight: 600;">${esc(range)}</div>
         <div class="w3-text-grey w3-small">${days} day${days !== 1 ? "s" : ""}</div>
       </div>
-      <button class="w3-button w3-small w3-text-grey del" data-id="${tr.id}" aria-label="Delete">×</button>
+      <button class="w3-button w3-small w3-text-grey del nst-icon" data-id="${tr.id}" aria-label="Delete">×</button>
     </div>`;
   }).join("");
 }

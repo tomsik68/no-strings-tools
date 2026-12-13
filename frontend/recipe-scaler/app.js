@@ -51,7 +51,7 @@ function renderIngredients() {
         <input type="number" step="0.01" value="${escAttr(ing.amount)}" data-idx="${idx}" data-field="amount" placeholder="Amount" />
         <input type="text" value="${escAttr(ing.unit)}" data-idx="${idx}" data-field="unit" placeholder="Unit" style="flex: 0 0 60px;" />
         <input type="text" value="${escAttr(ing.name)}" data-idx="${idx}" data-field="name" placeholder="Ingredient" />
-        <button class="w3-button w3-red w3-small delete-btn" data-idx="${idx}" aria-label="Delete">✕</button>
+        <button class="w3-button w3-red w3-small delete-btn nst-icon" data-idx="${idx}" aria-label="Delete">✕</button>
         <div class="scaled">${esc(scaledAmount)} ${esc(ing.unit)}</div>
       </div>
     `;

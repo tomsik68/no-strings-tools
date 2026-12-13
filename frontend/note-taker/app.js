@@ -80,7 +80,7 @@ function renderSidebar() {
     <div class="note-item${n.id === currentId ? " active" : ""}" data-id="${n.id}">
       <div class="note-item-title">${esc(noteTitle(n))}</div>
       <div class="note-item-meta">${relTime(n.updatedAt)}</div>
-      <button class="note-del" data-id="${n.id}" title="Delete note">×</button>
+      <button class="note-del nst-icon" data-id="${n.id}" title="Delete note">×</button>
     </div>
   `).join("");
 }

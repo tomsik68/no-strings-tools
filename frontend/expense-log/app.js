@@ -46,7 +46,7 @@ function render() {
         <span class="expense-date">${fmtDate(e.date)}</span>
       </div>
       <span class="expense-amount">${e.amount.toFixed(2)}</span>
-      <button class="del-btn" data-id="${e.id}" title="Delete">×</button>
+      <button class="del-btn nst-icon" data-id="${e.id}" title="Delete">×</button>
     </div>`;
   }).join('');
 }

@@ -57,7 +57,7 @@ function renderList() {
   list.innerHTML = cards.map((c, i) => `
     <div class="w3-panel w3-white w3-round w3-border" style="padding:8px 12px;margin:0 0 6px;display:flex;gap:8px;align-items:center;">
       <div style="flex:1;min-width:0;font-size:13px;"><strong>${esc(c.front)}</strong> → ${esc(c.back)}</div>
-      <button class="w3-button w3-small del" data-i="${i}" aria-label="Delete">×</button>
+      <button class="w3-button w3-small del nst-icon" data-i="${i}" aria-label="Delete">×</button>
     </div>`).join("");
 }
 

@@ -34,7 +34,7 @@ function render() {
       (uuid, index) => `
         <div class="uuid-item">
           <span class="uuid-value">${uuid}</span>
-          <button class="uuid-copy-btn" data-index="${index}">Copy</button>
+          <button class="uuid-copy-btn nst-btn" data-index="${index}">Copy</button>
         </div>
       `
     )

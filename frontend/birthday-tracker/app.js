@@ -55,7 +55,7 @@ function render() {
           ${ageLine}
         </div>
         ${countdownHtml(p.days)}
-        <button class="bday-del" data-id="${p.id}" title="Remove">×</button>
+        <button class="bday-del nst-icon" data-id="${p.id}" title="Remove">×</button>
       </div>`;
   }).join('');
 }

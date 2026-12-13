@@ -68,9 +68,9 @@ function render() {
       </div>
       <div class="sub-right">
         <span class="status-badge ${cls}">${label}</span>
-        <button class="renew-btn" data-id="${s.id}">↻ Renew</button>
+        <button class="renew-btn nst-btn nst-primary" data-id="${s.id}">↻ Renew</button>
       </div>
-      <button class="del-btn" data-id="${s.id}" aria-label="Delete">×</button>
+      <button class="del-btn nst-icon" data-id="${s.id}" aria-label="Delete">×</button>
     </div>`;
   }).join('');
 }

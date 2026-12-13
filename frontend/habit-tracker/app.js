@@ -65,7 +65,7 @@ function render() {
           <input type="checkbox" class="habit-checkbox" data-id="${habit.id}" ${done ? 'checked' : ''} style="accent-color:${habit.color}" />
           <span class="habit-name${done ? ' done' : ''}">${escHtml(habit.name)}</span>
           ${streakHtml}
-          <button class="habit-del" data-id="${habit.id}" title="Delete habit">×</button>
+          <button class="habit-del nst-icon" data-id="${habit.id}" title="Delete habit">×</button>
         </div>
         <div class="dots">${dots}</div>
       </div>`;

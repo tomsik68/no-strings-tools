@@ -47,10 +47,10 @@ function render() {
       <div class="task-top">
         <span class="task-name">${esc(t.name)}</span>
         <span class="status-badge ${cls}">${label}</span>
-        <button class="task-del" data-id="${t.id}" aria-label="Delete">×</button>
+        <button class="task-del nst-icon" data-id="${t.id}" aria-label="Delete">×</button>
       </div>
       <div class="task-meta">Last: ${fmtDate(t.lastService)} · Due: ${fmtDate(due)} · every ${t.intervalMonths} month${t.intervalMonths !== 1 ? 's' : ''}</div>
-      <button class="log-btn" data-id="${t.id}">✓ Log service today</button>
+      <button class="log-btn nst-btn nst-primary" data-id="${t.id}">✓ Log service today</button>
     </div>`;
   }).join('');
 }

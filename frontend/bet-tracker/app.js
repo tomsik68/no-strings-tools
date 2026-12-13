@@ -61,7 +61,7 @@ function render() {
     const winTd = document.createElement("td");
     if (!settled && state.bets.length > 0) {
       const winBtn = document.createElement("button");
-      winBtn.className = "w3-button w3-green w3-round win-btn";
+      winBtn.className = "w3-button w3-green w3-round win-btn nst-btn nst-primary";
       winBtn.textContent = "🏆 Won";
       winBtn.addEventListener("click", () => {
         state.winner = outcome;
@@ -74,7 +74,7 @@ function render() {
     const removeTd = document.createElement("td");
     if (!settled && poolFor(outcome) === 0) {
       const rmBtn = document.createElement("button");
-      rmBtn.className = "remove-btn";
+      rmBtn.className = "remove-btn nst-icon";
       rmBtn.textContent = "✕";
       rmBtn.setAttribute("aria-label", `Remove outcome ${outcome}`);
       rmBtn.addEventListener("click", () => {
@@ -107,7 +107,7 @@ function render() {
     tr.appendChild(cell(money(bet.amount), "num"));
     const td = document.createElement("td");
     const rmBtn = document.createElement("button");
-    rmBtn.className = "remove-btn";
+    rmBtn.className = "remove-btn nst-icon";
     rmBtn.textContent = "✕";
     rmBtn.setAttribute("aria-label", `Remove bet by ${bet.name}`);
     rmBtn.addEventListener("click", () => {

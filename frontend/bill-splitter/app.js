@@ -101,14 +101,14 @@ function renderBillCard(bill) {
         data-bill="${bill.id}" data-item="${idx}" data-field="price" /></td>
       <td><input type="text" value="${esc(item.buyer)}" placeholder="Name..." list="people-list"
         data-bill="${bill.id}" data-item="${idx}" data-field="buyer" /></td>
-      <td style="width:32px"><button class="del item-del" data-bill="${bill.id}" data-item="${idx}" title="Remove">×</button></td>
+      <td style="width:32px"><button class="del item-del nst-icon" data-bill="${bill.id}" data-item="${idx}" title="Remove">×</button></td>
     </tr>`).join("");
 
   return `<div class="bill-card" data-bill-id="${bill.id}">
     <div class="bill-header">
       <input type="text" value="${esc(bill.label)}" placeholder="Bill name (e.g. Dinner)..."
         data-bill="${bill.id}" data-field="label" style="flex:1; font-size:15px;" />
-      <button class="del bill-del" data-bill="${bill.id}">Delete bill</button>
+      <button class="del bill-del nst-icon" data-bill="${bill.id}">Delete bill</button>
     </div>
     <div class="bill-payer-row">
       <label>Paid by</label>

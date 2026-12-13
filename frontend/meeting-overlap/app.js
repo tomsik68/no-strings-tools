@@ -45,7 +45,7 @@ function renderPeople() {
             <input type="number" min="0" max="23" class="w3-input w3-border w3-round end-in" aria-label="Work ends (hour)" value="${p.end}" data-id="${p.id}" style="width: 56px;" />
           </div>
         </div>
-        ${people.length > 2 ? `<button class="w3-button w3-small del" data-id="${p.id}" aria-label="Remove">×</button>` : ""}
+        ${people.length > 2 ? `<button class="w3-button w3-small del nst-icon" data-id="${p.id}" aria-label="Remove">×</button>` : ""}
       </div>
     </div>`).join("");
 }

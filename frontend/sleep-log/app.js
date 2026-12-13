@@ -54,7 +54,7 @@ function render() {
       <div class="sleep-date">${fmtDate(e.date)}</div>
       <div class="sleep-times">${e.bedtime} → ${e.waketime}</div>
       <div class="sleep-duration" style="color:${color}">${fmtDuration(mins)}</div>
-      <button class="del-btn" data-id="${e.id}" title="Delete">×</button>
+      <button class="del-btn nst-icon" data-id="${e.id}" title="Delete">×</button>
     </div>`;
   }).join('');
 }

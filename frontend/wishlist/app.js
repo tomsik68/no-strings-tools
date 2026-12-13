@@ -34,7 +34,7 @@ function render() {
           ${it.url ? `<a href="${esc(it.url)}" target="_blank" rel="noopener" class="w3-text-blue">link</a>` : ""}
         </div>
       </div>
-      <button class="w3-button w3-small w3-text-grey del-btn" data-id="${it.id}" aria-label="Delete" style="padding: 0 6px;">×</button>
+      <button class="w3-button w3-small w3-text-grey del-btn nst-icon" data-id="${it.id}" aria-label="Delete" style="padding: 0 6px;">×</button>
     </div>`).join("");
 }
 

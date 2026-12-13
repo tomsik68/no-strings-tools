@@ -164,7 +164,7 @@ function render() {
       const dst = getDSTStatus(tz);
       return `
         <div class="clock-card ${isHome ? "home" : ""}">
-          ${!isHome ? `<button class="delete-btn" data-tz="${tz}">✕</button>` : ""}
+          ${!isHome ? `<button class="delete-btn nst-icon" data-tz="${tz}">✕</button>` : ""}
           <div class="dst-indicator" title="${dst.label}">${dst.icon}</div>
           <div class="clock-timezone">${tz}</div>
           <div class="clock-time">${time}</div>

@@ -40,7 +40,7 @@ function render() {
           <div class="med-name">${escHtml(med.name)}</div>
           <div class="med-status ${taken ? 'taken' : 'pending'}">${taken ? `✓ Taken at ${takenTime}` : 'Not yet taken today'}</div>
         </div>
-        <button class="med-del" data-id="${med.id}" title="Remove">×</button>
+        <button class="med-del nst-icon" data-id="${med.id}" title="Remove">×</button>
       </div>
       <div class="med-dots">${dots}</div>
     </div>`;

@@ -55,7 +55,7 @@ function render() {
         ${details ? `<div class="h-details">${details}</div>` : ''}
         ${e.notes ? `<div class="h-notes">${esc(e.notes)}</div>` : ''}
       </div>
-      <button class="del-btn" data-id="${e.id}" aria-label="Delete">×</button>
+      <button class="del-btn nst-icon" data-id="${e.id}" aria-label="Delete">×</button>
     </div>`;
   }).join('');
 }

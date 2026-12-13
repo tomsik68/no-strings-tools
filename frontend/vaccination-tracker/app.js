@@ -74,7 +74,7 @@ function render() {
         <div class="vax-top">
           <div class="vax-name">${escHtml(v.name)}${doseLabel}</div>
           <span class="status-badge ${statusClass}">${statusText}</span>
-          <button class="vax-del" data-id="${v.id}" title="Remove">×</button>
+          <button class="vax-del nst-icon" data-id="${v.id}" title="Remove">×</button>
         </div>
         <div class="vax-meta">
           <span>Last: ${formatDate(v.lastDose)}</span>
@@ -83,7 +83,7 @@ function render() {
           <span>·</span>
           <span>Every ${intervalLabel}</span>
         </div>
-        <button class="log-btn" data-id="${v.id}">✓ Log dose today</button>
+        <button class="log-btn nst-btn nst-primary" data-id="${v.id}">✓ Log dose today</button>
       </div>`;
   }).join('');
 }

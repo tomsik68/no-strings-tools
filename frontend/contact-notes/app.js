@@ -32,7 +32,7 @@ function render() {
       <div class="gift-row">
         <input type="checkbox" class="gift-check" data-contact-id="${c.id}" data-id="${g.id}" ${g.bought ? 'checked' : ''} />
         <label class="gift-label${g.bought ? ' bought' : ''}">${escHtml(g.text)}</label>
-        <button class="gift-del" data-contact-id="${c.id}" data-id="${g.id}" title="Remove">×</button>
+        <button class="gift-del nst-icon" data-contact-id="${c.id}" data-id="${g.id}" title="Remove">×</button>
       </div>`).join('');
 
     return `<div class="contact-card">
@@ -49,9 +49,9 @@ function render() {
         ${giftsHtml || '<div style="color:#5f697c;font-size:13px;padding:4px 0;">No ideas yet.</div>'}
         <div class="gift-add-row">
           <input class="gift-input" data-contact-id="${c.id}" type="text" placeholder="Add a gift idea…" autocomplete="off" />
-          <button class="gift-add-btn w3-button w3-round" data-contact-id="${c.id}" style="background:#00796b;color:white;font-size:13px;padding:6px 12px;">Add</button>
+          <button class="gift-add-btn w3-button w3-round nst-btn nst-primary" data-contact-id="${c.id}" style="font-size:13px;padding:6px 12px;">Add</button>
         </div>
-        <button class="contact-del" data-id="${c.id}">Delete contact</button>
+        <button class="contact-del nst-btn nst-danger" data-id="${c.id}">Delete contact</button>
       </div>
     </div>`;
   }).join('');

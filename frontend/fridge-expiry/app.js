@@ -29,7 +29,7 @@ function render() {
       </div>
       <span class="w3-tag w3-round ${b.cls}">${b.text}</span>
       <button class="w3-button w3-small w3-green used" data-id="${it.id}" title="Used up">✓</button>
-      <button class="w3-button w3-small w3-text-grey del" data-id="${it.id}" aria-label="Delete">×</button>
+      <button class="w3-button w3-small w3-text-grey del nst-icon" data-id="${it.id}" aria-label="Delete">×</button>
     </div>`;
   }).join("");
 }

@@ -28,7 +28,7 @@ function render() {
         <div class="w3-text-grey w3-small">${esc(t.date)}${t.purpose ? " · " + esc(t.purpose) : ""}</div>
       </div>
       <strong>${t.km.toFixed(1)} km</strong>
-      <button class="w3-button w3-small w3-text-grey del" data-id="${t.id}" aria-label="Delete">×</button>
+      <button class="w3-button w3-small w3-text-grey del nst-icon" data-id="${t.id}" aria-label="Delete">×</button>
     </div>`).join("");
 }
 
