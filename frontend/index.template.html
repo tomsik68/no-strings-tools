@@ -18,134 +18,73 @@
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "No Strings Tools", "url": "https://nostrings.tools/", "description": "Fast, free tools that work offline in your browser: converters, generators, calculators, testers and more. No accounts, no ads, no tracking. No strings attached.", "author": {"@type": "Person", "name": "Tomáš Jašek", "url": "https://jasku.xyz"}}</script>
   <style>
-    /* The few W3.CSS rules this page uses, inlined so the dashboard renders without waiting on the CDN */
+    /* Same tokens as the per-app nst-theme (scripts/apply_theme.py), plus the few W3 rules this page uses */
+    :root { --ink:#0e1525; --muted:#465065; --page:#eef1f4; --paper:#fff; --rule:#c3cad5; --edge:#5b6578; --blue:#0a4bc2; --star:#8a5a00; }
     html { box-sizing: border-box; -webkit-text-size-adjust: 100%; overflow-x: hidden; }
     *, *::before, *::after { box-sizing: inherit; }
-    html, body { margin: 0; font-family: Verdana, sans-serif; font-size: 15px; line-height: 1.5; }
-    h1, h2, h3 { font-family: "Segoe UI", Arial, sans-serif; font-weight: 400; margin: 10px 0; }
-    h1 { font-size: 36px; }
-    a { color: inherit; }
+    html, body { margin: 0; font-family: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 17px; line-height: 1.55; color: var(--ink); background: var(--page); }
+    a { color: var(--blue); text-underline-offset: 3px; }
     input { font: inherit; margin: 0; }
-    .w3-container { padding: 0.01em 16px; }
-    .w3-padding-large { padding: 12px 24px !important; }
-    .w3-padding { padding: 8px 16px !important; }
-    .w3-input { padding: 8px; display: block; width: 100%; }
-    .w3-border { border: 1px solid #ccc !important; }
-    .w3-round { border-radius: 4px; }
-    .w3-center { text-align: center !important; }
-    .w3-small { font-size: 12px !important; }
-    .w3-text-grey { color: #757575 !important; }
-    .w3-text-blue { color: #2196F3 !important; }
-    body {
-      background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
-      min-height: 100vh;
-    }
-    .app-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-      gap: 12px;
-      margin-top: 24px;
-    }
-    @media (max-width: 600px) {
-      .app-grid { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 10px; }
-      .app-card { min-height: 120px; padding: 10px; }
-      .app-card h3 { font-size: 12px; }
-      .app-card p { font-size: 10px; }
-    }
-    .app-card {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 130px;
-      padding: 12px;
-      border-radius: 8px;
-      background: white;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-      cursor: pointer;
-      transition: all 0.2s ease;
-      text-decoration: none;
-      color: inherit;
-      position: relative;
-    }
-    .star-btn {
-      position: absolute; top: 5px; right: 5px;
-      background: none; border: none;
-      font-size: 15px; cursor: pointer;
-      color: #e0e0e0; line-height: 1; padding: 0;
-      width: 44px; height: 44px; top: 0; right: 0;
-      display: grid; place-items: center;
-      z-index: 1; transition: color 0.1s;
-    }
-    .app-card h3 a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 32px 20px 24px; }
+    .masthead h1 { font-size: clamp(2.2rem, 7vw, 3.6rem); font-weight: 800; letter-spacing: -.035em; line-height: 1; margin: 0; }
+    .masthead h1 span { color: var(--muted); font-weight: 400; }
+    .masthead p { margin: 10px 0 0; color: var(--muted); max-width: 46ch; }
+    #search-input { display: block; width: 100%; max-width: 520px; margin: 24px 0 8px; padding: 12px 16px; font-size: 1.1rem; color: var(--ink); background: var(--paper); border: 2px solid var(--ink); border-radius: 12px; }
+    #search-input::placeholder { color: #5f697c; opacity: 1; }
+    .section-title { font-size: 1rem; font-weight: 700; margin: 28px 0 10px; }
+    .app-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+    .app-card { position: relative; padding: 14px 16px; background: var(--paper); border: 2px solid var(--rule); border-radius: 12px; cursor: pointer; }
+    .app-card:hover { border-color: var(--ink); }
+    .app-card:focus-within { outline: 3px solid var(--blue); outline-offset: 2px; border-color: var(--ink); }
+    .app-card h3 { margin: 0 0 4px; padding-right: 32px; font-size: 1.02rem; font-weight: 700; line-height: 1.3; }
+    .app-card h3 a { color: var(--ink); text-decoration: none; }
     .app-card h3 a::after { content: ""; position: absolute; inset: 0; }
-    .app-card h3 { padding-right: 28px; }
-    .app-card:focus-within { outline: 2px solid #2196f3; outline-offset: 2px; }
     .app-card h3 a:focus { outline: none; }
+    .app-card p { margin: 0; font-size: .88rem; line-height: 1.4; color: var(--muted); }
+    .star-btn { position: absolute; top: 0; right: 0; z-index: 1; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; background: none; border: 0; font-size: 18px; line-height: 1; color: #9aa3b2; cursor: pointer; }
+    .app-card:hover .star-btn { color: var(--edge); }
+    .star-btn.active { color: var(--star) !important; }
+    .divider { border: 0; border-top: 1px solid var(--rule); margin: 24px 0 0; }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-    .app-card:hover .star-btn { color: #bbb; }
-    .star-btn.active { color: #ffc107 !important; }
-    #fav-section { margin-top: 16px; }
-    .fav-title { font-size: 13px; font-weight: 700; color: #888; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 8px; }
-    .app-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    }
-    .app-card h3 {
-      margin: 0 0 4px 0;
-      font-size: 14px;
-      font-weight: 600;
-      line-height: 1.3;
-    }
-    .app-card p {
-      margin: 0;
-      font-size: 11px;
-      color: #666;
-      flex-grow: 1;
-      line-height: 1.3;
-    }
+    footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: .9rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px 20px; }
+    @media (max-width: 600px) { .app-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); } .wrap { padding-top: 20px; } }
   </style>
 </head>
 <body>
-  <div class="w3-container w3-padding-large" style="max-width: 900px; margin: 0 auto;">
+  <div class="wrap">
     <main>
-    <h1 style="margin-bottom: 4px;">No Strings Tools</h1>
-    <p class="w3-text-grey" style="margin-top: 0;">Simple tools that solve one problem well. No strings attached.</p>
+    <header class="masthead">
+      <h1>nostrings<span>.tools</span></h1>
+      <p>Small tools that each do one job. They work offline, with no account and no tracking.</p>
+    </header>
 
-    <input
-      id="search-input"
-      type="text"
-      class="w3-input w3-border w3-round"
-      placeholder="Search apps..."
-      autocomplete="off"
-      aria-label="Search apps by name or description"
-      style="margin-top: 20px; max-width: 400px;"
-    />
+    <input id="search-input" type="search" placeholder="Search tools" autocomplete="off" aria-label="Search tools by name or description" />
 
     <div id="fav-section" hidden>
-      <h2 class="fav-title" style="margin-top:20px;">⭐ Favourites</h2>
+      <h2 class="section-title">⭐ Favourites</h2>
       <div class="app-grid" id="fav-grid"></div>
-      <hr style="border:none; border-top:1px solid #ddd; margin:16px 0 0;" />
+      <hr class="divider" />
     </div>
 
     <div id="data-section" hidden>
-      <h2 class="fav-title" style="margin-top:20px;">🗂️ Your Data</h2>
+      <h2 class="section-title">🗂️ Tools holding your data</h2>
       <div class="app-grid" id="data-grid"></div>
-      <hr style="border:none; border-top:1px solid #ddd; margin:16px 0 0;" />
+      <hr class="divider" />
     </div>
 
-    <h2 class="sr-only">All tools</h2>
+    <h2 class="section-title">All tools</h2>
     <div class="app-grid" id="main-grid">
 <!-- APPS -->
     </div>
     </main>
 
-    <footer class="w3-center w3-padding w3-small w3-text-grey">
-      Free, offline-first, no tracking.
-      <a href="./about/" class="w3-text-blue" style="text-decoration: none;">About</a> ·
-      <a href="https://github.com/tomsik68/no-strings-tools" class="w3-text-blue" style="text-decoration: none;">⑂ Fork me on GitHub</a> ·
-      <a href="https://github.com/sponsors/tomsik68" class="w3-text-blue" style="text-decoration: none;">❤️ Sponsor this project</a>
-      <br />
-      Built by <a href="https://jasku.xyz" class="w3-text-blue" style="text-decoration: none;">Tomáš Jašek</a>
+    <footer>
+      <span>Free, offline-first, no tracking.</span>
+      <a href="./about/">About</a>
+      <a href="https://github.com/tomsik68/no-strings-tools">Source on GitHub</a>
+      <a href="https://github.com/sponsors/tomsik68">Sponsor this project</a>
+      <span>Built by <a href="https://jasku.xyz">Tomáš Jašek</a></span>
     </footer>
   </div>
 
