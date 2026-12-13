@@ -108,7 +108,7 @@ function renderBillCard(bill) {
     <div class="bill-header">
       <input type="text" value="${esc(bill.label)}" placeholder="Bill name (e.g. Dinner)..."
         data-bill="${bill.id}" data-field="label" style="flex:1; font-size:15px;" />
-      <button class="del bill-del nst-icon" data-bill="${bill.id}">Delete bill</button>
+      <button class="del bill-del nst-btn nst-danger" data-bill="${bill.id}">Delete bill</button>
     </div>
     <div class="bill-payer-row">
       <label>Paid by</label>

@@ -39,7 +39,7 @@ function render() {
           </span>
           <button
             data-index="${index}"
-            class="delete-btn w3-button w3-red w3-small w3-round nst-icon"
+            class="delete-btn w3-button w3-red w3-small w3-round nst-btn nst-danger"
             style="padding: 4px 8px; font-size: 12px;"
           >
             Remove

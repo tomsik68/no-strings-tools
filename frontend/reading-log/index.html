@@ -22,9 +22,7 @@
   <style>
     .card { max-width: 540px; margin: 0 auto; }
     .filter-tabs { display: flex; gap: 0; margin-bottom: 14px; border: 1px solid #ddd; border-radius: 8px; overflow: hidden; }
-    .tab { flex: 1; padding: 8px 4px; border: none; background: white; color: #465065; font-size: 13px; font-weight: 600; font-family: inherit; cursor: pointer; text-align: center; }
-    .tab.active { background: #283593; color: white; }
-    .tab:not(:last-child) { border-right: 1px solid #ddd; }
+    .tab { flex: 1; font-size: 13px; cursor: pointer; text-align: center; }
     .book-card { background: white; border-radius: 8px; padding: 13px 16px; margin-bottom: 8px; border: 1px solid #eee; display: flex; gap: 12px; align-items: flex-start; }
     .book-info { flex: 1; min-width: 0; }
     .book-title { font-size: 14px; font-weight: 700; color: #0e1525; }
@@ -35,13 +33,12 @@
     .star.on { color: #8a5a00; }
     .book-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; flex-shrink: 0; }
     .status-select { font-size: 11px; padding: 3px 6px; border: 1px solid #ddd; border-radius: 5px; background: white; color: #465065; font-family: inherit; cursor: pointer; }
-    .del-btn { background: none; border: none; color: #5b6578; cursor: pointer; font-size: 18px; padding: 0 2px; line-height: 1; }
-    .del-btn:hover { color: #a4161a; }
+    .del-btn { cursor: pointer; }
     .add-form { margin-top: 20px; background: white; border-radius: 8px; padding: 16px; border: 1px solid #eee; display: flex; flex-direction: column; gap: 10px; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     @media (max-width: 420px) { .form-row { grid-template-columns: 1fr; } }
     .field { display: flex; flex-direction: column; gap: 4px; }
-    .field label { font-size: 12px; color: #465065; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+    .field label { font-size: 14px; color: #465065; font-weight: 700; }
     .field input, .field select, .field textarea { padding: 9px 11px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; font-family: inherit; background: white; }
     .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: #283593; }
     .field textarea { resize: vertical; min-height: 52px; }
