@@ -25,16 +25,18 @@
       gap: 8px;
       margin-bottom: 16px;
       align-items: center;
+      flex-wrap: wrap;
     }
     .input-group input {
       width: 80px;
+      min-width: 0;
     }
     .input-group label {
       font-weight: 600;
       color: #0e1525;
     }
     .timer-display {
-      font-size: 72px;
+      font-size: clamp(40px, 15vw, 72px);
       font-weight: bold;
       text-align: center;
       font-family: "Courier New", monospace;

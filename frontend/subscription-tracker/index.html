@@ -38,13 +38,13 @@
     .renew-btn { font-size: 11px; cursor: pointer; white-space: nowrap; }
     .del-btn { cursor: pointer; flex-shrink: 0; }
     .add-form { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     @media (max-width: 420px) { .form-row { grid-template-columns: 1fr; } }
-    .form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .form-row-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
     @media (max-width: 420px) { .form-row-3 { grid-template-columns: 1fr; } }
     .field { display: flex; flex-direction: column; gap: 4px; }
     .field label { font-size: 14px; color: #465065; font-weight: 700; }
-    .field input, .field select { padding: 9px 11px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; font-family: inherit; background: white; }
+    .field input, .field select { min-width: 0; width: 100%; padding: 9px 11px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; font-family: inherit; background: white; }
     .field input:focus, .field select:focus { outline: none; border-color: #1565c0; }
     .add-row { display: flex; justify-content: flex-end; }
     .empty { text-align: center; color: #465065; padding: 32px 0; font-size: 14px; }

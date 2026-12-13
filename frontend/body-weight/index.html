@@ -33,10 +33,10 @@
     .weight-val .diff { font-size: 12px; font-weight: 600; margin-left: 5px; }
     .del-btn { cursor: pointer; flex-shrink: 0; }
     .add-form { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .field { display: flex; flex-direction: column; gap: 4px; }
     .field label { font-size: 14px; color: #465065; font-weight: 700; }
-    .field input { padding: 9px 11px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; font-family: inherit; }
+    .field input { min-width: 0; width: 100%; padding: 9px 11px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; font-family: inherit; }
     .field input:focus { outline: none; border-color: #1976d2; }
     .add-row { display: flex; justify-content: flex-end; }
     .empty { text-align: center; color: #465065; padding: 32px 0; font-size: 14px; }
