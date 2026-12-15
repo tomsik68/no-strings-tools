@@ -30,7 +30,7 @@
     .masthead h1 { font-size: clamp(2.2rem, 7vw, 3.6rem); font-weight: 800; letter-spacing: -.035em; line-height: 1; margin: 0; }
     .masthead h1 span { color: var(--muted); font-weight: 400; }
     .masthead p { margin: 10px 0 0; color: var(--muted); max-width: 46ch; }
-    #search-input { display: block; width: 100%; max-width: 520px; margin: 24px 0 8px; padding: 12px 16px; font-size: 1.1rem; color: var(--ink); background: var(--paper); border: 2px solid var(--ink); border-radius: 12px; }
+    #search-input { display: block; width: 100%; margin: 24px 0 8px; padding: 12px 16px; font-size: 1.1rem; color: var(--ink); background: var(--paper); border: 2px solid var(--ink); border-radius: 12px; }
     #search-input::placeholder { color: #5f697c; opacity: 1; }
     .section-title { font-size: 1rem; font-weight: 700; margin: 28px 0 10px; }
     .app-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
@@ -48,6 +48,8 @@
     .divider { border: 0; border-top: 1px solid var(--rule); margin: 24px 0 0; }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: .9rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px 20px; }
+    #to-top { position: fixed; right: 16px; bottom: 16px; z-index: 2; padding: 10px 16px; font: inherit; font-weight: 700; color: var(--paper); background: var(--ink); border: 0; border-radius: 12px; cursor: pointer; }
+    #to-top[hidden] { display: none; }
     @media (max-width: 600px) { .app-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); } .wrap { padding-top: 20px; } }
   </style>
 </head>
@@ -78,6 +80,7 @@
 <!-- APPS -->
     </div>
     </main>
+    <button id="to-top" type="button" hidden><span aria-hidden="true">↑</span> Jump to top</button>
 
     <footer>
       <span>Free, offline-first, no tracking.</span>
@@ -260,6 +263,15 @@
     renderFavSection();
     renderDataSection();
     searchInput.focus();
+
+    // Jump to top: shown once the search box is well out of view
+    const toTop = document.getElementById("to-top");
+    addEventListener("scroll", () => { toTop.hidden = scrollY < innerHeight; }, { passive: true });
+    toTop.addEventListener("click", () => {
+      const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+      scrollTo({ top: 0, behavior: smooth ? "smooth" : "auto" });
+      searchInput.focus({ preventScroll: true });
+    });
   </script>
 </body>
 </html>
