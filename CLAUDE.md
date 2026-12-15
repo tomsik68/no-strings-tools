@@ -114,7 +114,7 @@ Provides:
 1. Create a folder in `frontend/`: `mkdir frontend/new-app`
 2. Write `index.html` with semantic HTML + W3.CSS classes
 3. Add `app.js` if you need interactivity
-4. Link to W3.CSS via CDN; add a small `<style>` block only if W3 isn't enough
+4. Link W3.CSS via CDN, then `<link rel="stylesheet" href="../shared/theme.css" />`; add a small `<style>` block only if W3 isn't enough
 5. Test offline (open as `file:///` or use local server)
 6. Add an entry to `frontend/apps.json`, then run `python3 scripts/generate.py` to regenerate `frontend/index.html` and the sitemap
 7. Push to `main` — GitHub Actions deploys `frontend/` to GitHub Pages automatically

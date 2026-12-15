@@ -1,6 +1,6 @@
 // Offline cache for this app only. Serves from cache, refreshes in the background.
-const CACHE = 'metronome-v1';
-const FILES = ['./', './app.js', '../icon-192.png',
+const CACHE = 'metronome-v2';
+const FILES = ['./', './app.js', '../icon-192.png', '../shared/theme.css',
   'https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css'];
 
 self.addEventListener('install', e => {
