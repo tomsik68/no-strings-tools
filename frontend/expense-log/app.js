@@ -13,9 +13,7 @@ const CATS = {
   other:         { emoji: '📦', label: 'Other' },
 };
 
-function fmtDate(s) {
-  return new Date(s + 'T00:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
-}
+const fmtDate = (s) => nst.fmtDate(s, { month: 'short', day: 'numeric' });
 
 function render() {
   const sorted = [...expenses].sort((a, b) => b.date.localeCompare(a.date));

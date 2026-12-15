@@ -30,10 +30,7 @@ function describe(days) {
   return days > 0 ? `in ${days} day${s}` : `${-days} day${s} ago`;
 }
 
-function formatDate(isoDate) {
-  const [y, m, d] = isoDate.split("-").map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString(undefined, { weekday: "short", year: "numeric", month: "short", day: "numeric" });
-}
+const formatDate = (s) => nst.fmtDate(s, { weekday: "short", year: "numeric", month: "short", day: "numeric" });
 
 function render() {
   listEl.innerHTML = "";

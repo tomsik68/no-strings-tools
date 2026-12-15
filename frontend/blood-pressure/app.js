@@ -2,10 +2,6 @@ let readings = JSON.parse(localStorage.getItem('blood-pressure')) || [];
 
 function save() { localStorage.setItem('blood-pressure', JSON.stringify(readings)); }
 function genId() { return Math.random().toString(36).slice(2, 9); }
-function fmtDate(s) {
-  return new Date(s + 'T00:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
-}
-
 function classify(sys, dia) {
   if (sys > 180 || dia > 120) return { label: 'Crisis',       cls: 'crisis' };
   if (sys >= 140 || dia >= 90) return { label: 'High Stage 2', cls: 'high2' };
@@ -43,7 +39,7 @@ function render() {
     return `<div class="reading-row">
       <div class="reading-bp">${r.systolic}/${r.diastolic}</div>
       <div class="reading-info">
-        <div class="reading-date">${fmtDate(r.date)}</div>
+        <div class="reading-date">${nst.fmtDate(r.date)}</div>
         <div class="reading-pulse">${pulse}</div>
       </div>
       <span class="badge ${cls}">${label}</span>

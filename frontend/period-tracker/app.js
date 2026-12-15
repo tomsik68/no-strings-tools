@@ -2,12 +2,7 @@ let periods = JSON.parse(localStorage.getItem('period-tracker')) || [];
 
 function save() { localStorage.setItem('period-tracker', JSON.stringify(periods)); }
 function genId() { return Math.random().toString(36).slice(2, 9); }
-function daysBetween(from, to) {
-  return Math.round((new Date(to + 'T00:00:00') - new Date(from + 'T00:00:00')) / 86400000);
-}
-function fmtDate(s) {
-  return new Date(s + 'T00:00:00').toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' });
-}
+const fmtDate = (s) => nst.fmtDate(s, { month: 'long', day: 'numeric', year: 'numeric' });
 function fmtShort(s) {
   return new Date(s + 'T00:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
 }
@@ -19,7 +14,7 @@ function sorted() {
 function avgCycleLen() {
   const s = sorted();
   if (s.length < 2) return 28;
-  const diffs = s.slice(1).map((p, i) => daysBetween(s[i].date, p.date));
+  const diffs = s.slice(1).map((p, i) => nst.daysBetween(s[i].date, p.date));
   return Math.round(diffs.reduce((a, b) => a + b, 0) / diffs.length);
 }
 
@@ -34,13 +29,9 @@ function render() {
     statusEl.innerHTML = '<div class="status-card"><div class="status-main">Log your first period to get started</div></div>';
   } else {
     const last = s[s.length - 1].date;
-    const cycleDay = daysBetween(last, today) + 1;
-    const nextDate = (() => {
-      const d = new Date(last + 'T00:00:00');
-      d.setDate(d.getDate() + avgLen);
-      return nst.isoDate(d);
-    })();
-    const daysToNext = daysBetween(today, nextDate);
+    const cycleDay = nst.daysBetween(last, today) + 1;
+    const nextDate = nst.addDays(last, avgLen);
+    const daysToNext = nst.daysBetween(today, nextDate);
     let mainText, subText, late = false;
     if (daysToNext > 0) {
       mainText = `Day ${cycleDay} of your cycle`;
@@ -75,7 +66,7 @@ function render() {
     const rev = [...s].reverse();
     list.innerHTML = rev.map((p, i, arr) => {
       const next = arr[i + 1];
-      const cycleLen = next ? `${daysBetween(p.date, next.date)}-day cycle` : '';
+      const cycleLen = next ? `${nst.daysBetween(p.date, next.date)}-day cycle` : '';
       return `<div class="period-row">
         <span class="period-date">${fmtShort(p.date)}</span>
         <span class="period-cycle">${cycleLen}</span>

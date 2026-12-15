@@ -2,14 +2,6 @@ let visits = JSON.parse(localStorage.getItem('doctor-visits')) || [];
 
 function save() { localStorage.setItem('doctor-visits', JSON.stringify(visits)); }
 function genId() { return Math.random().toString(36).slice(2, 9); }
-function daysBetween(from, to) {
-  return Math.round((new Date(to + 'T00:00:00') - new Date(from + 'T00:00:00')) / 86400000);
-}
-
-function formatDate(str) {
-  return new Date(str + 'T00:00:00').toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
-}
-
 const INTERVAL_LABELS = { 3: '3 months', 6: '6 months', 12: '1 year', 24: '2 years', 36: '3 years' };
 
 function render() {
@@ -22,7 +14,7 @@ function render() {
   const today = nst.today();
   const sorted = visits.map(v => {
     const due = nst.addMonths(v.lastVisit, v.intervalMonths);
-    const days = daysBetween(today, due);
+    const days = nst.daysBetween(today, due);
     return { ...v, due, days };
   }).sort((a, b) => a.days - b.days);
 
@@ -52,9 +44,9 @@ function render() {
           <button class="visit-del nst-icon" data-id="${v.id}" title="Remove">×</button>
         </div>
         <div class="visit-meta">
-          <span>Last: ${formatDate(v.lastVisit)}</span>
+          <span>Last: ${nst.fmtDate(v.lastVisit)}</span>
           <span>·</span>
-          <span>Due: ${formatDate(v.due)}</span>
+          <span>Due: ${nst.fmtDate(v.due)}</span>
           <span>·</span>
           <span>Every ${intervalLabel}</span>
         </div>

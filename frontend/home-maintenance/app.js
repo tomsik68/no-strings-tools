@@ -3,22 +3,14 @@ const KEY = 'home-maintenance';
 let tasks = JSON.parse(localStorage.getItem(KEY) || '[]');
 
 const save = () => localStorage.setItem(KEY, JSON.stringify(tasks));
-function daysBetween(a, b) {
-  return Math.round((new Date(b + 'T00:00:00') - new Date(a + 'T00:00:00')) / 86400000);
-}
-
 function classify(task) {
   const due = nst.addMonths(task.lastService, task.intervalMonths);
   const today = nst.today();
-  const days = daysBetween(today, due);
+  const days = nst.daysBetween(today, due);
   const warningDays = Math.max(7, task.intervalMonths * 9);
   if (days < 0)  return { cls: 'overdue', label: `Overdue ${Math.abs(days)}d`, due };
   if (days <= warningDays) return { cls: 'soon', label: `Due in ${days}d`, due };
   return { cls: 'ok', label: `OK — ${days}d left`, due };
-}
-
-function fmtDate(d) {
-  return new Date(d + 'T00:00:00').toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
 }
 
 function render() {
@@ -40,7 +32,7 @@ function render() {
         <span class="status-badge ${cls}">${label}</span>
         <button class="task-del nst-icon" data-id="${t.id}" aria-label="Delete">×</button>
       </div>
-      <div class="task-meta">Last: ${fmtDate(t.lastService)} · Due: ${fmtDate(due)} · every ${t.intervalMonths} month${t.intervalMonths !== 1 ? 's' : ''}</div>
+      <div class="task-meta">Last: ${nst.fmtDate(t.lastService)} · Due: ${nst.fmtDate(due)} · every ${t.intervalMonths} month${t.intervalMonths !== 1 ? 's' : ''}</div>
       <button class="log-btn nst-btn nst-primary" data-id="${t.id}">✓ Done today</button>
     </div>`;
   }).join('');

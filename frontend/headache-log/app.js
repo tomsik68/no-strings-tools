@@ -20,9 +20,7 @@ function avgSev() {
   return avg.toFixed(1);
 }
 
-function fmtDate(d) {
-  return new Date(d + 'T00:00:00').toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
-}
+const fmtDate = (s) => nst.fmtDate(s, { weekday: 'short', month: 'short', day: 'numeric' });
 
 function renderStats() {
   document.getElementById('stats').innerHTML = `<div class="stats-row">

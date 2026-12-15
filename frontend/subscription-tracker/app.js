@@ -18,20 +18,12 @@ function monthlyEquiv(cost, cycle) {
   return cost;
 }
 
-function daysBetween(a, b) {
-  return Math.round((new Date(b + 'T00:00:00') - new Date(a + 'T00:00:00')) / 86400000);
-}
-
 function classify(sub) {
   const today = nst.today();
-  const days = daysBetween(today, sub.nextRenewal);
+  const days = nst.daysBetween(today, sub.nextRenewal);
   if (days < 0)  return { cls: 'overdue', label: `Overdue ${Math.abs(days)}d` };
   if (days <= 7) return { cls: 'soon', label: `Renews in ${days}d` };
   return { cls: 'ok', label: `${days}d left` };
-}
-
-function fmtDate(d) {
-  return new Date(d + 'T00:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
 }
 
 const CYCLE_LABELS = { monthly: 'monthly', quarterly: 'quarterly', yearly: 'yearly' };
@@ -61,7 +53,7 @@ function render() {
     return `<div class="sub-card">
       <div class="sub-info">
         <div class="sub-name">${nst.esc(s.name)}</div>
-        <div class="sub-meta">${costStr}${meqStr} · renews ${fmtDate(s.nextRenewal)}</div>
+        <div class="sub-meta">${costStr}${meqStr} · renews ${nst.fmtDate(s.nextRenewal)}</div>
       </div>
       <div class="sub-right">
         <span class="status-badge ${cls}">${label}</span>

@@ -15,10 +15,6 @@ let state = load();
 let activeCar = state.cars[0]?.id || null;
 
 function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
-function fmtDate(s) {
-  return new Date(s + 'T00:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
-}
-
 function carFillups() {
   return state.fillups.filter(f => f.carId === activeCar);
 }
@@ -85,7 +81,7 @@ function renderList(fups) {
     return `<div class="fillup-row">
       <div class="fillup-body">
         <div class="fillup-top">
-          <span class="fillup-date">${fmtDate(f.date)}</span>
+          <span class="fillup-date">${nst.fmtDate(f.date)}</span>
           <span class="fillup-odo">${f.odometer.toLocaleString()} km</span>
         </div>
         <div class="fillup-bottom">${f.litres} L &middot; <strong>${total}</strong> &middot; ${d} &middot; ${c}</div>

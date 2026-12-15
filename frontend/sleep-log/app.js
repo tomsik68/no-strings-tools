@@ -23,9 +23,7 @@ function durationColor(mins) {
   return '#1976d2';
 }
 
-function fmtDate(s) {
-  return new Date(s + 'T00:00:00').toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
-}
+const fmtDate = (s) => nst.fmtDate(s, { weekday: 'short', month: 'short', day: 'numeric' });
 
 function render() {
   const sorted = [...entries].sort((a, b) => b.date.localeCompare(a.date));

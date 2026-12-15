@@ -6,8 +6,7 @@ const save = () => localStorage.setItem(KEY, JSON.stringify(entries));
 function fmtDate(d) {
   const dt = new Date(d + 'T00:00:00');
   const today = nst.today();
-  const yesterday = new Date(); yesterday.setDate(yesterday.getDate() - 1);
-  const yStr = nst.isoDate(yesterday);
+  const yStr = nst.addDays(today, -1);
   if (d === today) return 'Today';
   if (d === yStr) return 'Yesterday';
   return dt.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });

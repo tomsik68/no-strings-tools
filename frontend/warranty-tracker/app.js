@@ -8,20 +8,12 @@ function expiryDate(bought, months) {
   return nst.isoDate(d);
 }
 
-function daysBetween(a, b) {
-  return Math.round((new Date(b + "T00:00:00") - new Date(a + "T00:00:00")) / 86400000);
-}
-
 function classify(exp) {
-  const days = daysBetween(nst.today(), exp);
+  const days = nst.daysBetween(nst.today(), exp);
   if (days < 0) return { cls: "w3-red", label: `Expired ${Math.abs(days)}d ago` };
   if (days <= 30) return { cls: "w3-orange", label: `${days}d left` };
   if (days <= 90) return { cls: "w3-amber", label: `${days}d left` };
   return { cls: "w3-green", label: `${days}d left` };
-}
-
-function fmtDate(s) {
-  return new Date(s + "T00:00:00").toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
 }
 
 function render() {
@@ -39,7 +31,7 @@ function render() {
       <div style="display: flex; align-items: flex-start; gap: 10px;">
         <div style="flex: 1; min-width: 0;">
           <div style="font-weight: 600;">${nst.esc(it.name)}</div>
-          <div class="w3-text-grey w3-small">Bought ${nst.esc(fmtDate(it.bought))} · ${it.months} mo · expires ${nst.esc(fmtDate(it.exp))}</div>
+          <div class="w3-text-grey w3-small">Bought ${nst.esc(nst.fmtDate(it.bought))} · ${it.months} mo · expires ${nst.esc(nst.fmtDate(it.exp))}</div>
           ${it.note ? `<div class="w3-text-grey w3-small">${nst.esc(it.note)}</div>` : ""}
         </div>
         <span class="w3-tag w3-round ${cls}" style="white-space: nowrap;">${label}</span>

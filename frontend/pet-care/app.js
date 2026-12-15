@@ -16,27 +16,17 @@ function lastOf(pet, type) {
   return logs[0] || null;
 }
 
-function daysBetween(a, b) {
-  return Math.round((new Date(b + "T00:00:00") - new Date(a + "T00:00:00")) / 86400000);
-}
-
 function statusFor(pet, care) {
   const last = lastOf(pet, care.id);
   if (!last) return { cls: "w3-grey", text: "Never" };
   if (!care.days) {
-    return { cls: "w3-blue", text: last.note ? `${last.note} · ${fmtDate(last.date)}` : fmtDate(last.date) };
+    return { cls: "w3-blue", text: last.note ? `${last.note} · ${nst.fmtDate(last.date)}` : nst.fmtDate(last.date) };
   }
-  const due = new Date(last.date + "T00:00:00");
-  due.setDate(due.getDate() + care.days);
-  const dueStr = nst.isoDate(due);
-  const d = daysBetween(nst.today(), dueStr);
+  const dueStr = nst.addDays(last.date, care.days);
+  const d = nst.daysBetween(nst.today(), dueStr);
   if (d < 0) return { cls: "w3-red", text: `${Math.abs(d)}d overdue` };
   if (d <= 14) return { cls: "w3-orange", text: `due in ${d}d` };
-  return { cls: "w3-green", text: `ok · ${fmtDate(last.date)}` };
-}
-
-function fmtDate(s) {
-  return new Date(s + "T00:00:00").toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+  return { cls: "w3-green", text: `ok · ${nst.fmtDate(last.date)}` };
 }
 
 function render() {

@@ -14,14 +14,6 @@ function addInterval(dateStr, value, unit) {
   return nst.isoDate(d);
 }
 
-function daysBetween(from, to) {
-  return Math.round((new Date(to + 'T00:00:00') - new Date(from + 'T00:00:00')) / 86400000);
-}
-
-function formatDate(str) {
-  return new Date(str + 'T00:00:00').toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
-}
-
 function formatInterval(value, unit) {
   if (unit === 'days') return value === 1 ? '1 day' : `${value} days`;
   if (unit === 'months') return value === 1 ? '1 month' : `${value} months`;
@@ -39,7 +31,7 @@ function render() {
   const today = nst.today();
   const sorted = vaccinations.map(v => {
     const due = addInterval(v.lastDose, v.intervalValue, v.intervalUnit);
-    const days = daysBetween(today, due);
+    const days = nst.daysBetween(today, due);
     return { ...v, due, days };
   }).sort((a, b) => a.days - b.days);
 
@@ -74,9 +66,9 @@ function render() {
           <button class="vax-del nst-icon" data-id="${v.id}" title="Remove">×</button>
         </div>
         <div class="vax-meta">
-          <span>Last: ${formatDate(v.lastDose)}</span>
+          <span>Last: ${nst.fmtDate(v.lastDose)}</span>
           <span>·</span>
-          <span>Due: ${formatDate(v.due)}</span>
+          <span>Due: ${nst.fmtDate(v.due)}</span>
           <span>·</span>
           <span>Every ${intervalLabel}</span>
         </div>

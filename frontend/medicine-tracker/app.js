@@ -23,9 +23,7 @@ function render() {
     const taken = !!takenTime;
 
     const dots = Array.from({ length: 7 }, (_, i) => {
-      const d = new Date();
-      d.setDate(d.getDate() - (6 - i));
-      const key = nst.isoDate(d);
+      const key = nst.addDays(nst.today(), -(6 - i));
       const t = med.log[key];
       const isToday = key === today;
       return `<div class="med-dot${t ? ' taken' : ''}${isToday ? ' today' : ''}" title="${key}${t ? ': ' + t : ''}"></div>`;

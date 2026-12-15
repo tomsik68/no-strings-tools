@@ -23,9 +23,7 @@ function streak(habit) {
 
 function historyDots(habit) {
   return Array.from({ length: HISTORY_DAYS }, (_, i) => {
-    const d = new Date();
-    d.setDate(d.getDate() - (HISTORY_DAYS - 1 - i));
-    return { key: nst.isoDate(d), isToday: i === HISTORY_DAYS - 1 };
+    return { key: nst.addDays(nst.today(), -(HISTORY_DAYS - 1 - i)), isToday: i === HISTORY_DAYS - 1 };
   });
 }
 

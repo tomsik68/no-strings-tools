@@ -14,8 +14,7 @@ function renderDots() {
   const today = nst.today();
   const days = [];
   for (let i = 29; i >= 0; i--) {
-    const d = new Date(); d.setDate(d.getDate() - i);
-    days.push(nst.isoDate(d));
+    days.push(nst.addDays(nst.today(), -i));
   }
   grid.innerHTML = days.map(d => {
     const filled = data[d] && data[d].some(s => s.trim());

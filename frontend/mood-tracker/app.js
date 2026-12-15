@@ -37,9 +37,7 @@ function render() {
 
   const history = document.getElementById('mood-history');
   const days = Array.from({ length: 30 }, (_, i) => {
-    const d = new Date();
-    d.setDate(d.getDate() - (29 - i));
-    return nst.isoDate(d);
+    return nst.addDays(nst.today(), -(29 - i));
   });
   history.innerHTML = days.map(date => {
     const m = moods[date];

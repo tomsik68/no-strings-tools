@@ -2,9 +2,7 @@ let entries = JSON.parse(localStorage.getItem('body-weight')) || [];
 
 function save() { localStorage.setItem('body-weight', JSON.stringify(entries)); }
 function genId() { return Math.random().toString(36).slice(2, 9); }
-function fmtDate(s) {
-  return new Date(s + 'T00:00:00').toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
-}
+const fmtDate = (s) => nst.fmtDate(s, { weekday: 'short', month: 'short', day: 'numeric' });
 
 function diffHtml(diff) {
   if (diff === null) return '';

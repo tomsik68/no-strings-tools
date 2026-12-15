@@ -3,18 +3,10 @@ let plants = JSON.parse(localStorage.getItem('plant-watering')) || [];
 function save() { localStorage.setItem('plant-watering', JSON.stringify(plants)); }
 function genId() { return Math.random().toString(36).slice(2, 9); }
 function dueDate(p) {
-  const d = new Date(p.lastWatered + 'T00:00:00');
-  d.setDate(d.getDate() + p.intervalDays);
-  return nst.isoDate(d);
+  return nst.addDays(p.lastWatered, p.intervalDays);
 }
 
-function daysBetween(from, to) {
-  return Math.round((new Date(to + 'T00:00:00') - new Date(from + 'T00:00:00')) / 86400000);
-}
-
-function fmtDate(s) {
-  return new Date(s + 'T00:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
-}
+const fmtDate = (s) => nst.fmtDate(s, { month: 'short', day: 'numeric' });
 
 const INTERVAL_LABELS = {
   1: 'every day', 2: 'every 2 days', 3: 'every 3 days', 5: 'every 5 days',
@@ -29,7 +21,7 @@ function render() {
   }
 
   const today = nst.today();
-  const sorted = plants.map(p => ({ ...p, due: dueDate(p), days: daysBetween(today, dueDate(p)) }))
+  const sorted = plants.map(p => ({ ...p, due: dueDate(p), days: nst.daysBetween(today, dueDate(p)) }))
     .sort((a, b) => a.days - b.days);
 
   container.innerHTML = sorted.map(p => {
