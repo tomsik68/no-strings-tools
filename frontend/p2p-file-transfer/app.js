@@ -1,19 +1,9 @@
 const ID_PREFIX = 'NOSTRINGS-FILETX-';
 
-// STUN for direct P2P; free public TURN relays as fallback for networks
-// that block UDP or isolate clients (public WiFi, corporate, CGNAT)
-const ICE_CONFIG = {
-  iceServers: [
-    { urls: 'stun:stun.l.google.com:19302' },
-    { urls: 'turn:openrelay.metered.ca:80', username: 'openrelayproject', credential: 'openrelayproject' },
-    { urls: 'turn:openrelay.metered.ca:443', username: 'openrelayproject', credential: 'openrelayproject' },
-    { urls: 'turn:openrelay.metered.ca:443?transport=tcp', username: 'openrelayproject', credential: 'openrelayproject' },
-  ],
-};
 const CHUNK_SIZE = 64 * 1024;
 const BUFFER_HIGH = 1024 * 1024;
 
-if (typeof Peer === 'undefined') {
+if (!p2p.available()) {
   document.body.insertAdjacentHTML('afterbegin',
     '<p class="w3-panel w3-pale-red w3-border w3-round" style="max-width:520px;margin:16px auto">PeerJS failed to load — this app needs a network connection to start (and for peer discovery).</p>');
 }
@@ -24,13 +14,6 @@ const receiving = new Map(); // id → { name, size, chunks[], received, fillEl,
 const sending = new Map(); // id → { size, fillEl, subEl, ackBytes }
 
 // --- Utilities ---
-
-function generateCode() {
-  const chars = "23456789ABCDEFGHJKMNPQRSTUVWXYZ"; // no 0/O, 1/I/L lookalikes
-  let code = "";
-  for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
-  return code;
-}
 
 function fmtSize(bytes) {
   if (bytes < 1024) return bytes + ' B';
@@ -184,51 +167,40 @@ function resetToInit() {
 function startSession() {
   document.getElementById('step-init').hidden = true;
   document.getElementById('step-start').hidden = false;
-  const code = generateCode();
-  document.getElementById('start-code').textContent = code;
-  setStatus('start-status', 'Waiting for the other device…', 'info');
+  setStatus('start-status', 'Connecting…', 'info');
 
-  peer = new Peer(ID_PREFIX + code, { config: ICE_CONFIG });
-  peer.on('connection', c => {
-    wireConn(c);
-    // conn.on('open') fires after wireConn, so onConnected handles the rest
-  });
-  peer.on('error', err => {
-    const msg = err.type === 'unavailable-id'
-      ? 'Code already in use — try again'
-      : 'Connection error: ' + err.type;
-    setStatus('start-status', msg, 'error');
+  peer = p2p.host(ID_PREFIX, {
+    onCode: code => { document.getElementById('start-code').textContent = code; },
+    onReady: () => setStatus('start-status', 'Waiting for the other device…', 'info'),
+    onError: msg => setStatus('start-status', msg, 'error'),
+    onConnection: wireConn, // conn.on('open') fires after wireConn, so onConnected handles the rest
   });
 }
 
 // --- Join session (enters code) ---
 
 function joinSession() {
-  const code = document.getElementById('join-code').value.trim().toUpperCase();
+  const code = p2p.normalize(document.getElementById('join-code').value);
   if (code.length < 4) { document.getElementById('join-code').focus(); return; }
   document.getElementById('connect-btn').disabled = true;
   setStatus('join-status', 'Connecting…', 'info');
 
-  peer = new Peer({ config: ICE_CONFIG });
-  peer.on('open', () => {
-    const c = peer.connect(ID_PREFIX + code, { reliable: true });
-    wireConn(c);
-    conn.on('open', () => {
-      document.getElementById('step-join').hidden = true;
-    });
-    conn.on('error', () => {
+  peer = p2p.join(ID_PREFIX, code, {
+    onError: msg => {
+      setStatus('join-status', msg, 'error');
       document.getElementById('connect-btn').disabled = false;
-      setStatus('join-status', 'Connection failed. Check the code and try again.', 'error');
-    });
-  });
-  peer.on('error', err => {
-    const msg = err.type === 'peer-unavailable'
-      ? `Code "${code}" not found — check it and try again`
-      : 'Error: ' + err.type;
-    setStatus('join-status', msg, 'error');
-    document.getElementById('connect-btn').disabled = false;
-    try { peer?.destroy(); } catch (_) {}
-    peer = null;
+      peer = null;
+    },
+    onConnect: c => {
+      wireConn(c);
+      conn.on('open', () => {
+        document.getElementById('step-join').hidden = true;
+      });
+      conn.on('error', () => {
+        document.getElementById('connect-btn').disabled = false;
+        setStatus('join-status', 'Connection failed. Check the code and try again.', 'error');
+      });
+    },
   });
 }
 
@@ -259,7 +231,7 @@ document.getElementById('copy-code-btn').addEventListener('click', async () => {
 
 document.getElementById('copy-url-btn').addEventListener('click', async () => {
   const code = document.getElementById('start-code').textContent;
-  if (!(await nst.copy(location.href.split('#')[0] + '#' + code))) return;
+  if (!(await nst.copy(p2p.inviteUrl(code)))) return;
   const btn = document.getElementById('copy-url-btn');
   const orig = btn.textContent;
   btn.textContent = '✓ Copied';
@@ -287,7 +259,7 @@ fileInput.addEventListener('change', () => {
 document.getElementById('new-session-btn').addEventListener('click', resetToInit);
 
 // Invite link: pre-fill join code from URL hash
-const linkCode = location.hash.replace('#', '').trim().toUpperCase();
+const linkCode = p2p.linkCode();
 if (linkCode.length >= 4) {
   document.getElementById('join-code').value = linkCode;
   document.getElementById('step-init').hidden = true;

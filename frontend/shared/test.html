@@ -11,6 +11,7 @@
     #summary { font-size: 1.3rem; font-weight: bold; }
   </style>
   <script src="core.js"></script>
+  <script src="p2p.js"></script>
 </head>
 <body>
   <h1>Shared layer tests</h1>
@@ -118,6 +119,81 @@
     });
 
     test("nst is frozen", () => eq(Object.isFrozen(nst), true));
+
+    // --- p2p.js, against a fake PeerJS ---
+    class FakeConn { constructor() { this.h = {}; } on(e, f) { this.h[e] = f; } emit(e, x) { this.h[e]?.(x); } }
+    class FakePeer {
+      constructor(id) { this.id = id; this.h = {}; this.destroyed = false; FakePeer.all.push(this); }
+      on(e, f) { this.h[e] = f; }
+      emit(e, x) { this.h[e]?.(x); }
+      connect(id) { this.conn = new FakeConn(); this.connId = id; return this.conn; }
+      destroy() { this.destroyed = true; }
+    }
+    FakePeer.all = [];
+    window.Peer = FakePeer;
+    const err = (type) => ({ type });
+
+    test("p2p.code is 6 unambiguous characters", () => {
+      for (let i = 0; i < 200; i++) if (!/^[2-9A-HJKMNP-Z]{6}$/.test(p2p.code())) throw new Error(p2p.code());
+    });
+    test("p2p.normalize tidies typed codes", () => eq(p2p.normalize(" ab-c 234 "), "ABC234"));
+    test("p2p.linkCode reads only valid codes from the hash", () => {
+      const old = location.hash;
+      location.hash = "abc234"; eq(p2p.linkCode(), "ABC234");
+      location.hash = "<img>"; eq(p2p.linkCode(), "");
+      location.hash = "AB0O1I"; eq(p2p.linkCode(), "");
+      location.hash = old;
+    });
+    test("p2p.message is friendly for common errors", () => {
+      eq(p2p.message(err("peer-unavailable"), "ABC234"), 'Code "ABC234" not found — check it and try again');
+      eq(p2p.message(err("network")).startsWith("Can't reach"), true);
+      eq(p2p.message(err("weird")), "Connection failed (weird) — try again");
+    });
+    test("host retries a taken code with a new one", () => {
+      FakePeer.all = []; const codes = []; let ready = null, error = null;
+      const s = p2p.host("T-", { onCode: (c) => codes.push(c), onReady: (c) => (ready = c), onError: (m) => (error = m) });
+      FakePeer.all[0].emit("error", err("unavailable-id"));
+      eq([FakePeer.all.length, FakePeer.all[0].destroyed, codes.length], [2, true, 2]);
+      FakePeer.all[1].emit("open");
+      eq([ready, error, FakePeer.all[1].id], [codes[1], null, "T-" + codes[1]]);
+      s.destroy(); eq(FakePeer.all[1].destroyed, true);
+    });
+    test("host gives up after 3 taken codes with a message", () => {
+      FakePeer.all = []; let error = null;
+      p2p.host("T-", { onError: (m) => (error = m) });
+      for (let i = 0; i < 3; i++) FakePeer.all[i].emit("error", err("unavailable-id"));
+      eq([FakePeer.all.length, error, FakePeer.all[2].destroyed], [3, "That code is taken — try again", true]);
+    });
+    test("host keeps a live session when the server drops", () => {
+      FakePeer.all = []; let error = null;
+      const s = p2p.host("T-", { onError: (m) => (error = m) });
+      FakePeer.all[0].emit("open"); FakePeer.all[0].emit("error", err("network"));
+      eq([FakePeer.all[0].destroyed, s.destroyed, error.startsWith("Can't reach")], [false, false, true]);
+    });
+    test("join connects to prefix + code and hands over the connection", () => {
+      FakePeer.all = []; let got = null;
+      p2p.join("T-", "ABC234", { onConnect: (c) => (got = c) });
+      FakePeer.all[0].emit("open");
+      eq([FakePeer.all[0].connId, got === FakePeer.all[0].conn], ["T-ABC234", true]);
+    });
+    test("failed join destroys the peer and explains", () => {
+      FakePeer.all = []; let error = null;
+      const s = p2p.join("T-", "ABC234", { onError: (m) => (error = m) });
+      FakePeer.all[0].emit("open"); FakePeer.all[0].emit("error", err("peer-unavailable"));
+      eq([FakePeer.all[0].destroyed, s.destroyed, error], [true, true, 'Code "ABC234" not found — check it and try again']);
+    });
+    test("join keeps an open connection when the server drops", () => {
+      FakePeer.all = []; let error = null;
+      p2p.join("T-", "ABC234", { onError: (m) => (error = m) });
+      FakePeer.all[0].emit("open"); FakePeer.all[0].conn.emit("open"); FakePeer.all[0].emit("error", err("disconnected"));
+      eq([FakePeer.all[0].destroyed, error], [false, null]);
+    });
+    test("no callbacks after destroy", () => {
+      FakePeer.all = []; let error = null;
+      const s = p2p.host("T-", { onError: (m) => (error = m) });
+      s.destroy(); FakePeer.all[0].emit("error", err("network"));
+      eq(error, null);
+    });
 
     document.getElementById("summary").textContent =
       failed ? `${failed} failed, ${passed} passed` : `All ${passed} passed`;

@@ -1,0 +1,28 @@
+<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><title>p2p live</title>
+<!-- Manual check for shared/p2p.js against the real PeerJS broker: hosts a session, joins it from
+     the same page and sends a message each way. Needs internet. Ends with "DONE ok". -->
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="p2p.js"></script>
+<pre id="log"></pre>
+<script>
+const log = (m) => { document.getElementById("log").textContent += m + "\n"; document.title = m; };
+const PREFIX = "NOSTRINGS-SELFTEST-";
+let guest;
+const host = p2p.host(PREFIX, {
+  onReady: (code) => {
+    log("host ready " + code);
+    guest = p2p.join(PREFIX, code, {
+      onConnect: (conn) => {
+        conn.on("open", () => { log("guest open"); conn.send("ping"); });
+        conn.on("data", (d) => { log("guest got " + d); host.destroy(); guest.destroy(); log("DONE ok"); });
+      },
+      onError: (m) => log("DONE guest error: " + m),
+    });
+  },
+  onConnection: (conn) => conn.on("data", (d) => { log("host got " + d); conn.send("pong"); }),
+  onError: (m) => log("DONE host error: " + m),
+});
+// a join to a code nobody hosts must fail with the friendly message and clean up
+const bad = p2p.join(PREFIX, "ZZZZZZ", { onConnect: () => {}, onError: (m) => log("missing-code error: " + m + " | destroyed=" + bad.destroyed) });
+setTimeout(() => log("DONE timeout"), 25000);
+</script>

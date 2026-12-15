@@ -18,16 +18,6 @@ const fileInput = document.getElementById("file-input");
 // on the public PeerJS broker
 const ID_PREFIX = "NOSTRINGSCHAT-";
 
-// STUN for direct P2P; free public TURN relays as fallback for networks
-// that block UDP or isolate clients (public WiFi, corporate, CGNAT)
-const ICE_CONFIG = {
-  iceServers: [
-    { urls: "stun:stun.l.google.com:19302" },
-    { urls: "turn:openrelay.metered.ca:80", username: "openrelayproject", credential: "openrelayproject" },
-    { urls: "turn:openrelay.metered.ca:443", username: "openrelayproject", credential: "openrelayproject" },
-    { urls: "turn:openrelay.metered.ca:443?transport=tcp", username: "openrelayproject", credential: "openrelayproject" },
-  ],
-};
 const CHUNK_SIZE = 64 * 1024;
 const BUFFER_HIGH = 1024 * 1024;
 
@@ -46,15 +36,8 @@ function showStatus(message, type = "info") {
   setupStatus.className = `status ${type}`;
 }
 
-if (typeof Peer === "undefined") {
+if (!p2p.available()) {
   showStatus("PeerJS failed to load — this app needs a network connection to start (and for peer discovery).", "error");
-}
-
-function generateCode() {
-  const chars = "23456789ABCDEFGHJKMNPQRSTUVWXYZ"; // no 0/O, 1/I/L lookalikes
-  let code = "";
-  for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
-  return code;
 }
 
 function timeStr(ts) {
@@ -263,22 +246,19 @@ createBtn.addEventListener("click", () => {
   if (!myName) return;
 
   isHost = true;
-  const code = generateCode();
   showStatus("Creating room...", "info");
-  peer = new Peer(ID_PREFIX + code, { config: ICE_CONFIG });
-
-  peer.on("open", (id) => {
-    console.log("[p2p-chat] hosting room", code, "as", id);
-    showChat(code);
-    updateMembers([myName]);
-    addSystem(`Room ${code} created. Share the code. The room closes when you close this tab.`);
-  });
-
-  peer.on("connection", hostHandleConnection);
-
-  peer.on("error", (err) => {
-    console.error("[p2p-chat] peer error:", err.type, err);
-    showStatus("Error: " + err.type, "error");
+  peer = p2p.host(ID_PREFIX, {
+    onReady: (code) => {
+      console.log("[p2p-chat] hosting room", code);
+      showChat(code);
+      updateMembers([myName]);
+      addSystem(`Room ${code} created. Share the code. The room closes when you close this tab.`);
+    },
+    onConnection: hostHandleConnection,
+    onError: (msg, err) => {
+      console.error("[p2p-chat] peer error:", err.type, err);
+      showStatus(msg, "error");
+    },
   });
 });
 
@@ -288,7 +268,7 @@ joinBtn.addEventListener("click", () => {
   myName = getName();
   if (!myName) return;
 
-  const code = codeInput.value.trim().toUpperCase();
+  const code = p2p.normalize(codeInput.value);
   if (!code) {
     showStatus("Enter a room code, or click Create Room", "error");
     codeInput.focus();
@@ -296,46 +276,42 @@ joinBtn.addEventListener("click", () => {
   }
 
   showStatus("Connecting...", "info");
-  peer = new Peer({ config: ICE_CONFIG });
+  peer = p2p.join(ID_PREFIX, code, {
+    onError: (msg, err) => {
+      console.error("[p2p-chat] peer error:", err.type, err);
+      showStatus(msg, "error");
+      peer = null;
+    },
+    onConnect: (conn) => {
+      console.log("[p2p-chat] joining room", code);
+      hostConn = conn;
 
-  peer.on("open", (id) => {
-    console.log("[p2p-chat] peer open as", id, "- joining room", code);
-    hostConn = peer.connect(ID_PREFIX + code, { reliable: true });
+      hostConn.on("open", () => {
+        console.log("[p2p-chat] connected to host");
+        hostConn.send({ type: "join", name: myName });
+        showChat(code);
+        addSystem(`Joined room ${code}`);
+      });
 
-    hostConn.on("open", () => {
-      console.log("[p2p-chat] connected to host");
-      hostConn.send({ type: "join", name: myName });
-      showChat(code);
-      addSystem(`Joined room ${code}`);
-    });
+      hostConn.on("data", (msg) => {
+        if (!msg || typeof msg.type !== "string") return;
+        if (msg.type === "chat") addChat(msg.name, msg.text, msg.ts);
+        else if (msg.type === "system") addSystem(msg.text);
+        else if (msg.type === "roster") updateMembers(msg.names);
+        else if (msg.type === "file-start") handleFileStart(msg);
+        else if (msg.type === "file-chunk") handleFileChunk(msg);
+      });
 
-    hostConn.on("data", (msg) => {
-      if (!msg || typeof msg.type !== "string") return;
-      if (msg.type === "chat") addChat(msg.name, msg.text, msg.ts);
-      else if (msg.type === "system") addSystem(msg.text);
-      else if (msg.type === "roster") updateMembers(msg.names);
-      else if (msg.type === "file-start") handleFileStart(msg);
-      else if (msg.type === "file-chunk") handleFileChunk(msg);
-    });
+      hostConn.on("close", () => {
+        console.log("[p2p-chat] host connection closed");
+        addSystem("Room closed (host left). Refresh to start over.");
+        msgInput.disabled = true;
+        sendBtn.disabled = true;
+        attachBtn.disabled = true;
+      });
 
-    hostConn.on("close", () => {
-      console.log("[p2p-chat] host connection closed");
-      addSystem("Room closed (host left). Refresh to start over.");
-      msgInput.disabled = true;
-      sendBtn.disabled = true;
-      attachBtn.disabled = true;
-    });
-
-    hostConn.on("error", (err) => console.error("[p2p-chat] host connection error:", err));
-  });
-
-  peer.on("error", (err) => {
-    console.error("[p2p-chat] peer error:", err.type, err);
-    if (err.type === "peer-unavailable") {
-      showStatus(`Room ${code} not found — check the code`, "error");
-    } else {
-      showStatus("Error: " + err.type, "error");
-    }
+      hostConn.on("error", (err) => console.error("[p2p-chat] host connection error:", err));
+    },
   });
 });
 
@@ -379,7 +355,7 @@ copyCodeBtn.addEventListener("click", async () => {
 
 const copyLinkBtn = document.getElementById("copy-link-btn");
 copyLinkBtn.addEventListener("click", async () => {
-  const url = location.href.split("#")[0] + "#" + roomCodeEl.textContent;
+  const url = p2p.inviteUrl(roomCodeEl.textContent);
   if (!(await nst.copy(url))) return;
   copyLinkBtn.textContent = "✓ Copied";
   setTimeout(() => (copyLinkBtn.textContent = "🔗 Copy Link"), 1500);
@@ -387,7 +363,7 @@ copyLinkBtn.addEventListener("click", async () => {
 
 // Invite link support: index.html#ROOMCODE prefills the code and,
 // with a saved nickname, joins the room immediately
-const linkCode = location.hash.replace("#", "").trim().toUpperCase();
+const linkCode = p2p.linkCode();
 if (linkCode) {
   codeInput.value = linkCode;
   if (nameInput.value.trim()) {

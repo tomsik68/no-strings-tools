@@ -1,17 +1,6 @@
 const ID_PREFIX = 'NOSTRINGS-SYNC-';
 
-// STUN for direct P2P; free public TURN relays as fallback for networks
-// that block UDP or isolate clients (public WiFi, corporate, CGNAT)
-const ICE_CONFIG = {
-  iceServers: [
-    { urls: 'stun:stun.l.google.com:19302' },
-    { urls: 'turn:openrelay.metered.ca:80', username: 'openrelayproject', credential: 'openrelayproject' },
-    { urls: 'turn:openrelay.metered.ca:443', username: 'openrelayproject', credential: 'openrelayproject' },
-    { urls: 'turn:openrelay.metered.ca:443?transport=tcp', username: 'openrelayproject', credential: 'openrelayproject' },
-  ],
-};
-
-if (typeof Peer === 'undefined') {
+if (!p2p.available()) {
   document.body.insertAdjacentHTML('afterbegin',
     '<p class="w3-panel w3-pale-red w3-border w3-round" style="max-width:520px;margin:16px auto">PeerJS failed to load — this app needs a network connection to start.</p>');
 }
@@ -138,80 +127,66 @@ function showDone(keysChanged, entriesAdded) {
   show('step-done');
 }
 
-function generateCode() {
-  const chars = "23456789ABCDEFGHJKMNPQRSTUVWXYZ"; // no 0/O, 1/I/L lookalikes
-  let code = "";
-  for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
-  return code;
-}
-
 // --- Host ---
 
 let peer = null;
 
 function startHost() {
   show('step-host');
-  const code = generateCode();
-  document.getElementById('host-code').textContent = code;
+  peer = p2p.host(ID_PREFIX, {
+    onCode: code => { document.getElementById('host-code').textContent = code; },
+    onReady: () => setHostStatus('Waiting for the other device to join…', 'info'),
+    onError: msg => setHostStatus(msg, 'error'),
+    onConnection: hostConnection,
+  });
+}
 
-  peer = new Peer(ID_PREFIX + code, { config: ICE_CONFIG });
-  peer.on('open', () => setHostStatus('Waiting for the other device to join…', 'info'));
+function hostConnection(conn) {
+  setHostStatus('Connected. Syncing…', 'info');
 
-  peer.on('connection', conn => {
-    setHostStatus('Connected. Syncing…', 'info');
-
-    conn.on('data', msg => {
-      if (msg.type !== 'data') return;
-      const merged = computeMerge(msg.payload);  // host's local wins on conflicts
-      const { keysChanged, entriesAdded } = applyMerged(merged);
-      conn.send({ type: 'merged', payload: merged });
-      peer.destroy(); peer = null;
-      showDone(keysChanged, entriesAdded);
-    });
-
-    conn.on('error', err => setHostStatus('Connection error: ' + err.type, 'error'));
-    conn.on('close', () => { if (peer) setHostStatus('Other device disconnected.', 'error'); });
+  conn.on('data', msg => {
+    if (msg.type !== 'data') return;
+    const merged = computeMerge(msg.payload);  // host's local wins on conflicts
+    const { keysChanged, entriesAdded } = applyMerged(merged);
+    conn.send({ type: 'merged', payload: merged });
+    peer.destroy(); peer = null;
+    showDone(keysChanged, entriesAdded);
   });
 
-  peer.on('error', err => {
-    const msg = err.type === 'unavailable-id' ? 'Code already in use — try again' : 'Error: ' + err.type;
-    setHostStatus(msg, 'error');
-  });
+  conn.on('error', err => setHostStatus(p2p.message(err), 'error'));
+  conn.on('close', () => { if (peer) setHostStatus('Other device disconnected.', 'error'); });
 }
 
 // --- Guest ---
 
 function startGuest() {
-  const code = document.getElementById('join-code').value.trim().toUpperCase();
+  const code = p2p.normalize(document.getElementById('join-code').value);
   if (code.length < 4) { document.getElementById('join-code').focus(); return; }
   setGuestStatus('Connecting…', 'info');
   document.getElementById('connect-btn').disabled = true;
 
-  peer = new Peer({ config: ICE_CONFIG });
-  peer.on('open', () => {
-    const conn = peer.connect(ID_PREFIX + code, { reliable: true });
+  peer = p2p.join(ID_PREFIX, code, {
+    onError: msg => {
+      setGuestStatus(msg, 'error');
+      document.getElementById('connect-btn').disabled = false;
+      peer = null;
+    },
+    onConnect: conn => {
+      conn.on('open', () => {
+        setGuestStatus('Connected. Sending data…', 'info');
+        conn.send({ type: 'data', payload: getAll() });
+      });
 
-    conn.on('open', () => {
-      setGuestStatus('Connected. Sending data…', 'info');
-      conn.send({ type: 'data', payload: getAll() });
-    });
+      conn.on('data', msg => {
+        if (msg.type !== 'merged') return;
+        const { keysChanged, entriesAdded } = applyMerged(msg.payload);
+        peer.destroy(); peer = null;
+        showDone(keysChanged, entriesAdded);
+      });
 
-    conn.on('data', msg => {
-      if (msg.type !== 'merged') return;
-      const { keysChanged, entriesAdded } = applyMerged(msg.payload);
-      peer.destroy(); peer = null;
-      showDone(keysChanged, entriesAdded);
-    });
-
-    conn.on('error', err => { setGuestStatus('Connection error: ' + err.type, 'error'); document.getElementById('connect-btn').disabled = false; });
-    conn.on('close', () => { if (peer) { setGuestStatus('Connection closed before sync completed.', 'error'); document.getElementById('connect-btn').disabled = false; } });
-  });
-
-  peer.on('error', err => {
-    const msg = err.type === 'peer-unavailable' ? `Code "${code}" not found — check it and try again` : 'Error: ' + err.type;
-    setGuestStatus(msg, 'error');
-    document.getElementById('connect-btn').disabled = false;
-    if (peer) { peer.destroy(); peer = null; }
+      conn.on('error', err => { setGuestStatus(p2p.message(err), 'error'); document.getElementById('connect-btn').disabled = false; });
+      conn.on('close', () => { if (peer) { setGuestStatus('Connection closed before sync completed.', 'error'); document.getElementById('connect-btn').disabled = false; } });
+    },
   });
 }
 
@@ -240,7 +215,7 @@ document.getElementById('copy-code-btn').addEventListener('click', async () => {
 
 document.getElementById('copy-url-btn').addEventListener('click', async () => {
   const code = document.getElementById('host-code').textContent;
-  const url = location.href.split('#')[0] + '#' + code;
+  const url = p2p.inviteUrl(code);
   if (!(await nst.copy(url))) return;
   const btn = document.getElementById('copy-url-btn');
   btn.textContent = '✓ Copied';
@@ -256,7 +231,7 @@ document.getElementById('again-btn').addEventListener('click', () => {
 });
 
 // Invite link: data-sync/#ABC123 pre-fills code and shows join panel
-const linkCode = location.hash.replace('#', '').trim().toUpperCase();
+const linkCode = p2p.linkCode();
 if (linkCode) {
   document.getElementById('join-code').value = linkCode;
   show('step-join');

@@ -24,14 +24,6 @@ const copyCodeBtn = document.getElementById("copy-code-btn");
 const copyLinkBtn = document.getElementById("copy-link-btn");
 
 const ID_PREFIX = "NOSTRINGSSKETCH-";
-const ICE_CONFIG = {
-  iceServers: [
-    { urls: "stun:stun.l.google.com:19302" },
-    { urls: "turn:openrelay.metered.ca:80", username: "openrelayproject", credential: "openrelayproject" },
-    { urls: "turn:openrelay.metered.ca:443", username: "openrelayproject", credential: "openrelayproject" },
-    { urls: "turn:openrelay.metered.ca:443?transport=tcp", username: "openrelayproject", credential: "openrelayproject" },
-  ],
-};
 const MAX_WIDTH = 1920, MAX_HEIGHT = 1080, DEFAULT_WIDTH = 640, DEFAULT_HEIGHT = 360;
 
 let peer = null, isHost = false, hostConn = null, guests = new Map(), myName = "";
@@ -54,15 +46,8 @@ function showRoomStatus(m, type = "info") {
   roomStatus.style.display = m ? "block" : "none";
 }
 
-if (typeof Peer === "undefined") {
+if (!p2p.available()) {
   showStatus("PeerJS failed to load — this app needs a network connection to start (and for peer discovery).", "error");
-}
-
-function generateCode() {
-  const chars = "23456789ABCDEFGHJKMNPQRSTUVWXYZ"; // no 0/O, 1/I/L lookalikes
-  let code = "";
-  for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
-  return code;
 }
 
 function getName() {
@@ -235,40 +220,39 @@ createBtn.addEventListener("click", () => {
   myName = getName();
   if (!myName) return;
   isHost = true;
-  const code = generateCode();
   showStatus("Creating room...", "info");
-  peer = new Peer(ID_PREFIX + code, { config: ICE_CONFIG });
-  peer.on("open", () => { showSketch(code); updateMembers([myName]); });
-  peer.on("connection", hostHandleConnection);
-  peer.on("error", (err) => showRoomStatus("Error: " + err.type, "error"));
+  let ready = false;
+  peer = p2p.host(ID_PREFIX, {
+    onReady: (code) => { ready = true; showSketch(code); updateMembers([myName]); },
+    onConnection: hostHandleConnection,
+    onError: (msg) => (ready ? showRoomStatus : showStatus)(msg, "error"),
+  });
 });
 
 joinBtn.addEventListener("click", () => {
   myName = getName();
   if (!myName) return;
-  const code = codeInput.value.trim().toUpperCase();
+  const code = p2p.normalize(codeInput.value);
   if (!code) { showStatus("Enter a room code, or click Create Room", "error"); codeInput.focus(); return; }
   showStatus("Connecting...", "info");
-  peer = new Peer({ config: ICE_CONFIG });
-  peer.on("open", () => {
-    hostConn = peer.connect(ID_PREFIX + code, { reliable: true });
-    hostConn.on("open", () => { hostConn.send({ type: "join", name: myName }); showSketch(code); });
-    hostConn.on("data", (msg) => {
-      if (!msg || typeof msg.type !== "string") return;
-      if (msg.type === "stroke") applyStrokeSegment(msg);
-      else if (msg.type === "clear") { strokes.length = 0; redraw(); }
-      else if (msg.type === "undo") {
-        for (let i = strokes.length - 1; i >= 0; i--) { if (strokes[i].owner === msg.from) { strokes.splice(i, 1); break; } }
-        redraw();
-      } else if (msg.type === "snapshot") { strokes = msg.strokes || []; redraw(); }
-      else if (msg.type === "roster") updateMembers(msg.names);
-    });
-    hostConn.on("close", () => { showRoomStatus("Room closed (host left). Refresh to start over.", "error"); canvas.style.pointerEvents = "none"; });
-    hostConn.on("error", (err) => console.error("[shared-sketchpad] host error:", err));
-  });
-  peer.on("error", (err) => {
-    if (err.type === "peer-unavailable") showStatus(`Room ${code} not found — check the code`, "error");
-    else showStatus("Error: " + err.type, "error");
+  peer = p2p.join(ID_PREFIX, code, {
+    onError: (msg) => { showStatus(msg, "error"); peer = null; },
+    onConnect: (conn) => {
+      hostConn = conn;
+      hostConn.on("open", () => { hostConn.send({ type: "join", name: myName }); showSketch(code); });
+      hostConn.on("data", (msg) => {
+        if (!msg || typeof msg.type !== "string") return;
+        if (msg.type === "stroke") applyStrokeSegment(msg);
+        else if (msg.type === "clear") { strokes.length = 0; redraw(); }
+        else if (msg.type === "undo") {
+          for (let i = strokes.length - 1; i >= 0; i--) { if (strokes[i].owner === msg.from) { strokes.splice(i, 1); break; } }
+          redraw();
+        } else if (msg.type === "snapshot") { strokes = msg.strokes || []; redraw(); }
+        else if (msg.type === "roster") updateMembers(msg.names);
+      });
+      hostConn.on("close", () => { showRoomStatus("Room closed (host left). Refresh to start over.", "error"); canvas.style.pointerEvents = "none"; });
+      hostConn.on("error", (err) => console.error("[shared-sketchpad] host error:", err));
+    },
   });
 });
 
@@ -319,12 +303,12 @@ copyCodeBtn.addEventListener("click", async () => {
 });
 
 copyLinkBtn.addEventListener("click", async () => {
-  if (!(await nst.copy(location.href.split("#")[0] + "#" + roomCodeEl.textContent))) return;
+  if (!(await nst.copy(p2p.inviteUrl(roomCodeEl.textContent)))) return;
   copyLinkBtn.textContent = "✓ Copied";
   setTimeout(() => (copyLinkBtn.textContent = "🔗 Copy Link"), 1500);
 });
 
-const linkCode = location.hash.replace("#", "").trim().toUpperCase();
+const linkCode = p2p.linkCode();
 if (linkCode) {
   codeInput.value = linkCode;
   if (nameInput.value.trim()) joinBtn.click();
