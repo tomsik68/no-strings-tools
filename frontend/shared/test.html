@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Shared layer tests</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; max-width: 760px; margin: 24px auto; padding: 0 16px; }
+    .pass { color: #146c2e; } .fail { color: #a4161a; font-weight: bold; }
+    #summary { font-size: 1.3rem; font-weight: bold; }
+  </style>
+  <script src="core.js"></script>
+</head>
+<body>
+  <h1>Shared layer tests</h1>
+  <p>Open this file directly (file:///) or from a server. All lines should be green.</p>
+  <p id="summary" role="status"></p>
+  <ol id="results"></ol>
+  <script>
+    const results = document.getElementById("results");
+    let passed = 0, failed = 0;
+    function test(name, fn) {
+      const li = document.createElement("li");
+      try { fn(); li.className = "pass"; li.textContent = name; passed++; }
+      catch (e) { li.className = "fail"; li.textContent = `${name}: ${e.message}`; failed++; }
+      results.appendChild(li);
+    }
+    function eq(actual, expected) {
+      const a = JSON.stringify(actual), b = JSON.stringify(expected);
+      if (a !== b) throw new Error(`expected ${b}, got ${a}`);
+    }
+
+    test("esc escapes HTML specials", () => eq(nst.esc(`<a href="x">'&'</a>`), "&lt;a href=&quot;x&quot;&gt;&#39;&amp;&#39;&lt;/a&gt;"));
+    test("esc handles null/undefined/numbers", () => { eq(nst.esc(null), ""); eq(nst.esc(undefined), ""); eq(nst.esc(0), "0"); });
+
+    test("id is unique-ish and alphanumeric", () => {
+      const ids = new Set(Array.from({ length: 1000 }, nst.id));
+      eq(ids.size, 1000);
+      for (const i of ids) if (!/^[a-z0-9]+$/.test(i)) throw new Error(i);
+    });
+
+    test("isoDate uses local date, not UTC", () => eq(nst.isoDate(new Date(2026, 0, 1, 0, 30)), "2026-01-01"));
+    test("today matches local calendar", () => {
+      const d = new Date();
+      eq(nst.today(), `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`);
+    });
+    test("daysBetween across DST and years", () => {
+      eq(nst.daysBetween("2026-03-28", "2026-03-30"), 2);
+      eq(nst.daysBetween("2026-10-24", "2026-10-26"), 2);
+      eq(nst.daysBetween("2025-12-31", "2026-01-01"), 1);
+      eq(nst.daysBetween("2026-01-10", "2026-01-01"), -9);
+    });
+    test("addDays crosses month and DST", () => {
+      eq(nst.addDays("2026-01-31", 1), "2026-02-01");
+      eq(nst.addDays("2026-03-28", 2), "2026-03-30");
+      eq(nst.addDays("2026-03-01", -1), "2026-02-28");
+    });
+    test("fmtDate formats and tolerates bad input", () => {
+      eq(nst.fmtDate("2026-03-04", { year: "numeric" }), new Date(2026, 2, 4).toLocaleDateString(undefined, { year: "numeric" }));
+      eq(nst.fmtDate(""), "");
+      eq(nst.fmtDate("garbage"), "");
+    });
+
+    test("fmtSize", () => {
+      eq(nst.fmtSize(0), "0 B"); eq(nst.fmtSize(1023), "1023 B"); eq(nst.fmtSize(1536), "1.5 kB");
+      eq(nst.fmtSize(1048576), "1.0 MB"); eq(nst.fmtSize(1073741824), "1.00 GB");
+    });
+
+    const K = "nst-test-" + Math.random();
+    test("store returns fallback when empty, and a fresh copy each time", () => {
+      const s = nst.store(K, []);
+      const a = s.get(); a.push(1);
+      eq(s.get(), []);
+    });
+    test("store round-trips", () => {
+      const s = nst.store(K, {});
+      eq(s.set({ a: [1, 2] }), true);
+      eq(s.get(), { a: [1, 2] });
+    });
+    test("store survives corrupt JSON", () => {
+      localStorage.setItem(K, "{not json");
+      eq(nst.store(K, [1]).get(), [1]);
+    });
+    test("store rejects wrong shape (object saved, array expected)", () => {
+      localStorage.setItem(K, '{"x":1}');
+      eq(nst.store(K, []).get(), []);
+    });
+    test("store with null fallback accepts any type", () => {
+      localStorage.setItem(K, "42");
+      eq(nst.store(K, null).get(), 42);
+    });
+    test("store.clear removes the key", () => {
+      nst.store(K, 0).clear();
+      eq(localStorage.getItem(K), null);
+    });
+
+    test("status sets text, kind and role", () => {
+      const el = document.createElement("p");
+      nst.status(el, "Saved", "ok");
+      eq([el.textContent, el.dataset.status, el.getAttribute("role"), el.hidden], ["Saved", "ok", "status", false]);
+      nst.status(el, "Nope", "error");
+      eq(el.getAttribute("role"), "alert");
+      nst.status(el, "");
+      eq(el.hidden, true);
+    });
+
+    test("nst is frozen", () => eq(Object.isFrozen(nst), true));
+
+    document.getElementById("summary").textContent =
+      failed ? `${failed} failed, ${passed} passed` : `All ${passed} passed`;
+    document.getElementById("summary").className = failed ? "fail" : "pass";
+    document.title = (failed ? "FAIL " : "PASS ") + document.title;
+  </script>
+</body>
+</html>
