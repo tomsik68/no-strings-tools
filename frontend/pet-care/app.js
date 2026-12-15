@@ -3,7 +3,6 @@ let pets = JSON.parse(localStorage.getItem(KEY) || "[]");
 
 const save = () => localStorage.setItem(KEY, JSON.stringify(pets));
 const esc = (t) => { const d = document.createElement("div"); d.textContent = t; return d.innerHTML; };
-const todayStr = () => new Date().toISOString().slice(0, 10);
 
 const CARE = [
   { id: "vaccine", label: "Vaccine", days: 365 },
@@ -31,8 +30,8 @@ function statusFor(pet, care) {
   }
   const due = new Date(last.date + "T00:00:00");
   due.setDate(due.getDate() + care.days);
-  const dueStr = due.toISOString().slice(0, 10);
-  const d = daysBetween(todayStr(), dueStr);
+  const dueStr = nst.isoDate(due);
+  const d = daysBetween(nst.today(), dueStr);
   if (d < 0) return { cls: "w3-red", text: `${Math.abs(d)}d overdue` };
   if (d <= 14) return { cls: "w3-orange", text: `due in ${d}d` };
   return { cls: "w3-green", text: `ok · ${fmtDate(last.date)}` };
@@ -94,7 +93,7 @@ document.getElementById("pet-list").addEventListener("click", (ev) => {
     note = prompt("Weight (e.g. 12.5 kg)") || "";
     if (!note) return;
   }
-  pet.logs.push({ type: log.dataset.type, date: todayStr(), note });
+  pet.logs.push({ type: log.dataset.type, date: nst.today(), note });
   save();
   render();
 });

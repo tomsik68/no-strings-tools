@@ -2,7 +2,6 @@ let readings = JSON.parse(localStorage.getItem('blood-pressure')) || [];
 
 function save() { localStorage.setItem('blood-pressure', JSON.stringify(readings)); }
 function genId() { return Math.random().toString(36).slice(2, 9); }
-function todayStr() { return new Date().toISOString().slice(0, 10); }
 function fmtDate(s) {
   return new Date(s + 'T00:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
 }
@@ -76,6 +75,6 @@ document.getElementById('readings-list').addEventListener('click', ev => {
   save(); render();
 });
 
-document.getElementById('bp-date').value = todayStr();
+document.getElementById('bp-date').value = nst.today();
 document.getElementById('bp-sys').focus();
 render();

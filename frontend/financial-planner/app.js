@@ -13,7 +13,7 @@ function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
 function esc(t) { const d = document.createElement('div'); d.textContent = t ?? ''; return d.innerHTML; }
 function genId() { return crypto.randomUUID(); }
 function money(n) { return (Math.round(n * 100) / 100).toFixed(2); }
-function thisMonthKey() { return new Date().toISOString().slice(0, 7); }
+function thisMonthKey() { return nst.today().slice(0, 7); }
 function monthLabel(key) {
   const [y, m] = key.split('-').map(Number);
   return new Date(y, m - 1, 1).toLocaleDateString(undefined, { month: 'long', year: 'numeric' });

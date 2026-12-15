@@ -3,22 +3,15 @@ const KEY = 'car-maintenance';
 let tasks = JSON.parse(localStorage.getItem(KEY) || '[]');
 
 const save = () => localStorage.setItem(KEY, JSON.stringify(tasks));
-const todayStr = () => new Date().toISOString().slice(0, 10);
 const esc = (t) => { const d = document.createElement('div'); d.textContent = t ?? ''; return d.innerHTML; };
-
-function addMonths(dateStr, months) {
-  const d = new Date(dateStr + 'T00:00:00');
-  d.setMonth(d.getMonth() + months);
-  return d.toISOString().slice(0, 10);
-}
 
 function daysBetween(a, b) {
   return Math.round((new Date(b + 'T00:00:00') - new Date(a + 'T00:00:00')) / 86400000);
 }
 
 function classify(task) {
-  const due = addMonths(task.lastService, task.intervalMonths);
-  const today = todayStr();
+  const due = nst.addMonths(task.lastService, task.intervalMonths);
+  const today = nst.today();
   const days = daysBetween(today, due);
   const warningDays = Math.max(7, task.intervalMonths * 9);
   if (days < 0)  return { cls: 'overdue', label: `Overdue ${Math.abs(days)}d`, due };
@@ -37,8 +30,8 @@ function render() {
     return;
   }
   const sorted = [...tasks].sort((a, b) => {
-    const da = addMonths(a.lastService, a.intervalMonths);
-    const db = addMonths(b.lastService, b.intervalMonths);
+    const da = nst.addMonths(a.lastService, a.intervalMonths);
+    const db = nst.addMonths(b.lastService, b.intervalMonths);
     return da < db ? -1 : da > db ? 1 : 0;
   });
   list.innerHTML = sorted.map(t => {
@@ -60,7 +53,7 @@ document.getElementById('tasks-list').addEventListener('click', ev => {
   if (logBtn) {
     const id = logBtn.dataset.id;
     const t = tasks.find(x => x.id === id);
-    if (t) { t.lastService = todayStr(); save(); render(); }
+    if (t) { t.lastService = nst.today(); save(); render(); }
   }
   const delBtn = ev.target.closest('.task-del');
   if (delBtn) {

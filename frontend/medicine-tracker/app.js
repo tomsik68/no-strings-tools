@@ -3,7 +3,6 @@ let meds = JSON.parse(localStorage.getItem('medicine-tracker')) || [];
 function save() { localStorage.setItem('medicine-tracker', JSON.stringify(meds)); }
 function genId() { return Math.random().toString(36).slice(2, 9); }
 function escHtml(t) { const d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
-function todayStr() { return new Date().toISOString().slice(0, 10); }
 function timeStr() {
   return new Date().toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
 }
@@ -13,7 +12,7 @@ function render() {
     new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
 
   const container = document.getElementById('meds-list');
-  const today = todayStr();
+  const today = nst.today();
 
   if (meds.length === 0) {
     container.innerHTML = '<div class="empty">No medications yet — add one below.</div>';
@@ -27,7 +26,7 @@ function render() {
     const dots = Array.from({ length: 7 }, (_, i) => {
       const d = new Date();
       d.setDate(d.getDate() - (6 - i));
-      const key = d.toISOString().slice(0, 10);
+      const key = nst.isoDate(d);
       const t = med.log[key];
       const isToday = key === today;
       return `<div class="med-dot${t ? ' taken' : ''}${isToday ? ' today' : ''}" title="${key}${t ? ': ' + t : ''}"></div>`;
@@ -52,7 +51,7 @@ document.getElementById('meds-list').addEventListener('change', e => {
   if (!cb) return;
   const med = meds.find(m => m.id === cb.dataset.id);
   if (!med) return;
-  const today = todayStr();
+  const today = nst.today();
   if (cb.checked) {
     med.log[today] = timeStr();
   } else {

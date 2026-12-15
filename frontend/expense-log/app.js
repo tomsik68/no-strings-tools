@@ -3,8 +3,7 @@ let expenses = JSON.parse(localStorage.getItem('expense-log')) || [];
 function save() { localStorage.setItem('expense-log', JSON.stringify(expenses)); }
 function genId() { return Math.random().toString(36).slice(2, 9); }
 function escHtml(t) { const d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
-function todayStr() { return new Date().toISOString().slice(0, 10); }
-function thisMonthStr() { return new Date().toISOString().slice(0, 7); }
+function thisMonthStr() { return nst.today().slice(0, 7); }
 
 const CATS = {
   food:          { emoji: '🍔', label: 'Food' },
@@ -78,6 +77,6 @@ document.getElementById('clear-btn').addEventListener('click', () => {
   save(); render();
 });
 
-document.getElementById('e-date').value = todayStr();
+document.getElementById('e-date').value = nst.today();
 document.getElementById('e-amount').focus();
 render();

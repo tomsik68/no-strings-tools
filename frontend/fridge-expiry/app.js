@@ -2,11 +2,10 @@ const KEY = "fridge-expiry";
 let items = JSON.parse(localStorage.getItem(KEY) || "[]");
 const save = () => localStorage.setItem(KEY, JSON.stringify(items));
 const esc = (t) => { const d = document.createElement("div"); d.textContent = t ?? ""; return d.innerHTML; };
-const today = () => new Date().toISOString().slice(0, 10);
 const days = (a, b) => Math.round((new Date(b + "T00:00:00") - new Date(a + "T00:00:00")) / 86400000);
 
 function badge(exp) {
-  const d = days(today(), exp);
+  const d = days(nst.today(), exp);
   if (d < 0) return { cls: "w3-red", text: `Expired ${-d}d` };
   if (d === 0) return { cls: "w3-orange", text: "Today" };
   if (d <= 3) return { cls: "w3-orange", text: `${d}d left` };
@@ -44,7 +43,7 @@ document.getElementById("list").addEventListener("click", (ev) => {
   }
 });
 
-document.getElementById("exp").value = today();
+document.getElementById("exp").value = nst.today();
 
 document.getElementById("add").addEventListener("click", () => {
   const name = document.getElementById("name").value.trim();

@@ -208,7 +208,7 @@ $("pdf").addEventListener("click", async () => {
   }
   const blob = new Blob([await doc.save()], { type: "application/pdf" });
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob); a.download = `scan-${new Date().toISOString().slice(0, 10)}.pdf`;
+  a.href = URL.createObjectURL(blob); a.download = `scan-${nst.today()}.pdf`;
   a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   $("status").textContent = `Saved ${pages.length}-page PDF.`;
 });

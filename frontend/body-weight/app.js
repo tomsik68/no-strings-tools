@@ -2,7 +2,6 @@ let entries = JSON.parse(localStorage.getItem('body-weight')) || [];
 
 function save() { localStorage.setItem('body-weight', JSON.stringify(entries)); }
 function genId() { return Math.random().toString(36).slice(2, 9); }
-function todayStr() { return new Date().toISOString().slice(0, 10); }
 function fmtDate(s) {
   return new Date(s + 'T00:00:00').toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
 }
@@ -61,6 +60,6 @@ document.getElementById('weight-list').addEventListener('click', ev => {
   save(); render();
 });
 
-document.getElementById('w-date').value = todayStr();
+document.getElementById('w-date').value = nst.today();
 document.getElementById('w-weight').focus();
 render();

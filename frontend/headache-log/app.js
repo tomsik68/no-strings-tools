@@ -4,7 +4,6 @@ let entries = JSON.parse(localStorage.getItem(KEY) || '[]');
 let severity = 0;
 
 const save = () => localStorage.setItem(KEY, JSON.stringify(entries));
-const todayStr = () => new Date().toISOString().slice(0, 10);
 const esc = (t) => { const d = document.createElement('div'); d.textContent = t ?? ''; return d.innerHTML; };
 
 const SEV_LABELS = ['', 'Mild', 'Moderate', 'Bad', 'Severe', 'Extreme'];
@@ -75,11 +74,11 @@ document.getElementById('headache-list').addEventListener('click', ev => {
   save(); render();
 });
 
-document.getElementById('h-date').value = todayStr();
+document.getElementById('h-date').value = nst.today();
 
 document.getElementById('add-btn').addEventListener('click', () => {
   if (!severity) { alert('Please select a severity level.'); return; }
-  const date = document.getElementById('h-date').value || todayStr();
+  const date = document.getElementById('h-date').value || nst.today();
   const time = new Date().toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
   const duration = parseFloat(document.getElementById('h-duration').value) || 0;
   const location = document.getElementById('h-location').value;

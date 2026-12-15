@@ -3,13 +3,6 @@ let visits = JSON.parse(localStorage.getItem('doctor-visits')) || [];
 function save() { localStorage.setItem('doctor-visits', JSON.stringify(visits)); }
 function genId() { return Math.random().toString(36).slice(2, 9); }
 function escHtml(t) { const d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
-function todayStr() { return new Date().toISOString().slice(0, 10); }
-
-function addMonths(dateStr, months) {
-  const d = new Date(dateStr + 'T00:00:00');
-  d.setMonth(d.getMonth() + months);
-  return d.toISOString().slice(0, 10);
-}
 
 function daysBetween(from, to) {
   return Math.round((new Date(to + 'T00:00:00') - new Date(from + 'T00:00:00')) / 86400000);
@@ -28,9 +21,9 @@ function render() {
     return;
   }
 
-  const today = todayStr();
+  const today = nst.today();
   const sorted = visits.map(v => {
-    const due = addMonths(v.lastVisit, v.intervalMonths);
+    const due = nst.addMonths(v.lastVisit, v.intervalMonths);
     const days = daysBetween(today, due);
     return { ...v, due, days };
   }).sort((a, b) => a.days - b.days);
@@ -76,7 +69,7 @@ document.getElementById('visits-list').addEventListener('click', e => {
   const logBtn = e.target.closest('.log-btn');
   if (logBtn) {
     const v = visits.find(v => v.id === logBtn.dataset.id);
-    if (v) { v.lastVisit = todayStr(); save(); render(); }
+    if (v) { v.lastVisit = nst.today(); save(); render(); }
     return;
   }
   const delBtn = e.target.closest('.visit-del');

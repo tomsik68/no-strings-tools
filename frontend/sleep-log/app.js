@@ -2,7 +2,6 @@ let entries = JSON.parse(localStorage.getItem('sleep-log')) || [];
 
 function save() { localStorage.setItem('sleep-log', JSON.stringify(entries)); }
 function genId() { return Math.random().toString(36).slice(2, 9); }
-function todayStr() { return new Date().toISOString().slice(0, 10); }
 
 function durationMins(bedtime, waketime) {
   const [bh, bm] = bedtime.split(':').map(Number);
@@ -79,6 +78,6 @@ document.getElementById('sleep-list').addEventListener('click', ev => {
   save(); render();
 });
 
-document.getElementById('s-date').value = todayStr();
+document.getElementById('s-date').value = nst.today();
 document.getElementById('s-bedtime').focus();
 render();

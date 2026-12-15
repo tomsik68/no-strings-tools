@@ -99,7 +99,7 @@ document.getElementById("entry-list").addEventListener("click", (ev) => {
   render();
 });
 
-document.getElementById("man-date").value = new Date().toISOString().slice(0, 10);
+document.getElementById("man-date").value = nst.today();
 
 document.getElementById("man-add").addEventListener("click", () => {
   const date = document.getElementById("man-date").value;
@@ -122,11 +122,7 @@ const exportDate = document.getElementById("export-date");
 const exportStart = document.getElementById("export-start");
 const exportEnd = document.getElementById("export-end");
 
-function localDateStr(d = new Date()) {
-  const x = new Date(d);
-  x.setMinutes(x.getMinutes() - x.getTimezoneOffset());
-  return x.toISOString().slice(0, 10);
-}
+const localDateStr = (d = new Date()) => nst.isoDate(new Date(d));
 
 function setMidnight(d) {
   const x = new Date(d);

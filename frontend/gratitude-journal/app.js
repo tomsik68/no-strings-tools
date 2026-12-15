@@ -4,7 +4,6 @@ let data = JSON.parse(localStorage.getItem(KEY) || '{}');
 
 const save = () => localStorage.setItem(KEY, JSON.stringify(data));
 
-const todayStr = () => new Date().toISOString().slice(0, 10);
 
 function dateLabel(d) {
   return new Date(d + 'T00:00:00').toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
@@ -12,11 +11,11 @@ function dateLabel(d) {
 
 function renderDots() {
   const grid = document.getElementById('dot-grid');
-  const today = todayStr();
+  const today = nst.today();
   const days = [];
   for (let i = 29; i >= 0; i--) {
     const d = new Date(); d.setDate(d.getDate() - i);
-    days.push(d.toISOString().slice(0, 10));
+    days.push(nst.isoDate(d));
   }
   grid.innerHTML = days.map(d => {
     const filled = data[d] && data[d].some(s => s.trim());
@@ -27,7 +26,7 @@ function renderDots() {
 }
 
 function renderHistory() {
-  const today = todayStr();
+  const today = nst.today();
   const list = document.getElementById('history-list');
   const past = Object.entries(data)
     .filter(([d, items]) => d !== today && items.some(s => s.trim()))
@@ -42,7 +41,7 @@ function renderHistory() {
 }
 
 function loadToday() {
-  const today = todayStr();
+  const today = nst.today();
   const items = data[today] || ['', '', ''];
   document.getElementById('g1').value = items[0] || '';
   document.getElementById('g2').value = items[1] || '';
@@ -50,7 +49,7 @@ function loadToday() {
 }
 
 function saveToday() {
-  const today = todayStr();
+  const today = nst.today();
   data[today] = [
     document.getElementById('g1').value,
     document.getElementById('g2').value,
@@ -61,7 +60,7 @@ function saveToday() {
   renderHistory();
 }
 
-document.getElementById('today-date-label').textContent = dateLabel(todayStr());
+document.getElementById('today-date-label').textContent = dateLabel(nst.today());
 
 ['g1', 'g2', 'g3'].forEach(id => {
   document.getElementById(id).addEventListener('input', saveToday);

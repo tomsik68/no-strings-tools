@@ -90,7 +90,7 @@ $("csv").addEventListener("click", () => {
   const rows = ["time,bearing_deg,direction,note", ...log.map((r) => [r.t, r.deg, dirOf(r.deg), q(r.note)].join(","))];
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([rows.join("\n") + "\n"], { type: "text/csv" }));
-  a.download = `compass-log-${new Date().toISOString().slice(0, 10)}.csv`;
+  a.download = `compass-log-${nst.today()}.csv`;
   a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 });
 

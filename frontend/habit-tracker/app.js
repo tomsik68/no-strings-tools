@@ -7,16 +7,14 @@ function save() { localStorage.setItem('habit-tracker', JSON.stringify(habits));
 
 function genId() { return Math.random().toString(36).slice(2, 9); }
 
-function dateStr(d) { return d.toISOString().slice(0, 10); }
 
-function todayStr() { return dateStr(new Date()); }
 
 function streak(habit) {
-  const today = todayStr();
+  const today = nst.today();
   const d = new Date();
   if (!habit.completions.includes(today)) d.setDate(d.getDate() - 1);
   let s = 0;
-  while (habit.completions.includes(dateStr(d))) {
+  while (habit.completions.includes(nst.isoDate(d))) {
     s++;
     d.setDate(d.getDate() - 1);
   }
@@ -27,14 +25,14 @@ function historyDots(habit) {
   return Array.from({ length: HISTORY_DAYS }, (_, i) => {
     const d = new Date();
     d.setDate(d.getDate() - (HISTORY_DAYS - 1 - i));
-    return { key: dateStr(d), isToday: i === HISTORY_DAYS - 1 };
+    return { key: nst.isoDate(d), isToday: i === HISTORY_DAYS - 1 };
   });
 }
 
 function escHtml(t) { const d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
 
 function render() {
-  const today = todayStr();
+  const today = nst.today();
   const now = new Date();
   document.getElementById('date-label').textContent = now.toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
 
@@ -77,7 +75,7 @@ document.getElementById('habits-list').addEventListener('change', e => {
   if (!e.target.classList.contains('habit-checkbox')) return;
   const habit = habits.find(h => h.id === e.target.dataset.id);
   if (!habit) return;
-  const today = todayStr();
+  const today = nst.today();
   if (e.target.checked) {
     if (!habit.completions.includes(today)) habit.completions.push(today);
   } else {

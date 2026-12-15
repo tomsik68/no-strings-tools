@@ -97,7 +97,7 @@ const stateDefaults = () => ({
   number: "001",
   issuedBy: "",
   language: "sk_SK",
-  issuedAt: new Date().toISOString().slice(0, 10),
+  issuedAt: nst.today(),
   deliveredAt: "",
   dueAt: "",
   currency: { code: "EUR", symbol: "€" },

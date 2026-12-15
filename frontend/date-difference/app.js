@@ -4,7 +4,7 @@ const daysEl = document.getElementById("days");
 const weeksEl = document.getElementById("weeks");
 const breakdownEl = document.getElementById("breakdown");
 
-const today = new Date().toISOString().slice(0, 10);
+const today = nst.today();
 fromInput.value = today;
 toInput.value = today;
 

@@ -3,12 +3,11 @@ let items = JSON.parse(localStorage.getItem(KEY) || "[]");
 
 const save = () => localStorage.setItem(KEY, JSON.stringify(items));
 const esc = (t) => { const d = document.createElement("div"); d.textContent = t; return d.innerHTML; };
-const todayStr = () => new Date().toISOString().slice(0, 10);
 
 function expiryDate(bought, months) {
   const d = new Date(bought + "T00:00:00");
   d.setMonth(d.getMonth() + months);
-  return d.toISOString().slice(0, 10);
+  return nst.isoDate(d);
 }
 
 function daysBetween(a, b) {
@@ -16,7 +15,7 @@ function daysBetween(a, b) {
 }
 
 function classify(exp) {
-  const days = daysBetween(todayStr(), exp);
+  const days = daysBetween(nst.today(), exp);
   if (days < 0) return { cls: "w3-red", label: `Expired ${Math.abs(days)}d ago` };
   if (days <= 30) return { cls: "w3-orange", label: `${days}d left` };
   if (days <= 90) return { cls: "w3-amber", label: `${days}d left` };
@@ -60,7 +59,7 @@ document.getElementById("item-list").addEventListener("click", (ev) => {
   render();
 });
 
-document.getElementById("item-bought").value = todayStr();
+document.getElementById("item-bought").value = nst.today();
 
 document.getElementById("add-btn").addEventListener("click", () => {
   const name = document.getElementById("item-name").value.trim();

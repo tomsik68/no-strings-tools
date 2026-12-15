@@ -2,7 +2,6 @@ let periods = JSON.parse(localStorage.getItem('period-tracker')) || [];
 
 function save() { localStorage.setItem('period-tracker', JSON.stringify(periods)); }
 function genId() { return Math.random().toString(36).slice(2, 9); }
-function todayStr() { return new Date().toISOString().slice(0, 10); }
 function daysBetween(from, to) {
   return Math.round((new Date(to + 'T00:00:00') - new Date(from + 'T00:00:00')) / 86400000);
 }
@@ -25,7 +24,7 @@ function avgCycleLen() {
 }
 
 function render() {
-  const today = todayStr();
+  const today = nst.today();
   const s = sorted();
   const avgLen = avgCycleLen();
 
@@ -39,7 +38,7 @@ function render() {
     const nextDate = (() => {
       const d = new Date(last + 'T00:00:00');
       d.setDate(d.getDate() + avgLen);
-      return d.toISOString().slice(0, 10);
+      return nst.isoDate(d);
     })();
     const daysToNext = daysBetween(today, nextDate);
     let mainText, subText, late = false;
@@ -95,7 +94,7 @@ function logDate(dateStr) {
   save(); render();
 }
 
-document.getElementById('log-today-btn').addEventListener('click', () => logDate(todayStr()));
+document.getElementById('log-today-btn').addEventListener('click', () => logDate(nst.today()));
 document.getElementById('log-date-btn').addEventListener('click', () => logDate(document.getElementById('period-date').value));
 document.getElementById('period-list').addEventListener('click', ev => {
   if (!ev.target.classList.contains('del-btn')) return;

@@ -1,7 +1,6 @@
 let moods = JSON.parse(localStorage.getItem('mood-tracker')) || {};
 
 function save() { localStorage.setItem('mood-tracker', JSON.stringify(moods)); }
-function todayStr() { return new Date().toISOString().slice(0, 10); }
 function escAttr(t) {
   return String(t ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
@@ -17,7 +16,7 @@ const MOODS = [
 const moodBtns = [...document.querySelectorAll('.mood-btn')];
 
 function render() {
-  const today = todayStr();
+  const today = nst.today();
   const entry = moods[today];
   const selected = entry ? entry.mood : null;
 
@@ -40,7 +39,7 @@ function render() {
   const days = Array.from({ length: 30 }, (_, i) => {
     const d = new Date();
     d.setDate(d.getDate() - (29 - i));
-    return d.toISOString().slice(0, 10);
+    return nst.isoDate(d);
   });
   history.innerHTML = days.map(date => {
     const m = moods[date];
@@ -53,7 +52,7 @@ function render() {
 
 moodBtns.forEach((btn, i) => {
   btn.addEventListener('click', () => {
-    const today = todayStr();
+    const today = nst.today();
     const note = moods[today]?.note || '';
     moods[today] = { mood: i + 1, note };
     save(); render();
@@ -61,7 +60,7 @@ moodBtns.forEach((btn, i) => {
 });
 
 document.getElementById('mood-note').addEventListener('input', e => {
-  const today = todayStr();
+  const today = nst.today();
   if (moods[today]) { moods[today].note = e.target.value; save(); }
 });
 

@@ -3,12 +3,11 @@ let plants = JSON.parse(localStorage.getItem('plant-watering')) || [];
 function save() { localStorage.setItem('plant-watering', JSON.stringify(plants)); }
 function genId() { return Math.random().toString(36).slice(2, 9); }
 function escHtml(t) { const d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
-function todayStr() { return new Date().toISOString().slice(0, 10); }
 
 function dueDate(p) {
   const d = new Date(p.lastWatered + 'T00:00:00');
   d.setDate(d.getDate() + p.intervalDays);
-  return d.toISOString().slice(0, 10);
+  return nst.isoDate(d);
 }
 
 function daysBetween(from, to) {
@@ -31,7 +30,7 @@ function render() {
     return;
   }
 
-  const today = todayStr();
+  const today = nst.today();
   const sorted = plants.map(p => ({ ...p, due: dueDate(p), days: daysBetween(today, dueDate(p)) }))
     .sort((a, b) => a.days - b.days);
 
@@ -60,7 +59,7 @@ document.getElementById('plants-list').addEventListener('click', e => {
   const waterBtn = e.target.closest('.water-btn');
   if (waterBtn) {
     const p = plants.find(p => p.id === waterBtn.dataset.id);
-    if (p) { p.lastWatered = todayStr(); save(); render(); }
+    if (p) { p.lastWatered = nst.today(); save(); render(); }
     return;
   }
   const delBtn = e.target.closest('.plant-del');

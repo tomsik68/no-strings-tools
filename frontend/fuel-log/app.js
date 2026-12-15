@@ -15,7 +15,6 @@ let state = load();
 let activeCar = state.cars[0]?.id || null;
 
 function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
-function todayStr() { return new Date().toISOString().slice(0, 10); }
 function esc(t) { const d = document.createElement('div'); d.textContent = t ?? ''; return d.innerHTML; }
 function fmtDate(s) {
   return new Date(s + 'T00:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
@@ -168,6 +167,6 @@ if (!state.cars.length) {
   save();
 }
 
-document.getElementById('f-date').value = todayStr();
+document.getElementById('f-date').value = nst.today();
 renderAll();
 if (activeCar) document.getElementById('f-odometer').focus();

@@ -66,11 +66,11 @@ function renderCount() {
   countOut.textContent = `${c} working day${Math.abs(c) !== 1 ? "s" : ""}`;
 }
 
-const today = new Date().toISOString().slice(0, 10);
+const today = nst.today();
 startEl.value = today;
 fromEl.value = today;
 const t2 = new Date(); t2.setDate(t2.getDate() + 14);
-toEl.value = t2.toISOString().slice(0, 10);
+toEl.value = nst.isoDate(t2);
 
 [startEl, nEl].forEach((el) => el.addEventListener("input", renderAdd));
 [fromEl, toEl].forEach((el) => el.addEventListener("input", renderCount));

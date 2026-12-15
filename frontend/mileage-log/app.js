@@ -4,7 +4,7 @@ const save = () => localStorage.setItem(KEY, JSON.stringify(trips));
 const esc = (t) => { const d = document.createElement("div"); d.textContent = t ?? ""; return d.innerHTML; };
 
 function monthKey(d) { return d.slice(0, 7); }
-function thisMonth() { return new Date().toISOString().slice(0, 7); }
+function thisMonth() { return nst.today().slice(0, 7); }
 
 function render() {
   const m = thisMonth();
@@ -40,7 +40,7 @@ document.getElementById("list").addEventListener("click", (e) => {
   render();
 });
 
-document.getElementById("date").value = new Date().toISOString().slice(0, 10);
+document.getElementById("date").value = nst.today();
 
 document.getElementById("add").addEventListener("click", () => {
   const date = document.getElementById("date").value;

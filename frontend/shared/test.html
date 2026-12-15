@@ -56,6 +56,13 @@
       eq(nst.addDays("2026-03-28", 2), "2026-03-30");
       eq(nst.addDays("2026-03-01", -1), "2026-02-28");
     });
+    test("addMonths clamps to month end and crosses years", () => {
+      eq(nst.addMonths("2026-01-31", 1), "2026-02-28");
+      eq(nst.addMonths("2028-01-31", 1), "2028-02-29");
+      eq(nst.addMonths("2026-11-15", 3), "2027-02-15");
+      eq(nst.addMonths("2026-03-31", -1), "2026-02-28");
+      eq(nst.addMonths("2026-03-29", 12), "2027-03-29");
+    });
     test("fmtDate formats and tolerates bad input", () => {
       eq(nst.fmtDate("2026-03-04", { year: "numeric" }), new Date(2026, 2, 4).toLocaleDateString(undefined, { year: "numeric" }));
       eq(nst.fmtDate(""), "");

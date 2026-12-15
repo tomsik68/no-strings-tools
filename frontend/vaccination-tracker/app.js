@@ -3,7 +3,6 @@ let vaccinations = JSON.parse(localStorage.getItem('vaccination-tracker')) || []
 function save() { localStorage.setItem('vaccination-tracker', JSON.stringify(vaccinations)); }
 function genId() { return Math.random().toString(36).slice(2, 9); }
 function escHtml(t) { const d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
-function todayStr() { return new Date().toISOString().slice(0, 10); }
 
 function addInterval(dateStr, value, unit) {
   const d = new Date(dateStr + 'T00:00:00');
@@ -14,7 +13,7 @@ function addInterval(dateStr, value, unit) {
   } else if (unit === 'years') {
     d.setFullYear(d.getFullYear() + value);
   }
-  return d.toISOString().slice(0, 10);
+  return nst.isoDate(d);
 }
 
 function daysBetween(from, to) {
@@ -39,7 +38,7 @@ function render() {
     return;
   }
 
-  const today = todayStr();
+  const today = nst.today();
   const sorted = vaccinations.map(v => {
     const due = addInterval(v.lastDose, v.intervalValue, v.intervalUnit);
     const days = daysBetween(today, due);
@@ -93,7 +92,7 @@ document.getElementById('vax-list').addEventListener('click', e => {
   if (logBtn) {
     const v = vaccinations.find(v => v.id === logBtn.dataset.id);
     if (v) {
-      v.lastDose = todayStr();
+      v.lastDose = nst.today();
       save();
       render();
     }

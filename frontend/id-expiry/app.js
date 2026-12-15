@@ -2,12 +2,11 @@ const KEY = "id-expiry";
 let items = JSON.parse(localStorage.getItem(KEY) || "[]");
 const save = () => localStorage.setItem(KEY, JSON.stringify(items));
 const esc = (t) => { const d = document.createElement("div"); d.textContent = t ?? ""; return d.innerHTML; };
-const today = () => new Date().toISOString().slice(0, 10);
 const days = (a, b) => Math.round((new Date(b + "T00:00:00") - new Date(a + "T00:00:00")) / 86400000);
 const fmt = (s) => new Date(s + "T00:00:00").toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
 
 function badge(exp) {
-  const d = days(today(), exp);
+  const d = days(nst.today(), exp);
   if (d < 0) return { cls: "w3-red", text: `Expired ${-d}d ago` };
   if (d <= 30) return { cls: "w3-red", text: `${d}d left` };
   if (d <= 90) return { cls: "w3-orange", text: `${d}d left` };

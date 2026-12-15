@@ -3,14 +3,13 @@ const KEY = 'workout-log';
 let entries = JSON.parse(localStorage.getItem(KEY) || '[]');
 
 const save = () => localStorage.setItem(KEY, JSON.stringify(entries));
-const todayStr = () => new Date().toISOString().slice(0, 10);
 const esc = (t) => { const d = document.createElement('div'); d.textContent = t ?? ''; return d.innerHTML; };
 
 function fmtDate(d) {
   const dt = new Date(d + 'T00:00:00');
-  const today = todayStr();
+  const today = nst.today();
   const yesterday = new Date(); yesterday.setDate(yesterday.getDate() - 1);
-  const yStr = yesterday.toISOString().slice(0, 10);
+  const yStr = nst.isoDate(yesterday);
   if (d === today) return 'Today';
   if (d === yStr) return 'Yesterday';
   return dt.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
@@ -49,14 +48,14 @@ document.getElementById('workout-list').addEventListener('click', ev => {
   save(); render();
 });
 
-document.getElementById('w-date').value = todayStr();
+document.getElementById('w-date').value = nst.today();
 
 document.getElementById('add-btn').addEventListener('click', () => {
   const exercise = document.getElementById('w-exercise').value.trim();
   const sets = parseInt(document.getElementById('w-sets').value, 10);
   const reps = parseInt(document.getElementById('w-reps').value, 10);
   const weight = parseFloat(document.getElementById('w-weight').value) || 0;
-  const date = document.getElementById('w-date').value || todayStr();
+  const date = document.getElementById('w-date').value || nst.today();
   if (!exercise || !sets || !reps) return;
   entries.push({ id: crypto.randomUUID(), date, exercise, sets, reps, weight });
   save(); render();

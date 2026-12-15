@@ -3,7 +3,6 @@ const KEY = 'subscription-tracker';
 let subs = JSON.parse(localStorage.getItem(KEY) || '[]');
 
 const save = () => localStorage.setItem(KEY, JSON.stringify(subs));
-const todayStr = () => new Date().toISOString().slice(0, 10);
 const esc = (t) => { const d = document.createElement('div'); d.textContent = t ?? ''; return d.innerHTML; };
 
 function addPeriod(dateStr, cycle) {
@@ -11,7 +10,7 @@ function addPeriod(dateStr, cycle) {
   if (cycle === 'monthly')   d.setMonth(d.getMonth() + 1);
   if (cycle === 'quarterly') d.setMonth(d.getMonth() + 3);
   if (cycle === 'yearly')    d.setFullYear(d.getFullYear() + 1);
-  return d.toISOString().slice(0, 10);
+  return nst.isoDate(d);
 }
 
 function monthlyEquiv(cost, cycle) {
@@ -26,7 +25,7 @@ function daysBetween(a, b) {
 }
 
 function classify(sub) {
-  const today = todayStr();
+  const today = nst.today();
   const days = daysBetween(today, sub.nextRenewal);
   if (days < 0)  return { cls: 'overdue', label: `Overdue ${Math.abs(days)}d` };
   if (days <= 7) return { cls: 'soon', label: `Renews in ${days}d` };
@@ -91,7 +90,7 @@ document.getElementById('sub-list').addEventListener('click', ev => {
 
 const nextMonthStr = () => {
   const d = new Date(); d.setMonth(d.getMonth() + 1);
-  return d.toISOString().slice(0, 10);
+  return nst.isoDate(d);
 };
 
 document.getElementById('sub-renewal').value = nextMonthStr();

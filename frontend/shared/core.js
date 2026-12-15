@@ -54,6 +54,17 @@
     return isoDate(d);
   }
 
+  // Add n months to "YYYY-MM-DD". Clamps to the month's last day (Jan 31 + 1 -> Feb 28).
+  function addMonths(s, n) {
+    const d = parseDate(s);
+    const day = d.getDate();
+    d.setDate(1);
+    d.setMonth(d.getMonth() + n);
+    const last = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+    d.setDate(Math.min(day, last));
+    return isoDate(d);
+  }
+
   // 1536 -> "1.5 kB"
   function fmtSize(bytes) {
     if (bytes < 1024) return `${bytes} B`;
@@ -162,7 +173,7 @@
   }
 
   window.nst = Object.freeze({
-    esc, id, isoDate, today, parseDate, fmtDate, daysBetween, addDays,
+    esc, id, isoDate, today, parseDate, fmtDate, daysBetween, addDays, addMonths,
     fmtSize, store, copy, download, status,
   });
 })();
