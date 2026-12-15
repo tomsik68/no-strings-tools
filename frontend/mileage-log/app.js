@@ -1,6 +1,6 @@
 const KEY = "mileage-log";
-let trips = JSON.parse(localStorage.getItem(KEY) || "[]");
-const save = () => localStorage.setItem(KEY, JSON.stringify(trips));
+let trips = nst.store(KEY, []).get();
+const save = () => nst.store(KEY).set(trips);
 function monthKey(d) { return d.slice(0, 7); }
 function thisMonth() { return nst.today().slice(0, 7); }
 

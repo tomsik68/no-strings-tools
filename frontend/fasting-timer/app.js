@@ -1,7 +1,7 @@
 const KEY = "fasting-timer";
-let state = JSON.parse(localStorage.getItem(KEY) || '{"goalHours":16,"startedAt":null,"history":[]}');
+let state = nst.store(KEY, {"goalHours":16,"startedAt":null,"history":[]}).get();
 
-const save = () => localStorage.setItem(KEY, JSON.stringify(state));
+const save = () => nst.store(KEY).set(state);
 const pad = (n) => String(n).padStart(2, "0");
 
 function fmtHMS(ms) {

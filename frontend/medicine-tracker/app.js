@@ -1,6 +1,6 @@
-let meds = JSON.parse(localStorage.getItem('medicine-tracker')) || [];
+let meds = nst.store('medicine-tracker', []).get();
 
-function save() { localStorage.setItem('medicine-tracker', JSON.stringify(meds)); }
+function save() { nst.store('medicine-tracker').set(meds); }
 function genId() { return Math.random().toString(36).slice(2, 9); }
 function timeStr() {
   return new Date().toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });

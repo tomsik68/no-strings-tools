@@ -1,6 +1,6 @@
-let entries = JSON.parse(localStorage.getItem('sleep-log')) || [];
+let entries = nst.store('sleep-log', []).get();
 
-function save() { localStorage.setItem('sleep-log', JSON.stringify(entries)); }
+function save() { nst.store('sleep-log').set(entries); }
 function genId() { return Math.random().toString(36).slice(2, 9); }
 
 function durationMins(bedtime, waketime) {

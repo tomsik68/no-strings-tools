@@ -1,6 +1,6 @@
 const KEY = "id-expiry";
-let items = JSON.parse(localStorage.getItem(KEY) || "[]");
-const save = () => localStorage.setItem(KEY, JSON.stringify(items));
+let items = nst.store(KEY, []).get();
+const save = () => nst.store(KEY).set(items);
 const days = (a, b) => Math.round((new Date(b + "T00:00:00") - new Date(a + "T00:00:00")) / 86400000);
 const fmt = (s) => new Date(s + "T00:00:00").toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
 

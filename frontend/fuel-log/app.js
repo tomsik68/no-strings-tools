@@ -1,9 +1,8 @@
 const KEY = 'fuel-log';
 
 function load() {
-  const raw = localStorage.getItem(KEY);
-  if (!raw) return { cars: [], fillups: [] };
-  const parsed = JSON.parse(raw);
+  const parsed = nst.store(KEY, null).get();
+  if (!parsed || typeof parsed !== 'object') return { cars: [], fillups: [] };
   if (Array.isArray(parsed)) {
     const defaultCar = { id: crypto.randomUUID(), name: 'My Car' };
     return { cars: [defaultCar], fillups: parsed.map(f => ({ ...f, carId: defaultCar.id })) };
@@ -14,7 +13,7 @@ function load() {
 let state = load();
 let activeCar = state.cars[0]?.id || null;
 
-function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
+function save() { nst.store(KEY).set(state); }
 function carFillups() {
   return state.fillups.filter(f => f.carId === activeCar);
 }

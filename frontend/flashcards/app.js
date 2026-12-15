@@ -1,10 +1,10 @@
 const KEY = "flashcards";
-let cards = JSON.parse(localStorage.getItem(KEY) || "[]");
+let cards = nst.store(KEY, []).get();
 let queue = [...cards.map((_, i) => i)];
 let idx = 0;
 let flipped = false;
 
-const save = () => localStorage.setItem(KEY, JSON.stringify(cards));
+const save = () => nst.store(KEY).set(cards);
 function shuffle(a) {
   for (let i = a.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));

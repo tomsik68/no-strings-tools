@@ -1,7 +1,7 @@
 const KEY = "pet-care";
-let pets = JSON.parse(localStorage.getItem(KEY) || "[]");
+let pets = nst.store(KEY, []).get();
 
-const save = () => localStorage.setItem(KEY, JSON.stringify(pets));
+const save = () => nst.store(KEY).set(pets);
 const CARE = [
   { id: "vaccine", label: "Vaccine", days: 365 },
   { id: "flea", label: "Flea / tick", days: 30 },

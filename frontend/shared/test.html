@@ -97,6 +97,11 @@
       localStorage.setItem(K, "42");
       eq(nst.store(K, null).get(), 42);
     });
+    test("store.set returns false when storage is full", () => {
+      const orig = Storage.prototype.setItem;
+      Storage.prototype.setItem = () => { throw new DOMException("full", "QuotaExceededError"); };
+      try { eq(nst.store(K).set([1]), false); } finally { Storage.prototype.setItem = orig; }
+    });
     test("store.clear removes the key", () => {
       nst.store(K, 0).clear();
       eq(localStorage.getItem(K), null);

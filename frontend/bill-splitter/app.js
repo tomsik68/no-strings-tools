@@ -6,10 +6,10 @@ const OLD_KEY = "trip-bills";
     localStorage.removeItem(OLD_KEY);
   }
 })();
-let bills = JSON.parse(localStorage.getItem(KEY) || "[]");
+let bills = nst.store(KEY, []).get();
 
 function save() {
-  localStorage.setItem(KEY, JSON.stringify(bills));
+  nst.store(KEY).set(bills);
 }
 
 function genId() {

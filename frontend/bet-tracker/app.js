@@ -16,14 +16,14 @@ const payoutsBody = document.getElementById("payouts-body");
 const newRoundBtn = document.getElementById("new-round-btn");
 const resetBtn = document.getElementById("reset-btn");
 
-let state = JSON.parse(localStorage.getItem("bet-tracker")) || {
+let state = nst.store("bet-tracker", null).get() || {
   outcomes: [],
   bets: [],
   winner: null,
 };
 
 function save() {
-  localStorage.setItem("bet-tracker", JSON.stringify(state));
+  nst.store("bet-tracker").set(state);
   render();
 }
 

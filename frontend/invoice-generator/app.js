@@ -115,10 +115,10 @@ const stateDefaults = () => ({
 let state = loadAndMigrateState();
 
 const TEMPLATES_KEY = "invoice-generator-v2-templates";
-let templates = JSON.parse(localStorage.getItem(TEMPLATES_KEY) || "null") || {};
+let templates = nst.store(TEMPLATES_KEY, null).get() || {};
 
-const save = () => localStorage.setItem(KEY, JSON.stringify(state));
-const saveTemplates = () => localStorage.setItem(TEMPLATES_KEY, JSON.stringify(templates));
+const save = () => nst.store(KEY).set(state);
+const saveTemplates = () => nst.store(TEMPLATES_KEY).set(templates);
 const money = (n) => (Math.round(n * 100) / 100).toFixed(2);
 const el = (id) => document.getElementById(id);
 
@@ -146,7 +146,7 @@ function deleteTemplate(name) {
 }
 
 function loadAndMigrateState() {
-  const saved = JSON.parse(localStorage.getItem(KEY) || "null");
+  const saved = nst.store(KEY, null).get();
   if (saved && Array.isArray(saved.supplier?.identifiers)) return saved;
 
   const defaults = stateDefaults();

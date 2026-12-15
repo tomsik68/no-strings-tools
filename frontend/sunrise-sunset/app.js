@@ -54,7 +54,7 @@ function update() {
   const lon = Number(lonInput.value);
   if (latInput.value === "" || lonInput.value === "" || !dateInput.value) return;
 
-  localStorage.setItem(STORAGE_KEY, JSON.stringify({ lat, lon }));
+  nst.store(STORAGE_KEY).set({ lat, lon });
   const date = new Date(dateInput.value + "T12:00:00");
 
   const ZENITH_OFFICIAL = 90.833; // sun's upper limb touches the horizon
@@ -112,7 +112,7 @@ dateInput.addEventListener("input", update);
 const now = new Date();
 dateInput.value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
 
-const savedCoords = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+const savedCoords = nst.store(STORAGE_KEY, null).get();
 if (savedCoords) {
   latInput.value = savedCoords.lat;
   lonInput.value = savedCoords.lon;

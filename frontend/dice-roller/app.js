@@ -21,7 +21,7 @@ if (!localStorage.getItem(KEY) && localStorage.getItem(OLD_KEY)) {
   localStorage.setItem(KEY, localStorage.getItem(OLD_KEY));
   localStorage.removeItem(OLD_KEY);
 }
-let rolls = JSON.parse(localStorage.getItem(KEY) || "[]");
+let rolls = nst.store(KEY, []).get();
 
 diceButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
@@ -34,7 +34,7 @@ clearBtn.addEventListener("click", () => {
   if (rolls.length === 0) return;
   if (confirm("Clear all rolls?")) {
     rolls = [];
-    localStorage.setItem(KEY, JSON.stringify(rolls));
+    nst.store(KEY).set(rolls);
     renderLog();
   }
 });
@@ -50,7 +50,7 @@ function roll(diceType) {
     timestamp: timestamp.toISOString(),
   });
 
-  localStorage.setItem(KEY, JSON.stringify(rolls));
+  nst.store(KEY).set(rolls);
 
   // Display result
   rollType.textContent = diceType.toUpperCase();

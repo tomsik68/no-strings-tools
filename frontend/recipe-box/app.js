@@ -1,7 +1,7 @@
-let recipes = JSON.parse(localStorage.getItem('recipe-box')) || [];
+let recipes = nst.store('recipe-box', []).get();
 let detailId = null;
 
-function save() { localStorage.setItem('recipe-box', JSON.stringify(recipes)); }
+function save() { nst.store('recipe-box').set(recipes); }
 function genId() { return Math.random().toString(36).slice(2, 9); }
 function renderList() {
   const query = document.getElementById('search-input').value.toLowerCase().trim();

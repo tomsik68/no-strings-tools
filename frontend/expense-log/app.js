@@ -1,6 +1,6 @@
-let expenses = JSON.parse(localStorage.getItem('expense-log')) || [];
+let expenses = nst.store('expense-log', []).get();
 
-function save() { localStorage.setItem('expense-log', JSON.stringify(expenses)); }
+function save() { nst.store('expense-log').set(expenses); }
 function genId() { return Math.random().toString(36).slice(2, 9); }
 function thisMonthStr() { return nst.today().slice(0, 7); }
 

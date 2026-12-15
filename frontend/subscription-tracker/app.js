@@ -1,8 +1,8 @@
 const KEY = 'subscription-tracker';
 
-let subs = JSON.parse(localStorage.getItem(KEY) || '[]');
+let subs = nst.store(KEY, []).get();
 
-const save = () => localStorage.setItem(KEY, JSON.stringify(subs));
+const save = () => nst.store(KEY).set(subs);
 function addPeriod(dateStr, cycle) {
   const d = new Date(dateStr + 'T00:00:00');
   if (cycle === 'monthly')   d.setMonth(d.getMonth() + 1);

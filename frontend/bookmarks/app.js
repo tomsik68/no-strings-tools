@@ -1,8 +1,8 @@
 const KEY = 'bookmarks-home';
 const $ = id => document.getElementById(id);
-let items = JSON.parse(localStorage.getItem(KEY) || '[]'); // [{url, title, folder}]
+let items = nst.store(KEY, []).get(); // [{url, title, folder}]
 
-const save = () => localStorage.setItem(KEY, JSON.stringify(items));
+const save = () => nst.store(KEY).set(items);
 const host = url => { try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return url; } };
 const hue = s => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
 

@@ -1,11 +1,9 @@
 const KEY = "kitchen-timer";
-let timers = JSON.parse(localStorage.getItem(KEY) || "null") || [
+let timers = nst.store(KEY, null).get() || [
   { id: crypto.randomUUID(), name: "Pasta", minutes: 10, seconds: 0, endAt: null, remaining: 600 },
 ];
 
-const save = () => localStorage.setItem(KEY, JSON.stringify(timers.map((t) => ({
-  ...t, endAt: t.endAt, // keep running across reload
-}))));
+const save = () => nst.store(KEY).set(timers); // endAt is saved, so running timers survive a reload
 const pad = (n) => String(n).padStart(2, "0");
 
 function remainingOf(t) {

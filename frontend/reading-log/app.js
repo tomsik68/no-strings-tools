@@ -1,9 +1,9 @@
 const KEY = 'reading-log';
 
-let books = JSON.parse(localStorage.getItem(KEY) || '[]');
+let books = nst.store(KEY, []).get();
 let filter = 'all';
 
-const save = () => localStorage.setItem(KEY, JSON.stringify(books));
+const save = () => nst.store(KEY).set(books);
 const STATUS_LABELS = { reading: 'Reading', read: 'Read', want: 'Want to Read' };
 
 function stars(rating, id) {

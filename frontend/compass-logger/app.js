@@ -4,8 +4,7 @@ const SHOWN = 50; // rows rendered in the table; the CSV has everything
 
 let heading = null; // degrees clockwise from magnetic north
 let recTimer = null;
-let log = [];
-try { log = JSON.parse(localStorage.getItem(KEY)) || []; } catch { log = []; }
+let log = nst.store(KEY, []).get();
 
 const DIRS = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
 const dirOf = (deg) => DIRS[Math.round(deg / 22.5) % 16];
@@ -53,8 +52,7 @@ function addEntry() {
 }
 
 function save() {
-  try { localStorage.setItem(KEY, JSON.stringify(log)); }
-  catch { $("msg").textContent = "Storage full. Export CSV and clear the log."; stopRec(); }
+  if (!nst.store(KEY).set(log)) { $("msg").textContent = "Storage full. Export CSV and clear the log."; stopRec(); }
 }
 
 function render() {

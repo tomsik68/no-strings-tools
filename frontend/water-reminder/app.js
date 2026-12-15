@@ -3,7 +3,7 @@ function todayStr() {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
-let s = { goal: 8, date: '', count: 0, start: 8, end: 22, ...JSON.parse(localStorage.getItem('water-reminder')) };
+let s = { goal: 8, date: '', count: 0, start: 8, end: 22, ...nst.store('water-reminder', {}).get() };
 
 function newDay() {
   if (s.date !== todayStr()) { s.date = todayStr(); s.count = 0; s.mark = 0; save(); }
@@ -11,7 +11,7 @@ function newDay() {
 newDay();
 
 function save() {
-  localStorage.setItem('water-reminder', JSON.stringify(s));
+  nst.store('water-reminder').set(s);
 }
 
 function statusMsg() {

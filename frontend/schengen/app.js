@@ -1,7 +1,7 @@
 const KEY = "schengen";
-let trips = JSON.parse(localStorage.getItem(KEY) || "[]");
+let trips = nst.store(KEY, []).get();
 
-const save = () => localStorage.setItem(KEY, JSON.stringify(trips));
+const save = () => nst.store(KEY).set(trips);
 const pad = (n) => String(n).padStart(2, "0");
 
 const parse = (s) => new Date(s + "T00:00:00");

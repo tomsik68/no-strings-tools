@@ -15,7 +15,7 @@ let isWorkPhase = true;
 let running = false;
 let interval = null;
 let sessionsCompleted = parseInt(localStorage.getItem("pomodoro-sessions")) || 0;
-let sessionLog = JSON.parse(localStorage.getItem("pomodoro-log")) || [];
+let sessionLog = nst.store("pomodoro-log", []).get();
 
 workMinutesInput.value = workMinutes;
 
@@ -85,7 +85,7 @@ function switchPhase() {
 function logSession() {
   sessionLog.push({ ts: Date.now(), minutes: workMinutes });
   if (sessionLog.length > 50) sessionLog = sessionLog.slice(-50);
-  localStorage.setItem("pomodoro-log", JSON.stringify(sessionLog));
+  nst.store("pomodoro-log").set(sessionLog);
   renderLog();
 }
 

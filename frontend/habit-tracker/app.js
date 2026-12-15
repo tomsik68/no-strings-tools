@@ -1,9 +1,9 @@
 const COLORS = ['#2196f3', '#4caf50', '#ff9800', '#e91e63', '#9c27b0', '#00bcd4', '#ff5722'];
 const HISTORY_DAYS = 21;
 
-let habits = JSON.parse(localStorage.getItem('habit-tracker')) || [];
+let habits = nst.store('habit-tracker', []).get();
 
-function save() { localStorage.setItem('habit-tracker', JSON.stringify(habits)); }
+function save() { nst.store('habit-tracker').set(habits); }
 
 function genId() { return Math.random().toString(36).slice(2, 9); }
 

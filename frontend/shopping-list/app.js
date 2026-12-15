@@ -8,7 +8,7 @@ if (!localStorage.getItem(KEY) && localStorage.getItem(OLD_KEY)) {
   localStorage.setItem(KEY, localStorage.getItem(OLD_KEY));
   localStorage.removeItem(OLD_KEY);
 }
-let items = JSON.parse(localStorage.getItem(KEY) || "[]");
+let items = nst.store(KEY, []).get();
 
 itemInput.focus();
 
@@ -57,7 +57,7 @@ function render() {
 }
 
 function save() {
-  localStorage.setItem(KEY, JSON.stringify(items));
+  nst.store(KEY).set(items);
   render();
 }
 

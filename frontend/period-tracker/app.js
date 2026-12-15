@@ -1,6 +1,6 @@
-let periods = JSON.parse(localStorage.getItem('period-tracker')) || [];
+let periods = nst.store('period-tracker', []).get();
 
-function save() { localStorage.setItem('period-tracker', JSON.stringify(periods)); }
+function save() { nst.store('period-tracker').set(periods); }
 function genId() { return Math.random().toString(36).slice(2, 9); }
 const fmtDate = (s) => nst.fmtDate(s, { month: 'long', day: 'numeric', year: 'numeric' });
 function fmtShort(s) {

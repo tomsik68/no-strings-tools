@@ -1,8 +1,8 @@
 const KEY = 'car-maintenance';
 
-let tasks = JSON.parse(localStorage.getItem(KEY) || '[]');
+let tasks = nst.store(KEY, []).get();
 
-const save = () => localStorage.setItem(KEY, JSON.stringify(tasks));
+const save = () => nst.store(KEY).set(tasks);
 function classify(task) {
   const due = nst.addMonths(task.lastService, task.intervalMonths);
   const today = nst.today();

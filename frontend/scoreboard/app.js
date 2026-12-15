@@ -3,13 +3,13 @@ const addBtn = document.getElementById("add-btn");
 const resetBtn = document.getElementById("reset-btn");
 
 const STORAGE_KEY = "scoreboard-players";
-let players = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || [
+let players = nst.store(STORAGE_KEY, null).get() || [
   { name: "Player 1", score: 0 },
   { name: "Player 2", score: 0 },
 ];
 
 function save() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(players));
+  nst.store(STORAGE_KEY).set(players);
 }
 
 function render() {

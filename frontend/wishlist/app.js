@@ -1,7 +1,7 @@
 const KEY = "wishlist";
-let items = JSON.parse(localStorage.getItem(KEY) || "[]");
+let items = nst.store(KEY, []).get();
 
-const save = () => localStorage.setItem(KEY, JSON.stringify(items));
+const save = () => nst.store(KEY).set(items);
 function render() {
   const open = items.filter((i) => !i.done);
   const total = open.reduce((s, i) => s + (i.price || 0), 0);

@@ -1,6 +1,6 @@
-let moods = JSON.parse(localStorage.getItem('mood-tracker')) || {};
+let moods = nst.store('mood-tracker', {}).get();
 
-function save() { localStorage.setItem('mood-tracker', JSON.stringify(moods)); }
+function save() { nst.store('mood-tracker').set(moods); }
 function escAttr(t) {
   return String(t ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }

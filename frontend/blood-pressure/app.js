@@ -1,6 +1,6 @@
-let readings = JSON.parse(localStorage.getItem('blood-pressure')) || [];
+let readings = nst.store('blood-pressure', []).get();
 
-function save() { localStorage.setItem('blood-pressure', JSON.stringify(readings)); }
+function save() { nst.store('blood-pressure').set(readings); }
 function genId() { return Math.random().toString(36).slice(2, 9); }
 function classify(sys, dia) {
   if (sys > 180 || dia > 120) return { label: 'Crisis',       cls: 'crisis' };

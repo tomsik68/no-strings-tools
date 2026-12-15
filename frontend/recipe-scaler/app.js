@@ -6,15 +6,12 @@ const addBtn = document.getElementById("add-ingredient");
 const KEY = "recipe-scaler";
 const OLD_KEY = "recipe-ingredients";
 function loadIngredients() {
-  const raw = localStorage.getItem(KEY) ?? localStorage.getItem(OLD_KEY);
-  if (raw) {
-    const data = JSON.parse(raw);
-    if (localStorage.getItem(OLD_KEY) && !localStorage.getItem(KEY)) {
-      localStorage.setItem(KEY, raw);
-      localStorage.removeItem(OLD_KEY);
-    }
-    return data;
+  if (localStorage.getItem(OLD_KEY) && !localStorage.getItem(KEY)) {
+    localStorage.setItem(KEY, localStorage.getItem(OLD_KEY));
+    localStorage.removeItem(OLD_KEY);
   }
+  const saved = nst.store(KEY, null).get();
+  if (Array.isArray(saved)) return saved;
   return [
     { amount: 2, unit: "cups", name: "flour" },
     { amount: 1, unit: "tsp", name: "salt" },
@@ -27,7 +24,7 @@ function escAttr(t) {
   return String(t ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 }
 function saveIngredients() {
-  localStorage.setItem(KEY, JSON.stringify(ingredients));
+  nst.store(KEY).set(ingredients);
 }
 
 function getScaleFactor() {

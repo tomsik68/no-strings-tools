@@ -25,14 +25,14 @@ function detectBrowserTimezone() {
 }
 
 let homeTz = localStorage.getItem("world-clock-home") || detectBrowserTimezone();
-let clocks = JSON.parse(localStorage.getItem("world-clock-clocks")) || [];
+let clocks = nst.store("world-clock-clocks", []).get();
 
 // Drop any invalid zones persisted by older versions (they crashed the app)
 if (!isValidTimezone(homeTz)) homeTz = detectBrowserTimezone();
 const validClocks = clocks.filter(isValidTimezone);
 if (validClocks.length !== clocks.length) {
   clocks = validClocks;
-  localStorage.setItem("world-clock-clocks", JSON.stringify(clocks));
+  nst.store("world-clock-clocks").set(clocks);
 }
 
 // Add timezone handlers
@@ -48,7 +48,7 @@ addBtn.addEventListener("click", () => {
   if (!tz || !TIMEZONES.includes(tz)) return;
   if (!clocks.includes(tz)) {
     clocks.push(tz);
-    localStorage.setItem("world-clock-clocks", JSON.stringify(clocks));
+    nst.store("world-clock-clocks").set(clocks);
     addInput.value = "";
     render();
   }
@@ -179,7 +179,7 @@ function render() {
     btn.addEventListener("click", (e) => {
       const tz = e.target.getAttribute("data-tz");
       clocks = clocks.filter((t) => t !== tz);
-      localStorage.setItem("world-clock-clocks", JSON.stringify(clocks));
+      nst.store("world-clock-clocks").set(clocks);
       render();
     });
   });

@@ -1,7 +1,7 @@
-let contacts = JSON.parse(localStorage.getItem('contact-notes')) || [];
+let contacts = nst.store('contact-notes', []).get();
 let openId = null;
 
-function save() { localStorage.setItem('contact-notes', JSON.stringify(contacts)); }
+function save() { nst.store('contact-notes').set(contacts); }
 function genId() { return Math.random().toString(36).slice(2, 9); }
 function initials(name) {
   return name.trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();

@@ -6,11 +6,11 @@ const PRESETS = {
   'Gym Bag': ['Trainers', 'Shorts', 'T-shirt', 'Socks', 'Towel', 'Deodorant', 'Water bottle', 'Headphones', 'Lock (for locker)'],
 };
 
-let items = JSON.parse(localStorage.getItem('packing-list')) || [];
+let items = nst.store('packing-list', []).get();
 
 function genId() { return Math.random().toString(36).slice(2, 9); }
 
-function save() { localStorage.setItem('packing-list', JSON.stringify(items)); }
+function save() { nst.store('packing-list').set(items); }
 
 function render() {
   const list = document.getElementById('items-list');

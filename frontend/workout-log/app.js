@@ -1,8 +1,8 @@
 const KEY = 'workout-log';
 
-let entries = JSON.parse(localStorage.getItem(KEY) || '[]');
+let entries = nst.store(KEY, []).get();
 
-const save = () => localStorage.setItem(KEY, JSON.stringify(entries));
+const save = () => nst.store(KEY).set(entries);
 function fmtDate(d) {
   const dt = new Date(d + 'T00:00:00');
   const today = nst.today();

@@ -17,7 +17,7 @@ if (typeof marked === "undefined" || typeof hljs === "undefined") {
   });
 }
 
-let notes = JSON.parse(localStorage.getItem("note-taker-notes")) || [];
+let notes = nst.store("note-taker-notes", []).get();
 let currentId = localStorage.getItem("note-taker-current") || null;
 
 // Migrate old single-note format
@@ -43,7 +43,7 @@ function genId() {
 }
 
 function save() {
-  localStorage.setItem("note-taker-notes", JSON.stringify(notes));
+  nst.store("note-taker-notes").set(notes);
   localStorage.setItem("note-taker-current", currentId);
 }
 

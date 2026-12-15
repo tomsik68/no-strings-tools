@@ -1,6 +1,6 @@
-let visits = JSON.parse(localStorage.getItem('doctor-visits')) || [];
+let visits = nst.store('doctor-visits', []).get();
 
-function save() { localStorage.setItem('doctor-visits', JSON.stringify(visits)); }
+function save() { nst.store('doctor-visits').set(visits); }
 function genId() { return Math.random().toString(36).slice(2, 9); }
 const INTERVAL_LABELS = { 3: '3 months', 6: '6 months', 12: '1 year', 24: '2 years', 36: '3 years' };
 

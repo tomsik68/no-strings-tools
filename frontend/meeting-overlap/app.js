@@ -3,12 +3,12 @@ const ZONES = Intl.supportedValuesOf
   ? Intl.supportedValuesOf("timeZone")
   : ["UTC", "Europe/Prague", "America/New_York", "America/Los_Angeles", "Asia/Tokyo", "Europe/London", "Australia/Sydney"];
 
-let people = JSON.parse(localStorage.getItem(KEY) || "null") || [
+let people = nst.store(KEY, null).get() || [
   { id: crypto.randomUUID(), name: "You", tz: Intl.DateTimeFormat().resolvedOptions().timeZone, start: 9, end: 18 },
   { id: crypto.randomUUID(), name: "Them", tz: "America/New_York", start: 9, end: 18 },
 ];
 
-const save = () => localStorage.setItem(KEY, JSON.stringify(people));
+const save = () => nst.store(KEY).set(people);
 function hourInTz(date, tz) {
   const parts = new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "numeric", hourCycle: "h23" }).formatToParts(date);
   return parseInt(parts.find((p) => p.type === "hour").value, 10);

@@ -1,9 +1,9 @@
 const KEY = 'headache-log';
 
-let entries = JSON.parse(localStorage.getItem(KEY) || '[]');
+let entries = nst.store(KEY, []).get();
 let severity = 0;
 
-const save = () => localStorage.setItem(KEY, JSON.stringify(entries));
+const save = () => nst.store(KEY).set(entries);
 const SEV_LABELS = ['', 'Mild', 'Moderate', 'Bad', 'Severe', 'Extreme'];
 
 function perMonth(n) {

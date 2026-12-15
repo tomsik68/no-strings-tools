@@ -1,7 +1,7 @@
 const KEY = "warranty-tracker";
-let items = JSON.parse(localStorage.getItem(KEY) || "[]");
+let items = nst.store(KEY, []).get();
 
-const save = () => localStorage.setItem(KEY, JSON.stringify(items));
+const save = () => nst.store(KEY).set(items);
 function expiryDate(bought, months) {
   const d = new Date(bought + "T00:00:00");
   d.setMonth(d.getMonth() + months);

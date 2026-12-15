@@ -1,8 +1,8 @@
 const KEY = 'gratitude-journal';
 
-let data = JSON.parse(localStorage.getItem(KEY) || '{}');
+let data = nst.store(KEY, {}).get();
 
-const save = () => localStorage.setItem(KEY, JSON.stringify(data));
+const save = () => nst.store(KEY).set(data);
 
 
 function dateLabel(d) {

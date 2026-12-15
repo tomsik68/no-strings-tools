@@ -11,7 +11,7 @@ const pauseBtn = document.getElementById("pause-btn");
 const stopBtn = document.getElementById("stop-btn");
 
 const STORAGE_KEY = "interval-timer-settings";
-const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+const saved = nst.store(STORAGE_KEY, null).get();
 if (saved) {
   workInput.value = saved.work;
   restInput.value = saved.rest;
@@ -118,7 +118,7 @@ setupForm.addEventListener("submit", (e) => {
     rest: Number(restInput.value),
     rounds: Number(roundsInput.value),
   };
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+  nst.store(STORAGE_KEY).set(settings);
   audioCtx = audioCtx || new AudioContext();
   audioCtx.resume();
   round = 1;

@@ -1,8 +1,8 @@
 const KEY = "work-hours";
-let data = JSON.parse(localStorage.getItem(KEY) || '{"entries":[],"open":null}');
+let data = nst.store(KEY, {"entries":[],"open":null}).get();
 if (!data.entries) data = { entries: [], open: null };
 
-const save = () => localStorage.setItem(KEY, JSON.stringify(data));
+const save = () => nst.store(KEY).set(data);
 function pad(n) { return String(n).padStart(2, "0"); }
 
 function fmtDuration(ms) {

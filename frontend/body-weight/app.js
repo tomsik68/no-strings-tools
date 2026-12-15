@@ -1,6 +1,6 @@
-let entries = JSON.parse(localStorage.getItem('body-weight')) || [];
+let entries = nst.store('body-weight', []).get();
 
-function save() { localStorage.setItem('body-weight', JSON.stringify(entries)); }
+function save() { nst.store('body-weight').set(entries); }
 function genId() { return Math.random().toString(36).slice(2, 9); }
 const fmtDate = (s) => nst.fmtDate(s, { weekday: 'short', month: 'short', day: 'numeric' });
 

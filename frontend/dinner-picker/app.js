@@ -1,7 +1,7 @@
-let meals = JSON.parse(localStorage.getItem('dinner-picker')) || [];
+let meals = nst.store('dinner-picker', []).get();
 let current = null;
 
-function save() { localStorage.setItem('dinner-picker', JSON.stringify(meals)); }
+function save() { nst.store('dinner-picker').set(meals); }
 function genId() { return Math.random().toString(36).slice(2, 9); }
 function pick() {
   if (meals.length === 0) return;

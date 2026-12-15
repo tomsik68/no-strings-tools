@@ -2,7 +2,7 @@ let spot = null;
 // In-progress form values (survive edit cancel)
 let draft = { label: '', gps: null, spotPhoto: null, ticketPhoto: null };
 
-try { spot = JSON.parse(localStorage.getItem('parking-spot')); } catch { spot = null; }
+spot = nst.store('parking-spot', null).get();
 
 // ── Image resize ──────────────────────────────────────────
 function resizeImage(file) {
@@ -111,12 +111,10 @@ document.getElementById('save-btn').addEventListener('click', () => {
 
   spot = { ...draft, savedAt: new Date().toISOString() };
 
-  try {
-    localStorage.setItem('parking-spot', JSON.stringify(spot));
-  } catch {
+  if (!nst.store('parking-spot').set(spot)) {
     // Photos likely exceeded quota — save without them
     const slim = { label: spot.label, gps: spot.gps, savedAt: spot.savedAt };
-    localStorage.setItem('parking-spot', JSON.stringify(slim));
+    nst.store('parking-spot').set(slim);
     spot = slim;
     alert('Storage full — saved label and GPS only. Photos were too large to store.');
   }

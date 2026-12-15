@@ -1,6 +1,6 @@
-let plants = JSON.parse(localStorage.getItem('plant-watering')) || [];
+let plants = nst.store('plant-watering', []).get();
 
-function save() { localStorage.setItem('plant-watering', JSON.stringify(plants)); }
+function save() { nst.store('plant-watering').set(plants); }
 function genId() { return Math.random().toString(36).slice(2, 9); }
 function dueDate(p) {
   return nst.addDays(p.lastWatered, p.intervalDays);

@@ -1,6 +1,6 @@
-let people = JSON.parse(localStorage.getItem('birthday-tracker')) || [];
+let people = nst.store('birthday-tracker', []).get();
 
-function save() { localStorage.setItem('birthday-tracker', JSON.stringify(people)); }
+function save() { nst.store('birthday-tracker').set(people); }
 function genId() { return Math.random().toString(36).slice(2, 9); }
 function daysUntil(bday) {
   const today = new Date();

@@ -8,13 +8,13 @@ const STORAGE_KEY = "day-counter";
 
 let entries = [];
 try {
-  entries = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+  entries = nst.store(STORAGE_KEY, []).get();
 } catch {
   entries = [];
 }
 
 function save() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+  nst.store(STORAGE_KEY).set(entries);
 }
 
 // Calendar-day difference; both ends are UTC midnights so DST can't skew it

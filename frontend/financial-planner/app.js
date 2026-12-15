@@ -2,14 +2,14 @@ const KEY = 'financial-planner';
 
 const defaultState = () => ({ savingsBalance: 0, recurring: [], months: {} });
 
-let state = JSON.parse(localStorage.getItem(KEY) || 'null') || defaultState();
+let state = nst.store(KEY, null).get() || defaultState();
 if (!state.months) state.months = {};
 if (!state.recurring) state.recurring = [];
 if (typeof state.savingsBalance !== 'number') state.savingsBalance = 0;
 
 let viewingKey = thisMonthKey();
 
-function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
+function save() { nst.store(KEY).set(state); }
 function genId() { return crypto.randomUUID(); }
 function money(n) { return (Math.round(n * 100) / 100).toFixed(2); }
 function thisMonthKey() { return nst.today().slice(0, 7); }

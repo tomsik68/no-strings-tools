@@ -1,6 +1,6 @@
-let vaccinations = JSON.parse(localStorage.getItem('vaccination-tracker')) || [];
+let vaccinations = nst.store('vaccination-tracker', []).get();
 
-function save() { localStorage.setItem('vaccination-tracker', JSON.stringify(vaccinations)); }
+function save() { nst.store('vaccination-tracker').set(vaccinations); }
 function genId() { return Math.random().toString(36).slice(2, 9); }
 function addInterval(dateStr, value, unit) {
   const d = new Date(dateStr + 'T00:00:00');
