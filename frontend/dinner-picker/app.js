@@ -3,8 +3,6 @@ let current = null;
 
 function save() { localStorage.setItem('dinner-picker', JSON.stringify(meals)); }
 function genId() { return Math.random().toString(36).slice(2, 9); }
-function escHtml(t) { const d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
-
 function pick() {
   if (meals.length === 0) return;
   const pool = meals.length > 1 ? meals.filter(m => m.id !== current?.id) : meals;
@@ -18,7 +16,7 @@ function render() {
 
   const resultEl = document.getElementById('result');
   if (current) {
-    resultEl.innerHTML = `<div class="result-card"><div class="result-name">${escHtml(current.name)}</div></div>`;
+    resultEl.innerHTML = `<div class="result-card"><div class="result-name">${nst.esc(current.name)}</div></div>`;
     resultEl.hidden = false;
   } else {
     resultEl.hidden = true;
@@ -31,7 +29,7 @@ function render() {
   }
   list.innerHTML = meals.map(m => `
     <div class="meal-row${current?.id === m.id ? ' active' : ''}">
-      <span class="meal-name">${escHtml(m.name)}</span>
+      <span class="meal-name">${nst.esc(m.name)}</span>
       <button class="del-btn nst-icon" data-id="${m.id}" title="Remove">×</button>
     </div>`).join('');
 }

@@ -4,8 +4,6 @@ let books = JSON.parse(localStorage.getItem(KEY) || '[]');
 let filter = 'all';
 
 const save = () => localStorage.setItem(KEY, JSON.stringify(books));
-const esc = (t) => { const d = document.createElement('div'); d.textContent = t ?? ''; return d.innerHTML; };
-
 const STATUS_LABELS = { reading: 'Reading', read: 'Read', want: 'Want to Read' };
 
 function stars(rating, id) {
@@ -28,10 +26,10 @@ function render() {
   list.innerHTML = sorted.map(b => `
     <div class="book-card">
       <div class="book-info">
-        <div class="book-title">${esc(b.title)}</div>
-        ${b.author ? `<div class="book-author">${esc(b.author)}</div>` : ''}
+        <div class="book-title">${nst.esc(b.title)}</div>
+        ${b.author ? `<div class="book-author">${nst.esc(b.author)}</div>` : ''}
         ${b.status === 'read' ? `<div class="star-rating">${stars(b.rating || 0, b.id)}</div>` : ''}
-        ${b.notes ? `<div class="book-notes">${esc(b.notes)}</div>` : ''}
+        ${b.notes ? `<div class="book-notes">${nst.esc(b.notes)}</div>` : ''}
       </div>
       <div class="book-actions">
         <select class="status-select" data-id="${b.id}">

@@ -2,8 +2,6 @@ const KEY = "pet-care";
 let pets = JSON.parse(localStorage.getItem(KEY) || "[]");
 
 const save = () => localStorage.setItem(KEY, JSON.stringify(pets));
-const esc = (t) => { const d = document.createElement("div"); d.textContent = t; return d.innerHTML; };
-
 const CARE = [
   { id: "vaccine", label: "Vaccine", days: 365 },
   { id: "flea", label: "Flea / tick", days: 30 },
@@ -53,7 +51,7 @@ function render() {
       const st = statusFor(pet, c);
       return `<div style="display: flex; align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap;">
         <span style="min-width: 90px; font-size: 13px;">${c.label}</span>
-        <span class="w3-tag w3-round ${st.cls}" style="font-size: 11px;">${esc(st.text)}</span>
+        <span class="w3-tag w3-round ${st.cls}" style="font-size: 11px;">${nst.esc(st.text)}</span>
         <button class="w3-button w3-small w3-border w3-round log-btn nst-btn nst-primary" data-pet="${pet.id}" data-type="${c.id}" style="padding: 2px 10px;">
           ${c.id === "weight" ? "Log" : "Done today"}
         </button>
@@ -63,7 +61,7 @@ function render() {
     return `<div class="w3-panel w3-white w3-round w3-border" style="padding: 14px 16px; margin: 0 0 12px;">
       <div style="display: flex; align-items: center; gap: 8px;">
         <span style="font-size: 22px;">${ICONS[pet.type] || ICONS.other}</span>
-        <strong style="flex: 1;">${esc(pet.name)}</strong>
+        <strong style="flex: 1;">${nst.esc(pet.name)}</strong>
         <button class="w3-button w3-small w3-text-grey del-pet" data-id="${pet.id}" aria-label="Remove pet">×</button>
       </div>
       ${rows}

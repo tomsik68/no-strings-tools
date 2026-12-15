@@ -66,19 +66,13 @@ function relTime(iso) {
   return `${Math.floor(h / 24)}d ago`;
 }
 
-function esc(text) {
-  const d = document.createElement("div");
-  d.textContent = text;
-  return d.innerHTML;
-}
-
 function renderSidebar() {
   const list = document.getElementById("note-list");
   // Show newest-modified first
   const sorted = notes.slice().sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt));
   list.innerHTML = sorted.map(n => `
     <div class="note-item${n.id === currentId ? " active" : ""}" data-id="${n.id}">
-      <div class="note-item-title">${esc(noteTitle(n))}</div>
+      <div class="note-item-title">${nst.esc(noteTitle(n))}</div>
       <div class="note-item-meta">${relTime(n.updatedAt)}</div>
       <button class="note-del nst-icon" data-id="${n.id}" title="Delete note">×</button>
     </div>

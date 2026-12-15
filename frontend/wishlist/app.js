@@ -2,8 +2,6 @@ const KEY = "wishlist";
 let items = JSON.parse(localStorage.getItem(KEY) || "[]");
 
 const save = () => localStorage.setItem(KEY, JSON.stringify(items));
-const esc = (t) => { const d = document.createElement("div"); d.textContent = t; return d.innerHTML; };
-
 function render() {
   const open = items.filter((i) => !i.done);
   const total = open.reduce((s, i) => s + (i.price || 0), 0);
@@ -27,11 +25,11 @@ function render() {
     <div class="w3-panel w3-white w3-round w3-border" style="padding: 10px 14px; margin: 0 0 8px; display: flex; align-items: center; gap: 10px;">
       <input type="checkbox" class="done-cb" data-id="${it.id}" ${it.done ? "checked" : ""} style="width: 18px; height: 18px; cursor: pointer;" aria-label="Got it" />
       <div style="flex: 1; min-width: 0;">
-        <div style="font-weight: 600; ${it.done ? "text-decoration: line-through; color: #465065;" : ""}">${esc(it.name)}</div>
+        <div style="font-weight: 600; ${it.done ? "text-decoration: line-through; color: #465065;" : ""}">${nst.esc(it.name)}</div>
         <div class="w3-text-grey w3-small">
-          ${it.price != null ? esc(it.price.toFixed(2)) : ""}
+          ${it.price != null ? nst.esc(it.price.toFixed(2)) : ""}
           ${it.price != null && it.url ? " · " : ""}
-          ${it.url ? `<a href="${esc(it.url)}" target="_blank" rel="noopener" class="w3-text-blue">link</a>` : ""}
+          ${it.url ? `<a href="${nst.esc(it.url)}" target="_blank" rel="noopener" class="w3-text-blue">link</a>` : ""}
         </div>
       </div>
       <button class="w3-button w3-small w3-text-grey del-btn nst-icon" data-id="${it.id}" aria-label="Delete" style="padding: 0 6px;">×</button>

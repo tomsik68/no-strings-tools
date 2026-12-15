@@ -1,7 +1,6 @@
 const KEY = "fridge-expiry";
 let items = JSON.parse(localStorage.getItem(KEY) || "[]");
 const save = () => localStorage.setItem(KEY, JSON.stringify(items));
-const esc = (t) => { const d = document.createElement("div"); d.textContent = t ?? ""; return d.innerHTML; };
 const days = (a, b) => Math.round((new Date(b + "T00:00:00") - new Date(a + "T00:00:00")) / 86400000);
 
 function badge(exp) {
@@ -23,8 +22,8 @@ function render() {
     const b = badge(it.exp);
     return `<div class="w3-panel w3-white w3-round w3-border" style="padding:10px 14px;margin:0 0 8px;display:flex;align-items:center;gap:10px;">
       <div style="flex:1;min-width:0;">
-        <div style="font-weight:600;">${esc(it.name)}</div>
-        <div class="w3-text-grey w3-small">${esc(it.where)} · use by ${esc(it.exp)}</div>
+        <div style="font-weight:600;">${nst.esc(it.name)}</div>
+        <div class="w3-text-grey w3-small">${nst.esc(it.where)} · use by ${nst.esc(it.exp)}</div>
       </div>
       <span class="w3-tag w3-round ${b.cls}">${b.text}</span>
       <button class="w3-button w3-small w3-green used" data-id="${it.id}" title="Used up">✓</button>

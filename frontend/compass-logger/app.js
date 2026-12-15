@@ -57,15 +57,13 @@ function save() {
   catch { $("msg").textContent = "Storage full. Export CSV and clear the log."; stopRec(); }
 }
 
-const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-
 function render() {
   $("count").textContent = `(${log.length})`;
   $("csv").disabled = $("clear").disabled = !log.length;
   $("log").innerHTML = log.length
     ? "<tr><th>Time</th><th>Bearing</th><th>Note</th></tr>" +
       log.slice(-SHOWN).reverse().map((r) =>
-        `<tr><td>${new Date(r.t).toLocaleTimeString()}</td><td>${r.deg}° ${dirOf(r.deg)}</td><td>${esc(r.note)}</td></tr>`
+        `<tr><td>${new Date(r.t).toLocaleTimeString()}</td><td>${r.deg}° ${dirOf(r.deg)}</td><td>${nst.esc(r.note)}</td></tr>`
       ).join("")
     : "";
   $("more").textContent = log.length > SHOWN ? `Showing the latest ${SHOWN}. Export CSV for all ${log.length}.` : "";

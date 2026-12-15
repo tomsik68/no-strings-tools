@@ -6,7 +6,6 @@ let timers = JSON.parse(localStorage.getItem(KEY) || "null") || [
 const save = () => localStorage.setItem(KEY, JSON.stringify(timers.map((t) => ({
   ...t, endAt: t.endAt, // keep running across reload
 }))));
-const esc = (t) => { const d = document.createElement("div"); d.textContent = t ?? ""; return d.innerHTML; };
 const pad = (n) => String(n).padStart(2, "0");
 
 function remainingOf(t) {
@@ -41,7 +40,7 @@ function render() {
     const done = t.endAt && rem === 0;
     return `<div class="w3-panel w3-white w3-round w3-border" style="padding:14px;margin:0 0 10px;" data-id="${t.id}">
       <div style="display:flex;gap:8px;align-items:center;">
-        <input class="w3-input w3-border w3-round name" aria-label="Timer name" data-id="${t.id}" value="${esc(t.name)}" style="flex:1;" ${running ? "readonly" : ""} />
+        <input class="w3-input w3-border w3-round name" aria-label="Timer name" data-id="${t.id}" value="${nst.esc(t.name)}" style="flex:1;" ${running ? "readonly" : ""} />
         <button class="w3-button w3-small w3-text-grey del nst-icon" data-id="${t.id}" aria-label="Remove">×</button>
       </div>
       <div style="font-size:40px;font-weight:700;text-align:center;margin:8px 0;font-variant-numeric:tabular-nums;${done ? "color:#a4161a;" : ""}">${fmt(rem)}${done ? " ✓" : ""}</div>

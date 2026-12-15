@@ -3,8 +3,6 @@ let data = JSON.parse(localStorage.getItem(KEY) || '{"entries":[],"open":null}')
 if (!data.entries) data = { entries: [], open: null };
 
 const save = () => localStorage.setItem(KEY, JSON.stringify(data));
-const esc = (t) => { const d = document.createElement("div"); d.textContent = t; return d.innerHTML; };
-
 function pad(n) { return String(n).padStart(2, "0"); }
 
 function fmtDuration(ms) {
@@ -72,8 +70,8 @@ function render() {
   list.innerHTML = recent.map((e) => `
     <div class="w3-panel w3-white w3-round w3-border" style="padding: 10px 14px; margin: 0 0 8px; display: flex; align-items: center; gap: 10px;">
       <div style="flex: 1; min-width: 0;">
-        <div style="font-weight: 600;">${esc(fmtDay(e.start))}</div>
-        <div class="w3-text-grey w3-small">${esc(new Date(e.start).toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" }))} – ${esc(new Date(e.end).toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" }))}</div>
+        <div style="font-weight: 600;">${nst.esc(fmtDay(e.start))}</div>
+        <div class="w3-text-grey w3-small">${nst.esc(new Date(e.start).toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" }))} – ${nst.esc(new Date(e.end).toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" }))}</div>
       </div>
       <div style="font-weight: 700;">${fmtDuration(entryMs(e))}</div>
       <button class="w3-button w3-small w3-text-grey" data-id="${e.id}" aria-label="Delete" style="padding: 4px 8px;">×</button>

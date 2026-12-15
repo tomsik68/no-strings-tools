@@ -29,8 +29,6 @@ function historyDots(habit) {
   });
 }
 
-function escHtml(t) { const d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
-
 function render() {
   const today = nst.today();
   const now = new Date();
@@ -61,7 +59,7 @@ function render() {
       <div class="habit-card" data-id="${habit.id}">
         <div class="habit-top">
           <input type="checkbox" class="habit-checkbox" data-id="${habit.id}" ${done ? 'checked' : ''} style="accent-color:${habit.color}" />
-          <span class="habit-name${done ? ' done' : ''}">${escHtml(habit.name)}</span>
+          <span class="habit-name${done ? ' done' : ''}">${nst.esc(habit.name)}</span>
           ${streakHtml}
           <button class="habit-del nst-icon" data-id="${habit.id}" title="Delete habit">×</button>
         </div>

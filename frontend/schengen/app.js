@@ -2,7 +2,6 @@ const KEY = "schengen";
 let trips = JSON.parse(localStorage.getItem(KEY) || "[]");
 
 const save = () => localStorage.setItem(KEY, JSON.stringify(trips));
-const esc = (t) => { const d = document.createElement("div"); d.textContent = t ?? ""; return d.innerHTML; };
 const pad = (n) => String(n).padStart(2, "0");
 
 const parse = (s) => new Date(s + "T00:00:00");
@@ -114,7 +113,7 @@ function render() {
     const range = `${pretty(parse(tr.entry))} → ${tr.exit ? pretty(parse(tr.exit)) : "still inside"}`;
     return `<div class="w3-panel w3-white w3-round w3-border" style="padding: 10px 14px; margin: 0 0 8px; display: flex; align-items: center; gap: 10px;">
       <div style="flex: 1; min-width: 0;">
-        <div style="font-weight: 600;">${esc(range)}</div>
+        <div style="font-weight: 600;">${nst.esc(range)}</div>
         <div class="w3-text-grey w3-small">${days} day${days !== 1 ? "s" : ""}</div>
       </div>
       <button class="w3-button w3-small w3-text-grey del nst-icon" data-id="${tr.id}" aria-label="Delete">×</button>

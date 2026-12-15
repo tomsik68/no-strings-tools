@@ -5,14 +5,6 @@ const flagI = document.getElementById("flag-i");
 const flagM = document.getElementById("flag-m");
 const results = document.getElementById("results");
 
-function escapeHtml(text) {
-  return text
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
-
 function testRegex() {
   const pattern = patternInput.value;
   const text = textInput.value;
@@ -55,8 +47,8 @@ function testRegex() {
 
     matches.forEach((m, idx) => {
       html += `<div class="match-item">
-        <strong>#${idx + 1}:</strong> "${escapeHtml(m.text)}" <span style="color: #465065;">(pos ${m.index})</span>
-        ${m.groups.length > 0 ? `<div style="margin-top: 4px; color: #465065;">Groups: ${m.groups.map((g, i) => `$${i + 1}="${escapeHtml(g ?? "")}"`).join(", ")}</div>` : ""}
+        <strong>#${idx + 1}:</strong> "${nst.esc(m.text)}" <span style="color: #465065;">(pos ${m.index})</span>
+        ${m.groups.length > 0 ? `<div style="margin-top: 4px; color: #465065;">Groups: ${m.groups.map((g, i) => `$${i + 1}="${nst.esc(g ?? "")}"`).join(", ")}</div>` : ""}
       </div>`;
     });
 
@@ -66,18 +58,18 @@ function testRegex() {
     let highlightedText = "";
     let cursor = 0;
     matches.forEach(m => {
-      highlightedText += escapeHtml(text.substring(cursor, m.index));
-      highlightedText += `<span class="match">${escapeHtml(m.text)}</span>`;
+      highlightedText += nst.esc(text.substring(cursor, m.index));
+      highlightedText += `<span class="match">${nst.esc(m.text)}</span>`;
       cursor = m.index + m.text.length;
     });
-    highlightedText += escapeHtml(text.substring(cursor));
+    highlightedText += nst.esc(text.substring(cursor));
 
     html += `<h2 class="w3-large" style="margin-top: 16px;">Highlighted Text</h2>
              <div style="background: white; padding: 12px; border-radius: 4px; border: 1px solid #ddd; font-size: 13px; line-height: 1.6; word-break: break-all;">${highlightedText}</div>`;
 
     results.innerHTML = html;
   } catch (error) {
-    results.innerHTML = `<div class="error">❌ ${escapeHtml(error.message)}</div>`;
+    results.innerHTML = `<div class="error">❌ ${nst.esc(error.message)}</div>`;
   }
 }
 

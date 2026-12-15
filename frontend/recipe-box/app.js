@@ -3,8 +3,6 @@ let detailId = null;
 
 function save() { localStorage.setItem('recipe-box', JSON.stringify(recipes)); }
 function genId() { return Math.random().toString(36).slice(2, 9); }
-function escHtml(t) { const d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
-
 function renderList() {
   const query = document.getElementById('search-input').value.toLowerCase().trim();
   const filtered = query ? recipes.filter(r => r.name.toLowerCase().includes(query)) : recipes;
@@ -21,9 +19,9 @@ function renderList() {
   }
 
   list.innerHTML = sorted.map(r => {
-    const meta = r.servings ? escHtml(r.servings) : '';
+    const meta = r.servings ? nst.esc(r.servings) : '';
     return `<div class="recipe-card" data-id="${r.id}">
-      <span class="recipe-card-name">${escHtml(r.name || 'Untitled')}</span>
+      <span class="recipe-card-name">${nst.esc(r.name || 'Untitled')}</span>
       ${meta ? `<span class="recipe-card-meta">${meta}</span>` : ''}
     </div>`;
   }).join('');

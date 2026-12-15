@@ -2,7 +2,6 @@ let meds = JSON.parse(localStorage.getItem('medicine-tracker')) || [];
 
 function save() { localStorage.setItem('medicine-tracker', JSON.stringify(meds)); }
 function genId() { return Math.random().toString(36).slice(2, 9); }
-function escHtml(t) { const d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
 function timeStr() {
   return new Date().toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
 }
@@ -36,7 +35,7 @@ function render() {
       <div class="med-top">
         <input type="checkbox" class="med-checkbox" data-id="${med.id}" ${taken ? 'checked' : ''} />
         <div class="med-info">
-          <div class="med-name">${escHtml(med.name)}</div>
+          <div class="med-name">${nst.esc(med.name)}</div>
           <div class="med-status ${taken ? 'taken' : 'pending'}">${taken ? `✓ Taken at ${takenTime}` : 'Not yet taken today'}</div>
         </div>
         <button class="med-del nst-icon" data-id="${med.id}" title="Remove">×</button>

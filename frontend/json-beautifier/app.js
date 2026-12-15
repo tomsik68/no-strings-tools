@@ -22,14 +22,8 @@ function beautify() {
     errorContainer.innerHTML = "";
   } catch (error) {
     output.textContent = "";
-    errorContainer.innerHTML = `<div class="error">Invalid JSON: ${escapeHtml(error.message)}</div>`;
+    errorContainer.innerHTML = `<div class="error">Invalid JSON: ${nst.esc(error.message)}</div>`;
   }
-}
-
-function escapeHtml(text) {
-  const div = document.createElement("div");
-  div.textContent = text;
-  return div.innerHTML;
 }
 
 jsonInput.addEventListener("input", beautify);

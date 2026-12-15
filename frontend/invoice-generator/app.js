@@ -119,7 +119,6 @@ let templates = JSON.parse(localStorage.getItem(TEMPLATES_KEY) || "null") || {};
 
 const save = () => localStorage.setItem(KEY, JSON.stringify(state));
 const saveTemplates = () => localStorage.setItem(TEMPLATES_KEY, JSON.stringify(templates));
-const esc = (t) => { const d = document.createElement("div"); d.textContent = t ?? ""; return d.innerHTML; };
 const money = (n) => (Math.round(n * 100) / 100).toFixed(2);
 const el = (id) => document.getElementById(id);
 
@@ -218,8 +217,8 @@ function generatePayQR() {
 function renderIdentifiers(party, containerId) {
   el(containerId).innerHTML = party.identifiers.map((idf, i) => `
     <div class="id-item" data-i="${i}">
-      <input class="w3-input w3-border w3-round id-type" value="${esc(idf.type)}" placeholder="Type (e.g. IČO)" style="flex:1;" />
-      <input class="w3-input w3-border w3-round id-value" value="${esc(idf.value)}" placeholder="Value" style="flex:1.5;" />
+      <input class="w3-input w3-border w3-round id-type" value="${nst.esc(idf.type)}" placeholder="Type (e.g. IČO)" style="flex:1;" />
+      <input class="w3-input w3-border w3-round id-value" value="${nst.esc(idf.value)}" placeholder="Value" style="flex:1.5;" />
       <button class="w3-button w3-small w3-text-red del-id">×</button>
     </div>`).join("");
 }
@@ -247,21 +246,21 @@ function renderItems() {
   el("items-container").innerHTML = state.items.map((item, i) => `
     <div style="border:1px solid #e0e0e0;border-radius:6px;padding:6px;margin-bottom:6px;">
       <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:flex-start;">
-        <input class="w3-input w3-border w3-round summary" data-i="${i}" value="${esc(item.summary)}" placeholder="Description" style="flex:1.5;min-width:120px;" />
+        <input class="w3-input w3-border w3-round summary" data-i="${i}" value="${nst.esc(item.summary)}" placeholder="Description" style="flex:1.5;min-width:120px;" />
         <input type="number" class="w3-input w3-border w3-round qty" data-i="${i}" value="${item.quantity}" min="0" step="0.01" style="width:55px;" title="Qty" />
-        <input class="w3-input w3-border w3-round unit" data-i="${i}" value="${esc(item.unit)}" placeholder="Unit" style="width:60px;" />
+        <input class="w3-input w3-border w3-round unit" data-i="${i}" value="${nst.esc(item.unit)}" placeholder="Unit" style="width:60px;" />
         <input type="number" class="w3-input w3-border w3-round unitPrice" data-i="${i}" value="${item.unitPrice}" min="0" step="0.01" style="width:70px;" title="Unit price" />
         <input type="number" class="w3-input w3-border w3-round discPercent" data-i="${i}" value="${item.discountPercent ?? ""}" min="0" step="0.1" style="width:60px;" title="Discount %" placeholder="Disc%" />
         <input type="number" class="w3-input w3-border w3-round vatRate" data-i="${i}" value="${item.vatRate ?? ""}" min="0" step="0.1" style="width:60px;" title="VAT %" placeholder="VAT%" />
         <button class="w3-button w3-small w3-text-red del-item" data-i="${i}">×</button>
       </div>
-      <input class="w3-input w3-border w3-round description" data-i="${i}" value="${esc(item.description)}" placeholder="Additional description (optional)" style="margin-top:6px;font-size:13px;" />
+      <input class="w3-input w3-border w3-round description" data-i="${i}" value="${nst.esc(item.description)}" placeholder="Additional description (optional)" style="margin-top:6px;font-size:13px;" />
     </div>`).join("");
 }
 
 function renderPreview() {
   const { total } = computeTotals();
-  const cur = esc(state.currency.symbol);
+  const cur = nst.esc(state.currency.symbol);
 
   const hasDiscount = state.items.some((item) => (parseFloat(item.discountPercent) || 0) > 0 || (parseFloat(item.discountAmount) || 0) > 0);
   const hasVat = state.items.some((item) => (parseFloat(item.vatRate) || 0) > 0);
@@ -276,9 +275,9 @@ function renderPreview() {
     const lineTotal = lineNet * (1 + vatRate / 100);
     const discLabel = discPercent > 0 ? discPercent + "%" : (discAmount > 0 ? money(discAmount) + " " + cur : "—");
     return `<tr>
-      <td>${esc(item.summary)}${item.description ? `<br><span class="item-desc">${esc(item.description)}</span>` : ""}</td>
+      <td>${nst.esc(item.summary)}${item.description ? `<br><span class="item-desc">${nst.esc(item.description)}</span>` : ""}</td>
       <td style="text-align:right">${qty}</td>
-      <td style="text-align:right">${esc(item.unit) || "—"}</td>
+      <td style="text-align:right">${nst.esc(item.unit) || "—"}</td>
       <td style="text-align:right">${money(price)} ${cur}</td>
       ${hasDiscount ? `<td style="text-align:right">${discLabel}</td>` : ""}
       ${hasVat ? `<td style="text-align:right">${vatRate > 0 ? vatRate + "%" : "—"}</td>` : ""}
@@ -288,17 +287,17 @@ function renderPreview() {
 
   const qrString = generatePayQR();
   const qr = qrString ? `<canvas id="pay-qr" width="110" height="110"></canvas><div>${t("payBySquare")}</div>`
-    : (state.paymentInfo.iban ? `<div class="w3-small w3-text-red no-print" style="max-width:140px;">QR not shown: ${esc(lastQrError)}</div>` : "");
+    : (state.paymentInfo.iban ? `<div class="w3-small w3-text-red no-print" style="max-width:140px;">QR not shown: ${nst.esc(lastQrError)}</div>` : "");
 
   const paymentRows = [
-    state.paymentInfo.bankName && `<div><strong>${t("bank")}:</strong> ${esc(state.paymentInfo.bankName)}</div>`,
-    state.paymentInfo.accountNumber && `<div><strong>${t("account")}:</strong> ${esc(state.paymentInfo.accountNumber)}</div>`,
-    state.paymentInfo.iban && `<div><strong>${t("iban")}:</strong> ${esc(state.paymentInfo.iban)}</div>`,
-    state.paymentInfo.swift && `<div><strong>${t("swift")}:</strong> ${esc(state.paymentInfo.swift)}</div>`,
-    state.paymentInfo.variableSymbol && `<div><strong>${t("variableSymbol")}:</strong> ${esc(state.paymentInfo.variableSymbol)}</div>`,
-    state.paymentInfo.constantSymbol && `<div><strong>${t("constantSymbol")}:</strong> ${esc(state.paymentInfo.constantSymbol)}</div>`,
-    state.paymentInfo.specificSymbol && `<div><strong>${t("specificSymbol")}:</strong> ${esc(state.paymentInfo.specificSymbol)}</div>`,
-    state.paymentInfo.method && `<div><strong>${t("method")}:</strong> ${esc(state.paymentInfo.method)}</div>`,
+    state.paymentInfo.bankName && `<div><strong>${t("bank")}:</strong> ${nst.esc(state.paymentInfo.bankName)}</div>`,
+    state.paymentInfo.accountNumber && `<div><strong>${t("account")}:</strong> ${nst.esc(state.paymentInfo.accountNumber)}</div>`,
+    state.paymentInfo.iban && `<div><strong>${t("iban")}:</strong> ${nst.esc(state.paymentInfo.iban)}</div>`,
+    state.paymentInfo.swift && `<div><strong>${t("swift")}:</strong> ${nst.esc(state.paymentInfo.swift)}</div>`,
+    state.paymentInfo.variableSymbol && `<div><strong>${t("variableSymbol")}:</strong> ${nst.esc(state.paymentInfo.variableSymbol)}</div>`,
+    state.paymentInfo.constantSymbol && `<div><strong>${t("constantSymbol")}:</strong> ${nst.esc(state.paymentInfo.constantSymbol)}</div>`,
+    state.paymentInfo.specificSymbol && `<div><strong>${t("specificSymbol")}:</strong> ${nst.esc(state.paymentInfo.specificSymbol)}</div>`,
+    state.paymentInfo.method && `<div><strong>${t("method")}:</strong> ${nst.esc(state.paymentInfo.method)}</div>`,
   ].filter(Boolean).join("");
 
   const hasPaymentInfo = paymentRows || qr;
@@ -307,7 +306,7 @@ function renderPreview() {
   const issuedByLine = issuedByParts.length ? `${t("issuedByLabel")}: ${issuedByParts.join(" · ")}` : "";
 
   const partyBlock = (party) => {
-    const idLines = party.identifiers.filter((i) => i.type && i.value).map((i) => `${esc(i.type)}: ${esc(i.value)}`);
+    const idLines = party.identifiers.filter((i) => i.type && i.value).map((i) => `${nst.esc(i.type)}: ${nst.esc(i.value)}`);
     const lines = [party.name, ...party.address, ...idLines].filter(Boolean);
     const contactLine = [party.email, party.phone, party.web].filter(Boolean).map(esc).join(" · ");
     return `<pre>${lines.map(esc).join("\n") || "—"}</pre>${contactLine ? `<div class="w3-small" style="margin-top:6px;">${contactLine}</div>` : ""}`;
@@ -315,8 +314,8 @@ function renderPreview() {
 
   el("preview").innerHTML = `
     <div class="inv-header">
-      <div class="inv-supplier-name">${esc(state.supplier.name) || "&nbsp;"}</div>
-      <div class="inv-title">${t("invoiceTitle")} <span class="inv-number">#${esc(state.number)}</span></div>
+      <div class="inv-supplier-name">${nst.esc(state.supplier.name) || "&nbsp;"}</div>
+      <div class="inv-title">${t("invoiceTitle")} <span class="inv-number">#${nst.esc(state.number)}</span></div>
     </div>
 
     <div class="parties">
@@ -331,9 +330,9 @@ function renderPreview() {
     </div>
 
     <div class="dates-box">
-      <div>${t("issueDate")}: <strong>${esc(state.issuedAt) || "—"}</strong></div>
-      <div>${t("deliveryDate")}: <strong>${esc(state.deliveredAt) || "—"}</strong></div>
-      <div>${t("dueDate")}: <strong>${esc(state.dueAt) || "—"}</strong></div>
+      <div>${t("issueDate")}: <strong>${nst.esc(state.issuedAt) || "—"}</strong></div>
+      <div>${t("deliveryDate")}: <strong>${nst.esc(state.deliveredAt) || "—"}</strong></div>
+      <div>${t("dueDate")}: <strong>${nst.esc(state.dueAt) || "—"}</strong></div>
     </div>
 
     <table class="items">
@@ -349,7 +348,7 @@ function renderPreview() {
       <tbody>${rows}</tbody>
     </table>
 
-    ${state.note ? `<div class="vat-note">${esc(state.note)}</div>` : ""}
+    ${state.note ? `<div class="vat-note">${nst.esc(state.note)}</div>` : ""}
 
     <div class="totals">
       <div class="grand">${t("total")}: ${money(total)} ${cur}</div>
@@ -360,7 +359,7 @@ function renderPreview() {
       ${qr ? `<div class="payment-qr">${qr}</div>` : ""}
     </div>` : ""}
 
-    ${state.signature ? `<div class="signature-block"><img src="${esc(state.signature)}"><br><span class="sig-name">${esc(state.contact.name) || "&nbsp;"}</span></div>` : ""}
+    ${state.signature ? `<div class="signature-block"><img src="${nst.esc(state.signature)}"><br><span class="sig-name">${nst.esc(state.contact.name) || "&nbsp;"}</span></div>` : ""}
 
     ${issuedByLine ? `<div class="issued-by-footer">${issuedByLine}</div>` : ""}
   `;
@@ -373,7 +372,7 @@ function renderPreview() {
 
 function renderTemplateOptions() {
   const names = Object.keys(templates).sort();
-  el("template-select").innerHTML = `<option value="">Load a saved template…</option>` + names.map((n) => `<option value="${esc(n)}">${esc(n)}</option>`).join("");
+  el("template-select").innerHTML = `<option value="">Load a saved template…</option>` + names.map((n) => `<option value="${nst.esc(n)}">${nst.esc(n)}</option>`).join("");
   el("delete-template-btn").style.display = names.length ? "inline-block" : "none";
 }
 

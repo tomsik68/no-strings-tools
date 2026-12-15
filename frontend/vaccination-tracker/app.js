@@ -2,8 +2,6 @@ let vaccinations = JSON.parse(localStorage.getItem('vaccination-tracker')) || []
 
 function save() { localStorage.setItem('vaccination-tracker', JSON.stringify(vaccinations)); }
 function genId() { return Math.random().toString(36).slice(2, 9); }
-function escHtml(t) { const d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
-
 function addInterval(dateStr, value, unit) {
   const d = new Date(dateStr + 'T00:00:00');
   if (unit === 'days') {
@@ -71,7 +69,7 @@ function render() {
     return `
       <div class="vax-card">
         <div class="vax-top">
-          <div class="vax-name">${escHtml(v.name)}${doseLabel}</div>
+          <div class="vax-name">${nst.esc(v.name)}${doseLabel}</div>
           <span class="status-badge ${statusClass}">${statusText}</span>
           <button class="vax-del nst-icon" data-id="${v.id}" title="Remove">×</button>
         </div>

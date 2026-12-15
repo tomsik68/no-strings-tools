@@ -3,8 +3,6 @@ const KEY = 'car-maintenance';
 let tasks = JSON.parse(localStorage.getItem(KEY) || '[]');
 
 const save = () => localStorage.setItem(KEY, JSON.stringify(tasks));
-const esc = (t) => { const d = document.createElement('div'); d.textContent = t ?? ''; return d.innerHTML; };
-
 function daysBetween(a, b) {
   return Math.round((new Date(b + 'T00:00:00') - new Date(a + 'T00:00:00')) / 86400000);
 }
@@ -38,7 +36,7 @@ function render() {
     const { cls, label, due } = classify(t);
     return `<div class="task-card">
       <div class="task-top">
-        <span class="task-name">${esc(t.name)}</span>
+        <span class="task-name">${nst.esc(t.name)}</span>
         <span class="status-badge ${cls}">${label}</span>
         <button class="task-del nst-icon" data-id="${t.id}" aria-label="Delete">×</button>
       </div>

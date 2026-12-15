@@ -2,8 +2,6 @@ const KEY = "warranty-tracker";
 let items = JSON.parse(localStorage.getItem(KEY) || "[]");
 
 const save = () => localStorage.setItem(KEY, JSON.stringify(items));
-const esc = (t) => { const d = document.createElement("div"); d.textContent = t; return d.innerHTML; };
-
 function expiryDate(bought, months) {
   const d = new Date(bought + "T00:00:00");
   d.setMonth(d.getMonth() + months);
@@ -40,9 +38,9 @@ function render() {
     return `<div class="w3-panel w3-white w3-round w3-border" style="padding: 12px 14px; margin: 0 0 8px;">
       <div style="display: flex; align-items: flex-start; gap: 10px;">
         <div style="flex: 1; min-width: 0;">
-          <div style="font-weight: 600;">${esc(it.name)}</div>
-          <div class="w3-text-grey w3-small">Bought ${esc(fmtDate(it.bought))} · ${it.months} mo · expires ${esc(fmtDate(it.exp))}</div>
-          ${it.note ? `<div class="w3-text-grey w3-small">${esc(it.note)}</div>` : ""}
+          <div style="font-weight: 600;">${nst.esc(it.name)}</div>
+          <div class="w3-text-grey w3-small">Bought ${nst.esc(fmtDate(it.bought))} · ${it.months} mo · expires ${nst.esc(fmtDate(it.exp))}</div>
+          ${it.note ? `<div class="w3-text-grey w3-small">${nst.esc(it.note)}</div>` : ""}
         </div>
         <span class="w3-tag w3-round ${cls}" style="white-space: nowrap;">${label}</span>
         <button class="w3-button w3-small w3-text-grey" data-id="${it.id}" aria-label="Delete" style="padding: 0 6px;">×</button>

@@ -16,12 +16,6 @@ function genId() {
   return Math.random().toString(36).slice(2, 10);
 }
 
-function esc(text) {
-  const d = document.createElement("div");
-  d.textContent = String(text ?? "");
-  return d.innerHTML;
-}
-
 function billTotal(bill) {
   return bill.items.reduce((s, item) => s + (parseFloat(item.price) || 0), 0);
 }
@@ -36,7 +30,7 @@ function updatePeopleList() {
     }
   }
   document.getElementById("people-list").innerHTML =
-    [...people].sort().map(p => `<option value="${esc(p)}">`).join("");
+    [...people].sort().map(p => `<option value="${nst.esc(p)}">`).join("");
 }
 
 // Greedy minimum-transactions settlement across all bills
@@ -83,7 +77,7 @@ function renderSettlement() {
 
   const rows = txns.map(t =>
     `<div class="s-row">
-      <span>${esc(t.from)} → <strong>${esc(t.to)}</strong></span>
+      <span>${nst.esc(t.from)} → <strong>${nst.esc(t.to)}</strong></span>
       <strong>$${t.amount.toFixed(2)}</strong>
     </div>`
   ).join("");
@@ -95,24 +89,24 @@ function renderSettlement() {
 function renderBillCard(bill) {
   const rows = bill.items.map((item, idx) => `
     <tr>
-      <td><input type="text" value="${esc(item.description)}" placeholder="Item..."
+      <td><input type="text" value="${nst.esc(item.description)}" placeholder="Item..."
         data-bill="${bill.id}" data-item="${idx}" data-field="description" /></td>
       <td style="width:100px"><input type="number" step="0.01" min="0" value="${item.price !== "" ? item.price : ""}" placeholder="0.00"
         data-bill="${bill.id}" data-item="${idx}" data-field="price" /></td>
-      <td><input type="text" value="${esc(item.buyer)}" placeholder="Name..." list="people-list"
+      <td><input type="text" value="${nst.esc(item.buyer)}" placeholder="Name..." list="people-list"
         data-bill="${bill.id}" data-item="${idx}" data-field="buyer" /></td>
       <td style="width:32px"><button class="del item-del nst-icon" data-bill="${bill.id}" data-item="${idx}" title="Remove">×</button></td>
     </tr>`).join("");
 
   return `<div class="bill-card" data-bill-id="${bill.id}">
     <div class="bill-header">
-      <input type="text" value="${esc(bill.label)}" placeholder="Bill name (e.g. Dinner)..."
+      <input type="text" value="${nst.esc(bill.label)}" placeholder="Bill name (e.g. Dinner)..."
         data-bill="${bill.id}" data-field="label" style="flex:1; font-size:15px;" />
       <button class="del bill-del nst-btn nst-danger" data-bill="${bill.id}">Delete bill</button>
     </div>
     <div class="bill-payer-row">
       <label>Paid by</label>
-      <input type="text" value="${esc(bill.payer)}" placeholder="Name..." list="people-list"
+      <input type="text" value="${nst.esc(bill.payer)}" placeholder="Name..." list="people-list"
         data-bill="${bill.id}" data-field="payer" />
     </div>
     <table>

@@ -38,11 +38,6 @@ function fmtSize(bytes) {
   return (bytes / 1048576).toFixed(2) + ' MB';
 }
 
-function esc(t) {
-  const d = document.createElement('div');
-  d.textContent = t ?? '';
-  return d.innerHTML;
-}
 function escAttr(t) {
   return String(t ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 }
@@ -62,7 +57,7 @@ function addTxItem(icon, name, size) {
   const item = document.createElement('div');
   item.className = 'tx-item';
   item.innerHTML =
-    `<div class="tx-name">${icon} ${esc(name)} <span class="tx-size">(${fmtSize(size)})</span></div>` +
+    `<div class="tx-name">${icon} ${nst.esc(name)} <span class="tx-size">(${fmtSize(size)})</span></div>` +
     `<div class="tx-bar"><div class="tx-fill"></div></div>` +
     `<div class="tx-sub">0%</div>`;
   log.prepend(item);
@@ -124,7 +119,7 @@ function handleMsg(msg) {
       receiving.delete(msg.id);
       const url = URL.createObjectURL(new Blob(rx.chunks));
       rx.fillEl.classList.add('done');
-      rx.subEl.innerHTML = `<a class="tx-link" href="${url}" download="${escAttr(rx.name)}">⬇ Save ${esc(rx.name)}</a>`;
+      rx.subEl.innerHTML = `<a class="tx-link" href="${url}" download="${escAttr(rx.name)}">⬇ Save ${nst.esc(rx.name)}</a>`;
     }
     return;
   }

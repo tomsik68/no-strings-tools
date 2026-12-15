@@ -10,12 +10,6 @@ if (!localStorage.getItem(KEY) && localStorage.getItem(OLD_KEY)) {
 }
 let items = JSON.parse(localStorage.getItem(KEY) || "[]");
 
-function escapeHtml(text) {
-  const div = document.createElement("div");
-  div.textContent = text;
-  return div.innerHTML;
-}
-
 itemInput.focus();
 
 function render() {
@@ -35,7 +29,7 @@ function render() {
             class="item-text"
             style="flex: 1; cursor: pointer; ${item.bought ? "text-decoration: line-through; color: #465065;" : ""}"
           >
-            ${escapeHtml(item.text)}
+            ${nst.esc(item.text)}
           </span>
           <button
             data-index="${index}"

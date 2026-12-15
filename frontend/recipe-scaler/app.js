@@ -26,12 +26,6 @@ let ingredients = loadIngredients();
 function escAttr(t) {
   return String(t ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 }
-function esc(t) {
-  const d = document.createElement("div");
-  d.textContent = t ?? "";
-  return d.innerHTML;
-}
-
 function saveIngredients() {
   localStorage.setItem(KEY, JSON.stringify(ingredients));
 }
@@ -52,7 +46,7 @@ function renderIngredients() {
         <input type="text" value="${escAttr(ing.unit)}" data-idx="${idx}" data-field="unit" placeholder="Unit" style="flex: 0 0 60px;" />
         <input type="text" value="${escAttr(ing.name)}" data-idx="${idx}" data-field="name" placeholder="Ingredient" />
         <button class="w3-button w3-red w3-small delete-btn nst-icon" data-idx="${idx}" aria-label="Delete">✕</button>
-        <div class="scaled">${esc(scaledAmount)} ${esc(ing.unit)}</div>
+        <div class="scaled">${nst.esc(scaledAmount)} ${nst.esc(ing.unit)}</div>
       </div>
     `;
   }).join("");

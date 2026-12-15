@@ -1,7 +1,6 @@
 const KEY = "id-expiry";
 let items = JSON.parse(localStorage.getItem(KEY) || "[]");
 const save = () => localStorage.setItem(KEY, JSON.stringify(items));
-const esc = (t) => { const d = document.createElement("div"); d.textContent = t ?? ""; return d.innerHTML; };
 const days = (a, b) => Math.round((new Date(b + "T00:00:00") - new Date(a + "T00:00:00")) / 86400000);
 const fmt = (s) => new Date(s + "T00:00:00").toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
 
@@ -25,8 +24,8 @@ function render() {
     const b = badge(it.exp);
     return `<div class="w3-panel w3-white w3-round w3-border" style="padding:12px 14px;margin:0 0 8px;display:flex;gap:10px;align-items:flex-start;">
       <div style="flex:1;min-width:0;">
-        <div style="font-weight:600;">${esc(it.name)}</div>
-        <div class="w3-text-grey w3-small">Expires ${esc(fmt(it.exp))}${it.note ? " · " + esc(it.note) : ""}</div>
+        <div style="font-weight:600;">${nst.esc(it.name)}</div>
+        <div class="w3-text-grey w3-small">Expires ${nst.esc(fmt(it.exp))}${it.note ? " · " + nst.esc(it.note) : ""}</div>
       </div>
       <span class="w3-tag w3-round ${b.cls}">${b.text}</span>
       <button class="w3-button w3-small w3-text-grey del nst-icon" data-id="${it.id}" aria-label="Delete">×</button>

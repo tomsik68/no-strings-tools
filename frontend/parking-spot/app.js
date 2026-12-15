@@ -142,12 +142,6 @@ document.getElementById('found-btn').addEventListener('click', () => {
 });
 
 // ── Render helpers ────────────────────────────────────────
-function esc(text) {
-  const d = document.createElement('div');
-  d.textContent = text;
-  return d.innerHTML;
-}
-
 function relTime(iso) {
   const mins = Math.floor((Date.now() - new Date(iso)) / 60000);
   if (mins < 1) return 'just now';
@@ -162,7 +156,7 @@ function showDisplay() {
   document.getElementById('view').hidden = false;
 
   document.getElementById('display-label').innerHTML = spot.label
-    ? `<div class="big-label w3-margin-bottom">${esc(spot.label)}</div>` : '';
+    ? `<div class="big-label w3-margin-bottom">${nst.esc(spot.label)}</div>` : '';
 
   if (spot.gps) {
     const url = `https://www.google.com/maps/dir/?api=1&destination=${spot.gps.lat},${spot.gps.lng}`;

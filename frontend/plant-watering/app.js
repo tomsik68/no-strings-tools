@@ -2,8 +2,6 @@ let plants = JSON.parse(localStorage.getItem('plant-watering')) || [];
 
 function save() { localStorage.setItem('plant-watering', JSON.stringify(plants)); }
 function genId() { return Math.random().toString(36).slice(2, 9); }
-function escHtml(t) { const d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
-
 function dueDate(p) {
   const d = new Date(p.lastWatered + 'T00:00:00');
   d.setDate(d.getDate() + p.intervalDays);
@@ -45,7 +43,7 @@ function render() {
     return `<div class="plant-card">
       <div class="plant-top">
         <span class="plant-icon">🪴</span>
-        <div class="plant-name">${escHtml(p.name)}</div>
+        <div class="plant-name">${nst.esc(p.name)}</div>
         <span class="status-badge ${cls}">${text}</span>
         <button class="plant-del nst-icon" data-id="${p.id}" title="Remove">×</button>
       </div>

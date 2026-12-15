@@ -2,8 +2,6 @@ let people = JSON.parse(localStorage.getItem('birthday-tracker')) || [];
 
 function save() { localStorage.setItem('birthday-tracker', JSON.stringify(people)); }
 function genId() { return Math.random().toString(36).slice(2, 9); }
-function escHtml(t) { const d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
-
 function daysUntil(bday) {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
@@ -50,7 +48,7 @@ function render() {
     return `
       <div class="bday-row">
         <div class="bday-info">
-          <div class="bday-name">${escHtml(p.name)}</div>
+          <div class="bday-name">${nst.esc(p.name)}</div>
           <div class="bday-date">${formatBday(p.bday)}</div>
           ${ageLine}
         </div>

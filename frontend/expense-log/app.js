@@ -2,7 +2,6 @@ let expenses = JSON.parse(localStorage.getItem('expense-log')) || [];
 
 function save() { localStorage.setItem('expense-log', JSON.stringify(expenses)); }
 function genId() { return Math.random().toString(36).slice(2, 9); }
-function escHtml(t) { const d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
 function thisMonthStr() { return nst.today().slice(0, 7); }
 
 const CATS = {
@@ -41,7 +40,7 @@ function render() {
     return `<div class="expense-row">
       <span class="expense-cat" title="${cat.label}">${cat.emoji}</span>
       <div class="expense-info">
-        <span class="expense-note">${escHtml(label)}</span>
+        <span class="expense-note">${nst.esc(label)}</span>
         <span class="expense-date">${fmtDate(e.date)}</span>
       </div>
       <span class="expense-amount">${e.amount.toFixed(2)}</span>

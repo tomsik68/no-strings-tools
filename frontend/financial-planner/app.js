@@ -10,7 +10,6 @@ if (typeof state.savingsBalance !== 'number') state.savingsBalance = 0;
 let viewingKey = thisMonthKey();
 
 function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
-function esc(t) { const d = document.createElement('div'); d.textContent = t ?? ''; return d.innerHTML; }
 function genId() { return crypto.randomUUID(); }
 function money(n) { return (Math.round(n * 100) / 100).toFixed(2); }
 function thisMonthKey() { return nst.today().slice(0, 7); }
@@ -225,16 +224,16 @@ function renderSankeySVG(layout) {
     const color = KIND_COLOR[f.kind];
     const path = ribbon(leftX, f.y0, f.y1, centerX0, f.cy0, f.cy1);
     const short = f.y1 - f.y0 < 14;
-    const label = short ? '' : `<text x="${leftX - 6}" y="${(f.y0 + f.y1) / 2}" text-anchor="end" font-size="11" dy="-2">${esc(f.label)}</text><text x="${leftX - 6}" y="${(f.y0 + f.y1) / 2}" text-anchor="end" font-size="10" fill="#666" dy="10">${money(f.amount)}</text>`;
-    return `<path d="${path}" fill="${color}" fill-opacity="0.5"><title>${esc(f.label)}: ${money(f.amount)}</title></path>${label}`;
+    const label = short ? '' : `<text x="${leftX - 6}" y="${(f.y0 + f.y1) / 2}" text-anchor="end" font-size="11" dy="-2">${nst.esc(f.label)}</text><text x="${leftX - 6}" y="${(f.y0 + f.y1) / 2}" text-anchor="end" font-size="10" fill="#666" dy="10">${money(f.amount)}</text>`;
+    return `<path d="${path}" fill="${color}" fill-opacity="0.5"><title>${nst.esc(f.label)}: ${money(f.amount)}</title></path>${label}`;
   }).join('');
 
   const rightPaths = rightFlows.map(f => {
     const color = KIND_COLOR[f.kind];
     const path = ribbon(centerX1, f.cy0, f.cy1, rightX, f.y0, f.y1);
     const short = f.y1 - f.y0 < 14;
-    const label = short ? '' : `<text x="${rightX + 6}" y="${(f.y0 + f.y1) / 2}" text-anchor="start" font-size="11" dy="-2">${esc(f.label)}</text><text x="${rightX + 6}" y="${(f.y0 + f.y1) / 2}" text-anchor="start" font-size="10" fill="#666" dy="10">${money(f.amount)}</text>`;
-    return `<path d="${path}" fill="${color}" fill-opacity="0.5"><title>${esc(f.label)}: ${money(f.amount)}</title></path>${label}`;
+    const label = short ? '' : `<text x="${rightX + 6}" y="${(f.y0 + f.y1) / 2}" text-anchor="start" font-size="11" dy="-2">${nst.esc(f.label)}</text><text x="${rightX + 6}" y="${(f.y0 + f.y1) / 2}" text-anchor="start" font-size="10" fill="#666" dy="10">${money(f.amount)}</text>`;
+    return `<path d="${path}" fill="${color}" fill-opacity="0.5"><title>${nst.esc(f.label)}: ${money(f.amount)}</title></path>${label}`;
   }).join('');
 
   const shortfall = leftShortfall ? `<rect x="${centerX0 - 4}" y="${leftShortfall.cy0}" width="4" height="${leftShortfall.cy1 - leftShortfall.cy0}" fill="#e57373"><title>Shortfall: ${money(leftShortfall.amount)}</title></rect>` : '';
@@ -285,7 +284,7 @@ function renderItems() {
     <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #eee;">
       <input type="checkbox" class="status-cb" data-id="${it.id}" ${it.status === 'done' ? 'checked' : ''} title="Mark done" />
       <span class="w3-tag w3-small ${it.type === 'income' ? 'w3-green' : 'w3-orange'}" style="min-width:60px;text-align:center;">${it.type}</span>
-      <span style="flex:1;">${esc(it.name)}${it.recurringId ? ' 🔁' : ''}</span>
+      <span style="flex:1;">${nst.esc(it.name)}${it.recurringId ? ' 🔁' : ''}</span>
       <span>${money(it.amount)}</span>
       ${it.type === 'payment' ? `<label class="w3-small" style="white-space:nowrap;"><input type="checkbox" class="funded-cb" data-id="${it.id}" ${it.fundedBySavings ? 'checked' : ''} ${it.status !== 'done' ? 'disabled' : ''} /> savings</label>` : '<span style="width:70px;"></span>'}
       <button class="w3-button w3-small w3-text-red del-item" data-id="${it.id}">×</button>
@@ -301,7 +300,7 @@ function renderRecurring() {
   list.innerHTML = state.recurring.map(r => `
     <div style="display:flex;align-items:center;gap:8px;padding:4px 0;">
       <span class="w3-tag w3-small ${r.type === 'income' ? 'w3-green' : 'w3-orange'}">${r.type}</span>
-      <span style="flex:1;">${esc(r.name)}</span>
+      <span style="flex:1;">${nst.esc(r.name)}</span>
       <span>${money(r.amount)}</span>
       <label class="w3-small"><input type="checkbox" class="active-cb" data-id="${r.id}" ${r.active ? 'checked' : ''} /> active</label>
       <button class="w3-button w3-small w3-text-red del-recurring" data-id="${r.id}">×</button>

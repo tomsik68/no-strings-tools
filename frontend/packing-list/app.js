@@ -30,12 +30,10 @@ function render() {
   list.innerHTML = items.map(item => `
     <li class="item-row" data-id="${item.id}">
       <input type="checkbox" ${item.checked ? 'checked' : ''} data-id="${item.id}" />
-      <span class="item-label${item.checked ? ' done' : ''}">${escHtml(item.text)}</span>
+      <span class="item-label${item.checked ? ' done' : ''}">${nst.esc(item.text)}</span>
       <button class="item-del nst-icon" data-id="${item.id}" title="Remove item">×</button>
     </li>`).join('');
 }
-
-function escHtml(t) { const d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
 
 // Toggle checked
 document.getElementById('items-list').addEventListener('change', e => {

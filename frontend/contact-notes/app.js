@@ -3,8 +3,6 @@ let openId = null;
 
 function save() { localStorage.setItem('contact-notes', JSON.stringify(contacts)); }
 function genId() { return Math.random().toString(36).slice(2, 9); }
-function escHtml(t) { const d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
-
 function initials(name) {
   return name.trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
 }
@@ -31,20 +29,20 @@ function render() {
     const giftsHtml = (c.gifts || []).map(g => `
       <div class="gift-row">
         <input type="checkbox" class="gift-check" data-contact-id="${c.id}" data-id="${g.id}" ${g.bought ? 'checked' : ''} />
-        <label class="gift-label${g.bought ? ' bought' : ''}">${escHtml(g.text)}</label>
+        <label class="gift-label${g.bought ? ' bought' : ''}">${nst.esc(g.text)}</label>
         <button class="gift-del nst-icon" data-contact-id="${c.id}" data-id="${g.id}" title="Remove">×</button>
       </div>`).join('');
 
     return `<div class="contact-card">
       <div class="contact-header" data-id="${c.id}">
-        <div class="contact-avatar" style="background:${avatarColor(c.name)}">${escHtml(initials(c.name))}</div>
-        <span class="contact-name">${escHtml(c.name)}</span>
-        ${preview ? `<span class="contact-preview">${escHtml(preview)}</span>` : ''}
+        <div class="contact-avatar" style="background:${avatarColor(c.name)}">${nst.esc(initials(c.name))}</div>
+        <span class="contact-name">${nst.esc(c.name)}</span>
+        ${preview ? `<span class="contact-preview">${nst.esc(preview)}</span>` : ''}
         <span class="chevron${isOpen ? ' open' : ''}">▶</span>
       </div>
       <div class="contact-body${isOpen ? ' open' : ''}">
         <div class="section-label">Notes</div>
-        <textarea class="notes-area" data-id="${c.id}" placeholder="Anything useful — preferences, allergies, things they mentioned…">${escHtml(c.notes || '')}</textarea>
+        <textarea class="notes-area" data-id="${c.id}" placeholder="Anything useful — preferences, allergies, things they mentioned…">${nst.esc(c.notes || '')}</textarea>
         <div class="section-label">Gift ideas</div>
         ${giftsHtml || '<div style="color:#5f697c;font-size:13px;padding:4px 0;">No ideas yet.</div>'}
         <div class="gift-add-row">

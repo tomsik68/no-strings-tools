@@ -5,8 +5,6 @@ let idx = 0;
 let flipped = false;
 
 const save = () => localStorage.setItem(KEY, JSON.stringify(cards));
-const esc = (t) => { const d = document.createElement("div"); d.textContent = t ?? ""; return d.innerHTML; };
-
 function shuffle(a) {
   for (let i = a.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -56,7 +54,7 @@ function renderList() {
   }
   list.innerHTML = cards.map((c, i) => `
     <div class="w3-panel w3-white w3-round w3-border" style="padding:8px 12px;margin:0 0 6px;display:flex;gap:8px;align-items:center;">
-      <div style="flex:1;min-width:0;font-size:13px;"><strong>${esc(c.front)}</strong> → ${esc(c.back)}</div>
+      <div style="flex:1;min-width:0;font-size:13px;"><strong>${nst.esc(c.front)}</strong> → ${nst.esc(c.back)}</div>
       <button class="w3-button w3-small del nst-icon" data-i="${i}" aria-label="Delete">×</button>
     </div>`).join("");
 }

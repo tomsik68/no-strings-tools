@@ -2,8 +2,6 @@ let visits = JSON.parse(localStorage.getItem('doctor-visits')) || [];
 
 function save() { localStorage.setItem('doctor-visits', JSON.stringify(visits)); }
 function genId() { return Math.random().toString(36).slice(2, 9); }
-function escHtml(t) { const d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
-
 function daysBetween(from, to) {
   return Math.round((new Date(to + 'T00:00:00') - new Date(from + 'T00:00:00')) / 86400000);
 }
@@ -49,7 +47,7 @@ function render() {
     return `
       <div class="visit-card">
         <div class="visit-top">
-          <div class="visit-name">${escHtml(v.name)}</div>
+          <div class="visit-name">${nst.esc(v.name)}</div>
           <span class="status-badge ${statusClass}">${statusText}</span>
           <button class="visit-del nst-icon" data-id="${v.id}" title="Remove">×</button>
         </div>

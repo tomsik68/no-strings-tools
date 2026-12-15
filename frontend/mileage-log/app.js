@@ -1,8 +1,6 @@
 const KEY = "mileage-log";
 let trips = JSON.parse(localStorage.getItem(KEY) || "[]");
 const save = () => localStorage.setItem(KEY, JSON.stringify(trips));
-const esc = (t) => { const d = document.createElement("div"); d.textContent = t ?? ""; return d.innerHTML; };
-
 function monthKey(d) { return d.slice(0, 7); }
 function thisMonth() { return nst.today().slice(0, 7); }
 
@@ -24,8 +22,8 @@ function render() {
   list.innerHTML = sorted.slice(0, 50).map((t) => `
     <div class="w3-panel w3-white w3-round w3-border" style="padding:10px 14px;margin:0 0 8px;display:flex;gap:10px;align-items:center;">
       <div style="flex:1;min-width:0;">
-        <div style="font-weight:600;">${esc(t.from)} → ${esc(t.to)}</div>
-        <div class="w3-text-grey w3-small">${esc(t.date)}${t.purpose ? " · " + esc(t.purpose) : ""}</div>
+        <div style="font-weight:600;">${nst.esc(t.from)} → ${nst.esc(t.to)}</div>
+        <div class="w3-text-grey w3-small">${nst.esc(t.date)}${t.purpose ? " · " + nst.esc(t.purpose) : ""}</div>
       </div>
       <strong>${t.km.toFixed(1)} km</strong>
       <button class="w3-button w3-small w3-text-grey del nst-icon" data-id="${t.id}" aria-label="Delete">×</button>

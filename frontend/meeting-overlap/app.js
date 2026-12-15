@@ -9,8 +9,6 @@ let people = JSON.parse(localStorage.getItem(KEY) || "null") || [
 ];
 
 const save = () => localStorage.setItem(KEY, JSON.stringify(people));
-const esc = (t) => { const d = document.createElement("div"); d.textContent = t ?? ""; return d.innerHTML; };
-
 function hourInTz(date, tz) {
   const parts = new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "numeric", hourCycle: "h23" }).formatToParts(date);
   return parseInt(parts.find((p) => p.type === "hour").value, 10);
@@ -29,7 +27,7 @@ function renderPeople() {
       <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: end;">
         <div style="flex: 1; min-width: 100px;">
           <label class="w3-small w3-text-grey">Name</label>
-          <input class="w3-input w3-border w3-round name-in" aria-label="Person name" value="${esc(p.name)}" data-id="${p.id}" />
+          <input class="w3-input w3-border w3-round name-in" aria-label="Person name" value="${nst.esc(p.name)}" data-id="${p.id}" />
         </div>
         <div style="flex: 2; min-width: 160px;">
           <label class="w3-small w3-text-grey">Timezone</label>
