@@ -43,7 +43,7 @@ Before shipping an app, verify:
 ### Frontend
 - **HTML5 semantic markup** (no div soup)
 - **W3.CSS** (via CDN) for styling—prefer it first
-- **Custom CSS:** small `<style>` blocks in `index.html` are OK when W3 can't do the layout (flex rows, badges, grids, timer displays). **No separate `.css` files.** Soft cap ~40 lines; rethink past ~80. No decorative animations or design-system sprawl.
+- **Custom CSS:** small `<style>` blocks in `index.html` are OK when W3 can't do the layout (flex rows, badges, grids, timer displays). **No per-app `.css` files** (the site theme lives in `shared/theme.css`). Soft cap ~40 lines; rethink past ~80. No decorative animations or design-system sprawl.
 - **Vanilla JavaScript** (ES2020+) for interactivity
 - **HTMX** or **Alpine.js** acceptable for dynamic behavior, but only if necessary
 - **No build step.** Write plain HTML/JS files, link via CDN.
@@ -71,10 +71,15 @@ This is a hard rule — if an idea needs a server, it doesn't belong in this sui
 no-strings-tools/
 ├── frontend/                        # Deploy this: all user-facing apps
 │   ├── index.html                   # Dashboard with search
+│   ├── shared/                      # Code and styles every app may load (see "Shared Layer")
+│   │   ├── theme.css                # Site theme on top of W3.CSS
+│   │   ├── core.js                  # window.nst helpers
+│   │   ├── p2p.js                   # window.p2p, PeerJS session setup
+│   │   ├── test.html                # Tests for all of the above; open in a browser
+│   │   └── p2p-live-test.html       # Manual check of p2p.js against the real PeerJS broker
 │   ├── timezone/
 │   │   ├── index.html
-│   │   ├── app.js
-│   │   └── (no CSS—use W3.CSS)
+│   │   └── app.js
 │   ├── [more app folders]/
 │   └── README.md
 │
@@ -87,7 +92,7 @@ no-strings-tools/
 Each app is a folder in `frontend/`:
 - **`index.html`** — the entire UI (semantic HTML + W3.CSS classes; optional small `<style>` block)
 - **`app.js`** — vanilla JS for interactivity (optional if no JS needed)
-- **No separate `.css` file** — keep styles in the HTML if needed
+- **No app-specific `.css` file** — the shared `../shared/theme.css` plus a small `<style>` block in the HTML if needed
 
 **Important:** Use **relative links** for all navigation (e.g., `./timezone/` or `../`), not absolute paths starting with `/`. This ensures the app works both online and offline.
 
@@ -113,16 +118,38 @@ Provides:
 
 1. Create a folder in `frontend/`: `mkdir frontend/new-app`
 2. Write `index.html` with semantic HTML + W3.CSS classes
-3. Add `app.js` if you need interactivity
+3. Add `app.js` if you need interactivity, loaded after `<script src="../shared/core.js"></script>` (see "Shared Layer")
 4. Link W3.CSS via CDN, then `<link rel="stylesheet" href="../shared/theme.css" />`; add a small `<style>` block only if W3 isn't enough
 5. Test offline (open as `file:///` or use local server)
 6. Add an entry to `frontend/apps.json`, then run `python3 scripts/generate.py` to regenerate `frontend/index.html` and the sitemap
 7. Push to `main` — GitHub Actions deploys `frontend/` to GitHub Pages automatically
 
-### Code Reuse
+### Shared Layer (`frontend/shared/`)
 
-- **Share code instead of copy-pasting it.** Common helpers and styles may live in shared files that apps load via relative `<script src>` / `<link>` (e.g. `../shared/...`), so a bug is fixed and tested once.
-- Shared files must stay plain, no-build, and `file:///` compatible (classic scripts or relative paths that work without a server).
+**Share code instead of copy-pasting it.** A bug in a shared helper is fixed and tested once.
+Before writing a helper in an app, check whether `nst` or `p2p` already has it.
+
+| File | Global | Use it for |
+|---|---|---|
+| `theme.css` | — | All styling beyond W3.CSS. Change the look here, not per app. |
+| `core.js` | `nst` | `esc` (HTML escaping, attributes too), `id`, dates (`today`, `isoDate`, `parseDate`, `fmtDate`, `daysBetween`, `addDays`, `addMonths`), `fmtSize`, `store`, `copy`, `download`, `status` |
+| `p2p.js` | `p2p` | Peer-to-peer apps: `host`, `join`, `code`, `normalize`, `linkCode`, `inviteUrl`, `message` |
+
+Load order in `index.html`: W3.CSS → `theme.css`; then CDN libraries (PeerJS) → `core.js` → `p2p.js` → `app.js`.
+
+Rules that prevent the bugs we found when the apps were unified:
+- **Dates:** `YYYY-MM-DD` strings in local time only — use `nst.today()` / `nst.isoDate(d)`. Never `toISOString().slice(0, 10)`: that is the UTC date and is a day off east of UTC.
+- **HTML:** every user value in a template goes through `nst.esc()`, including attribute values. Escaping via `div.textContent → innerHTML` does not escape quotes.
+- **Saved data:** `const s = nst.store(key, fallback)`; `s.get()` returns the fallback for missing, corrupt or wrong-shaped data instead of crashing the app on load. `s.set(v)` returns `false` when storage is full — check it if the app must react (it never throws). Plain-string values written by older versions (names, settings) stay on `localStorage` directly; `store` reads JSON only.
+- **Clipboard:** `if (!(await nst.copy(text))) return;` — only show "Copied" when it returns `true`.
+- **Downloads:** `nst.download(filename, blobOrStringOrObject)`.
+- **P2P:** `p2p.host(prefix, { onCode, onReady, onConnection, onError })` and `p2p.join(prefix, code, { onConnect, onError })` return a session with `destroy()`. They retry taken codes, show friendly errors and clean up failed joins; don't call `new Peer` in apps.
+
+Changing the shared layer:
+- Shared files must stay plain scripts (no ES modules — they don't load from `file:///`), no build step, one global each, frozen.
+- A change affects every app that loads the file: add a case to `shared/test.html`, open it in a browser (it must say "All N passed"), and spot-check a few apps that use the changed helper.
+- Offline-installable apps (`*/sw.js`) precache the shared files they load: when an app starts loading another shared file, add it to `FILES` and bump `CACHE`.
+- Keep app-specific behaviour in the app. A helper belongs in `shared/` once two apps need the same thing; an app that needs a different format passes options (e.g. `nst.fmtDate(s, { month: "long" })`).
 
 ### Performance
 
@@ -205,14 +232,15 @@ There are no accounts in any app. If users need their data elsewhere:
 
 ## Maintenance
 
-- Code reviews: Is this solving one problem? <500 lines? No cruft?
+- Code reviews: Is this solving one problem? <500 lines (the app's own files; `shared/` doesn't count)? No cruft? Does it reuse `nst`/`p2p` instead of re-implementing them?
 - Deprecation: If an app becomes unused or broken, remove it cleanly (don't leave stubs)
 
 ## What Not to Do
 
 - ❌ Don't add accounts, logins, or server-side anything—localStorage and P2P only
-- ❌ Don't add separate `.css` files or large decorative stylesheets—W3.CSS first, small inline `<style>` only when needed
-- ❌ Don't build a framework
+- ❌ Don't add per-app `.css` files or large decorative stylesheets—W3.CSS and `shared/theme.css` first, small inline `<style>` only when needed
+- ❌ Don't build a framework—`shared/` is a handful of helpers, not a component system
+- ❌ Don't copy helpers between apps—use or extend `shared/`
 - ❌ Don't add analytics, ads, or tracking
 - ❌ Don't support old browsers (>2 years old)
 - ❌ Don't solve multiple problems in one app

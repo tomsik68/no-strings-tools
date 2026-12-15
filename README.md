@@ -31,6 +31,7 @@ no-strings-tools/
 │   ├── apps.json              # App manifest
 │   ├── index.template.html    # Dashboard template
 │   ├── sitemap.xml            # Sitemap (generated)
+│   ├── shared/                # theme.css, core.js (nst), p2p.js (p2p) + tests
 │   ├── [190+ app folders]/    # Each app
 │   └── README.md
 │
