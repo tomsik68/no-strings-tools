@@ -29,7 +29,8 @@ function update() {
 }
 
 document.getElementById("copy").addEventListener("click", (e) => {
-  navigator.clipboard.writeText(total.dataset.raw).then(() => {
+  nst.copy(total.dataset.raw).then((ok) => {
+    if (!ok) return;
     e.target.textContent = "Copied";
     setTimeout(() => (e.target.textContent = "Copy"), 1200);
   });

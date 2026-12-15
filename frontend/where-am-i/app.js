@@ -43,8 +43,8 @@ startBtn.addEventListener("click", () => {
   });
 });
 
-copyBtn.addEventListener("click", () => {
-  navigator.clipboard.writeText(lastCoords);
+copyBtn.addEventListener("click", async () => {
+  if (!(await nst.copy(lastCoords))) return;
   copyBtn.textContent = "✓ Copied";
   setTimeout(() => (copyBtn.textContent = "📋 Copy coordinates"), 1500);
 });

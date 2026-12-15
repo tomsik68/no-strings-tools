@@ -84,10 +84,7 @@ $("note").addEventListener("keydown", (e) => { if (e.key === "Enter") $("log-btn
 $("csv").addEventListener("click", () => {
   const q = (s) => `"${String(s).replace(/"/g, '""')}"`;
   const rows = ["time,bearing_deg,direction,note", ...log.map((r) => [r.t, r.deg, dirOf(r.deg), q(r.note)].join(","))];
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([rows.join("\n") + "\n"], { type: "text/csv" }));
-  a.download = `compass-log-${nst.today()}.csv`;
-  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  nst.download(`compass-log-${nst.today()}.csv`, new Blob([rows.join("\n") + "\n"], { type: "text/csv" }));
 });
 
 $("clear").addEventListener("click", () => {

@@ -59,7 +59,7 @@ function addToHistory(ssid) {
 
 async function copyText(text, msg) {
   try {
-    await navigator.clipboard.writeText(text);
+    if (!(await nst.copy(text))) throw new Error("copy failed");
     feedbackEl.textContent = msg;
     setTimeout(() => feedbackEl.textContent = "", 1500);
   } catch (e) {

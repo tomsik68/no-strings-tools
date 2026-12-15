@@ -225,12 +225,7 @@ async function downloadTiled() {
     pdfPage.drawImage(jpgImg, { x: 0, y: 0, width: wPt, height: hPt });
 
     const pdfBytes = await pdfDoc.save();
-    const url = URL.createObjectURL(new Blob([pdfBytes], { type: 'application/pdf' }));
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = currentFilename;
-    a.click();
-    URL.revokeObjectURL(url);
+    nst.download(currentFilename, new Blob([pdfBytes], { type: 'application/pdf' }));
   } catch (err) {
     console.error(err);
     alert('Error creating PDF: ' + (err?.message || err));

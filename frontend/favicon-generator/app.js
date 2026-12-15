@@ -68,6 +68,6 @@ dropZone.addEventListener("drop", (e) => {
 });
 
 copyBtn.addEventListener("click", async () => {
-  await navigator.clipboard.writeText(snippet.value);
+  if (!(await nst.copy(snippet.value))) return;
   copyFeedback.textContent = " Copied ✓";
 });

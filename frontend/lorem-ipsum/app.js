@@ -33,7 +33,7 @@ generateBtn.addEventListener("click", generate);
 countInput.addEventListener("input", generate);
 
 copyBtn.addEventListener("click", async () => {
-  await navigator.clipboard.writeText(output.value);
+  if (!(await nst.copy(output.value))) return;
   copyFeedback.textContent = "Copied ✓";
 });
 

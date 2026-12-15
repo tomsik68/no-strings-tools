@@ -207,9 +207,7 @@ $("pdf").addEventListener("click", async () => {
     page.drawImage(jpg, { x: (pw - jpg.width * s) / 2, y: (ph - jpg.height * s) / 2, width: jpg.width * s, height: jpg.height * s });
   }
   const blob = new Blob([await doc.save()], { type: "application/pdf" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob); a.download = `scan-${nst.today()}.pdf`;
-  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  nst.download(`scan-${nst.today()}.pdf`, blob);
   $("status").textContent = `Saved ${pages.length}-page PDF.`;
 });
 

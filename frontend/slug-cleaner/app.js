@@ -24,7 +24,7 @@ document.getElementById("copy").addEventListener("click", async () => {
   const slug = slugEl.textContent;
   if (!slug || slug === "—") return;
   try {
-    await navigator.clipboard.writeText(slug);
+    if (!(await nst.copy(slug))) throw new Error("copy failed");
     fb.textContent = "Copied";
     setTimeout(() => (fb.textContent = ""), 1500);
   } catch {

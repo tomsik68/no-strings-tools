@@ -44,7 +44,7 @@ for (const [title, chars] of Object.entries(SECTIONS)) {
     btn.title = name;
     btn.setAttribute("aria-label", `Copy ${name}`);
     btn.addEventListener("click", async () => {
-      await navigator.clipboard.writeText(ch);
+      if (!(await nst.copy(ch))) return;
       toast.textContent = `Copied ${ch} (${name})`;
       toast.style.display = "block";
       clearTimeout(toast.hideTimer);

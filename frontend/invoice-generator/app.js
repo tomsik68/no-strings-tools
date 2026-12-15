@@ -475,14 +475,7 @@ function exportXML() {
 function downloadXML() {
   const xml = exportXML();
   const blob = new Blob([xml], { type: "application/xml" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = `invoice-${state.number || "export"}.xml`;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  URL.revokeObjectURL(url);
+  nst.download(`invoice-${state.number || "export"}.xml`, blob);
 }
 
 function textOf(parent, tag) {

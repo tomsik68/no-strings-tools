@@ -249,17 +249,17 @@ document.getElementById('join-code').addEventListener('keydown', ev => {
   requestAnimationFrame(() => { ev.target.value = ev.target.value.toUpperCase(); });
 });
 
-document.getElementById('copy-code-btn').addEventListener('click', () => {
-  navigator.clipboard.writeText(document.getElementById('start-code').textContent);
+document.getElementById('copy-code-btn').addEventListener('click', async () => {
+  if (!(await nst.copy(document.getElementById('start-code').textContent))) return;
   const btn = document.getElementById('copy-code-btn');
   const orig = btn.textContent;
   btn.textContent = '✓ Copied';
   setTimeout(() => { btn.textContent = orig; }, 1800);
 });
 
-document.getElementById('copy-url-btn').addEventListener('click', () => {
+document.getElementById('copy-url-btn').addEventListener('click', async () => {
   const code = document.getElementById('start-code').textContent;
-  navigator.clipboard.writeText(location.href.split('#')[0] + '#' + code);
+  if (!(await nst.copy(location.href.split('#')[0] + '#' + code))) return;
   const btn = document.getElementById('copy-url-btn');
   const orig = btn.textContent;
   btn.textContent = '✓ Copied';

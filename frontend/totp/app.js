@@ -73,6 +73,6 @@ secretInput.addEventListener("input", () => {
 
 codeEl.addEventListener("click", async () => {
   if (!codeEl.textContent) return;
-  await navigator.clipboard.writeText(codeEl.textContent);
+  if (!(await nst.copy(codeEl.textContent))) return;
   statusEl.textContent = "Copied ✓";
 });

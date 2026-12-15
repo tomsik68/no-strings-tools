@@ -38,8 +38,8 @@ pickBtn.addEventListener("click", async () => {
 });
 
 function copyOnClick(boxId, el) {
-  document.getElementById(boxId).addEventListener("click", () => {
-    navigator.clipboard.writeText(el.textContent);
+  document.getElementById(boxId).addEventListener("click", async () => {
+    await nst.copy(el.textContent);
   });
 }
 copyOnClick("hex-box", hexEl);

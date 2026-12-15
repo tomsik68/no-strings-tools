@@ -93,11 +93,7 @@ mergeBtn.addEventListener("click", async () => {
       pages.forEach((p) => merged.addPage(p));
     }
     const bytes = await merged.save();
-    const link = document.createElement("a");
-    link.href = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
-    link.download = "merged.pdf";
-    link.click();
-    URL.revokeObjectURL(link.href);
+    nst.download("merged.pdf", new Blob([bytes], { type: "application/pdf" }));
   } catch (e) {
     errorEl.textContent = "Couldn't merge — one of the files may be corrupted or password-protected.";
     errorEl.style.display = "";

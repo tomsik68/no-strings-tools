@@ -32,7 +32,8 @@ copyBtn.addEventListener("click", () => {
   const text = output.textContent;
   if (!text || text === "Paste JSON above...") return;
 
-  navigator.clipboard.writeText(text).then(() => {
+  nst.copy(text).then((ok) => {
+    if (!ok) return;
     copyFeedback.textContent = "Copied!";
     setTimeout(() => {
       copyFeedback.textContent = "";

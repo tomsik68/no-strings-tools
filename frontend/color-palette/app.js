@@ -37,7 +37,8 @@ function renderPalette() {
   paletteGrid.querySelectorAll(".color-hex").forEach((hexEl, index) => {
     hexEl.addEventListener("click", () => {
       const hex = hexEl.getAttribute("data-hex");
-      navigator.clipboard.writeText(`#${hex}`).then(() => {
+      nst.copy(`#${hex}`).then((ok) => {
+        if (!ok) return;
         const feedback = document.getElementById(`feedback-${index}`);
         feedback.textContent = "Copied!";
         setTimeout(() => {

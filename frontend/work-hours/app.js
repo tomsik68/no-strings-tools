@@ -210,11 +210,7 @@ document.getElementById("export-btn").addEventListener("click", () => {
   const totalM = Math.floor((totalMs % 3600000) / 60000);
   csv += `Total,,,${(totalMs / 3600000).toFixed(2)},${totalH}:${String(totalM).padStart(2, "0")}\n`;
   const blob = new Blob([csv], { type: "text/csv" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = `work-hours-${start}_to_${end}.csv`;
-  a.click();
-  URL.revokeObjectURL(a.href);
+  nst.download(`work-hours-${start}_to_${end}.csv`, blob);
 });
 
 updateExportFields();

@@ -68,11 +68,7 @@ downloadBtn.addEventListener("click", () => {
   };
   const filename = `nostrings-backup-${backup.exportedAt.slice(0, 10)}.json`;
   const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = filename;
-  a.click();
-  URL.revokeObjectURL(a.href);
+  nst.download(filename, blob);
   showStatus(`Saved ${Object.keys(backup.entries).length} entries to ${filename}`, true);
 });
 

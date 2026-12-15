@@ -161,16 +161,16 @@ document.getElementById('join-code').addEventListener('keydown', ev => {
   requestAnimationFrame(() => { ev.target.value = ev.target.value.toUpperCase(); });
 });
 
-document.getElementById('copy-code-btn').addEventListener('click', () => {
-  navigator.clipboard.writeText(document.getElementById('host-code').textContent);
+document.getElementById('copy-code-btn').addEventListener('click', async () => {
+  if (!(await nst.copy(document.getElementById('host-code').textContent))) return;
   const btn = document.getElementById('copy-code-btn');
   btn.textContent = '✓ Copied';
   setTimeout(() => btn.textContent = '📋 Copy code', 1800);
 });
 
-document.getElementById('copy-url-btn').addEventListener('click', () => {
+document.getElementById('copy-url-btn').addEventListener('click', async () => {
   const code = document.getElementById('host-code').textContent;
-  navigator.clipboard.writeText(location.href.split('#')[0] + '#' + code);
+  if (!(await nst.copy(location.href.split('#')[0] + '#' + code))) return;
   const btn = document.getElementById('copy-url-btn');
   btn.textContent = '✓ Copied';
   setTimeout(() => btn.textContent = '🔗 Copy link', 1800);

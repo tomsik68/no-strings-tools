@@ -371,16 +371,16 @@ msgInput.addEventListener("keydown", (e) => {
   });
 });
 
-copyCodeBtn.addEventListener("click", () => {
-  navigator.clipboard.writeText(roomCodeEl.textContent);
+copyCodeBtn.addEventListener("click", async () => {
+  if (!(await nst.copy(roomCodeEl.textContent))) return;
   copyCodeBtn.textContent = "✓ Copied";
   setTimeout(() => (copyCodeBtn.textContent = "📋 Copy"), 1500);
 });
 
 const copyLinkBtn = document.getElementById("copy-link-btn");
-copyLinkBtn.addEventListener("click", () => {
+copyLinkBtn.addEventListener("click", async () => {
   const url = location.href.split("#")[0] + "#" + roomCodeEl.textContent;
-  navigator.clipboard.writeText(url);
+  if (!(await nst.copy(url))) return;
   copyLinkBtn.textContent = "✓ Copied";
   setTimeout(() => (copyLinkBtn.textContent = "🔗 Copy Link"), 1500);
 });

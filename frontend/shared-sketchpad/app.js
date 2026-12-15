@@ -197,11 +197,7 @@ function downloadPng() {
   octx.fillRect(0, 0, out.width, out.height);
   octx.drawImage(canvas, 0, 0);
   out.toBlob((blob) => {
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "shared-sketch.png";
-    a.click();
-    URL.revokeObjectURL(a.href);
+    nst.download("shared-sketch.png", blob);
   });
 }
 
@@ -316,14 +312,14 @@ maxBtn.addEventListener("click", () => setCanvasSize(1280, 720));
   });
 });
 
-copyCodeBtn.addEventListener("click", () => {
-  navigator.clipboard.writeText(roomCodeEl.textContent);
+copyCodeBtn.addEventListener("click", async () => {
+  if (!(await nst.copy(roomCodeEl.textContent))) return;
   copyCodeBtn.textContent = "✓ Copied";
   setTimeout(() => (copyCodeBtn.textContent = "📋 Copy"), 1500);
 });
 
-copyLinkBtn.addEventListener("click", () => {
-  navigator.clipboard.writeText(location.href.split("#")[0] + "#" + roomCodeEl.textContent);
+copyLinkBtn.addEventListener("click", async () => {
+  if (!(await nst.copy(location.href.split("#")[0] + "#" + roomCodeEl.textContent))) return;
   copyLinkBtn.textContent = "✓ Copied";
   setTimeout(() => (copyLinkBtn.textContent = "🔗 Copy Link"), 1500);
 });

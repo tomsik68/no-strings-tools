@@ -37,7 +37,8 @@ copyBtn.addEventListener("click", () => {
   const time = toTimeDisplay.textContent;
   if (time === "--:--") return;
 
-  navigator.clipboard.writeText(time).then(() => {
+  nst.copy(time).then((ok) => {
+    if (!ok) return;
     copyFeedback.textContent = "Copied!";
     setTimeout(() => {
       copyFeedback.textContent = "";

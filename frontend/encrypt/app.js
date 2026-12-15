@@ -84,7 +84,8 @@ function copyOutput() {
     return;
   }
 
-  navigator.clipboard.writeText(text).then(() => {
+  nst.copy(text).then((ok) => {
+    if (!ok) return;
     showFeedback("Copied to clipboard!");
   });
 }

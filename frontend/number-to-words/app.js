@@ -73,7 +73,7 @@ function update() {
 }
 
 copyBtn.addEventListener("click", async () => {
-  await navigator.clipboard.writeText(wordsEl.textContent);
+  if (!(await nst.copy(wordsEl.textContent))) return;
   copyFeedback.textContent = " Copied ✓";
 });
 

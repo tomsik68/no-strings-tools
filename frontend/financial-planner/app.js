@@ -418,15 +418,8 @@ document.getElementById('export-btn').addEventListener('click', () => {
   const exportState = { savingsBalance: state.savingsBalance, recurring: state.recurring, months };
   const data = JSON.stringify(exportState, null, 2);
   const blob = new Blob([data], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
   const suffix = from || to ? `${from || 'start'}_to_${to || 'end'}` : thisMonthKey();
-  a.download = `financial-planner-export-${suffix}.json`;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  URL.revokeObjectURL(url);
+  nst.download(`financial-planner-export-${suffix}.json`, blob);
 });
 
 document.getElementById('import-input').addEventListener('change', (e) => {

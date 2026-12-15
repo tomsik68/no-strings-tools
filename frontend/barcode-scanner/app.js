@@ -28,7 +28,7 @@ function addHit(barcode) {
   copyBtn.textContent = "📋";
   copyBtn.setAttribute("aria-label", `Copy ${barcode.rawValue}`);
   copyBtn.addEventListener("click", async () => {
-    await navigator.clipboard.writeText(barcode.rawValue);
+    if (!(await nst.copy(barcode.rawValue))) return;
     copyBtn.textContent = "✓";
     setTimeout(() => (copyBtn.textContent = "📋"), 1200);
   });

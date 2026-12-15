@@ -157,7 +157,8 @@ function copyPassword() {
   // Copy the real password, not the displayed text (which may be ••• dots)
   if (!actualPassword) return;
 
-  navigator.clipboard.writeText(actualPassword).then(() => {
+  nst.copy(actualPassword).then((ok) => {
+    if (!ok) return;
     copyFeedback.textContent = "Copied!";
     setTimeout(() => {
       copyFeedback.textContent = "";

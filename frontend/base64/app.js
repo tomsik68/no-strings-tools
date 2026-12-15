@@ -40,10 +40,10 @@ function decode() {
 encodeInput.addEventListener("input", encode);
 decodeInput.addEventListener("input", decode);
 
-copyEncodedBtn.addEventListener("click", () => {
+copyEncodedBtn.addEventListener("click", async () => {
   const text = encodeOutput.textContent;
   if (text && text !== "--") {
-    navigator.clipboard.writeText(text);
+    if (!(await nst.copy(text))) return;
     copyEncodedBtn.textContent = "✓ Copied!";
     setTimeout(() => {
       copyEncodedBtn.textContent = "📋 Copy";
@@ -51,10 +51,10 @@ copyEncodedBtn.addEventListener("click", () => {
   }
 });
 
-copyDecodedBtn.addEventListener("click", () => {
+copyDecodedBtn.addEventListener("click", async () => {
   const text = decodeOutput.textContent;
   if (text && text !== "--") {
-    navigator.clipboard.writeText(text);
+    if (!(await nst.copy(text))) return;
     copyDecodedBtn.textContent = "✓ Copied!";
     setTimeout(() => {
       copyDecodedBtn.textContent = "📋 Copy";

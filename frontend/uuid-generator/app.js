@@ -43,7 +43,8 @@ function render() {
   uuidList.querySelectorAll(".uuid-copy-btn").forEach((btn) => {
     btn.addEventListener("click", (e) => {
       const index = parseInt(e.target.getAttribute("data-index"));
-      navigator.clipboard.writeText(uuids[index]).then(() => {
+      nst.copy(uuids[index]).then((ok) => {
+        if (!ok) return;
         copyFeedback.textContent = "Copied!";
         setTimeout(() => {
           copyFeedback.textContent = "";
@@ -55,7 +56,8 @@ function render() {
 
 function copyAll() {
   if (uuids.length === 0) return;
-  navigator.clipboard.writeText(uuids.join("\n")).then(() => {
+  nst.copy(uuids.join("\n")).then((ok) => {
+    if (!ok) return;
     copyFeedback.textContent = "All UUIDs copied!";
     setTimeout(() => {
       copyFeedback.textContent = "";

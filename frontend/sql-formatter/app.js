@@ -163,7 +163,7 @@ copyBtn.addEventListener("click", async () => {
   const text = output.textContent;
   if (!text || text === "Paste SQL above…") return;
   try {
-    await navigator.clipboard.writeText(text);
+    if (!(await nst.copy(text))) throw new Error("copy failed");
     feedback.textContent = "Copied";
     setTimeout(() => (feedback.textContent = ""), 1500);
   } catch {

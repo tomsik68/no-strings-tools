@@ -96,11 +96,7 @@ startInput.addEventListener("change", () => {
 icsBtn.addEventListener("click", () => {
   if (!lastIcs) return;
   const blob = new Blob([lastIcs], { type: "text/calendar" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = `${(titleInput.value.trim() || "event").replace(/\s+/g, "-")}.ics`;
-  a.click();
-  URL.revokeObjectURL(a.href);
+  nst.download(`${(titleInput.value.trim() || "event").replace(/\s+/g, "-")}.ics`, blob);
 });
 
 pngBtn.addEventListener("click", () => {

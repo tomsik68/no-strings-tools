@@ -69,8 +69,8 @@ startBtn.addEventListener("click", async () => {
   }
 });
 
-copyBtn.addEventListener("click", () => {
-  navigator.clipboard.writeText(resultText.textContent);
+copyBtn.addEventListener("click", async () => {
+  if (!(await nst.copy(resultText.textContent))) return;
   copyBtn.textContent = "✓ Copied";
   setTimeout(() => (copyBtn.textContent = "📋 Copy"), 1500);
 });

@@ -61,6 +61,6 @@ downBtn.addEventListener("click", () => {
 input.addEventListener("input", update);
 
 copyBtn.addEventListener("click", async () => {
-  await navigator.clipboard.writeText(output.value);
+  if (!(await nst.copy(output.value))) return;
   copyFeedback.textContent = "Copied ✓";
 });

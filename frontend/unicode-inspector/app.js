@@ -108,7 +108,7 @@ function update() {
 
 cleanBtn.addEventListener("click", async () => {
   const cleaned = textInput.value.replace(REMOVE_RE, "").replace(SPACE_RE, " ");
-  await navigator.clipboard.writeText(cleaned);
+  if (!(await nst.copy(cleaned))) return;
   cleanFeedback.textContent = " Copied without hidden characters ✓";
 });
 

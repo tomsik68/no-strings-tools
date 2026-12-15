@@ -79,11 +79,7 @@ downloadBtn.addEventListener("click", () => {
   octx.fillRect(0, 0, out.width, out.height);
   octx.drawImage(canvas, 0, 0);
   out.toBlob((blob) => {
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "sketch.png";
-    a.click();
-    URL.revokeObjectURL(a.href);
+    nst.download("sketch.png", blob);
   });
 });
 

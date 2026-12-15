@@ -40,7 +40,7 @@ document.querySelectorAll("[data-op]").forEach((btn) => {
 });
 
 copyBtn.addEventListener("click", async () => {
-  await navigator.clipboard.writeText(input.value);
+  if (!(await nst.copy(input.value))) return;
   copyFeedback.textContent = "Copied ✓";
 });
 
