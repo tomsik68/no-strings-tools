@@ -84,7 +84,7 @@ no-strings-tools/
 
 ### App Structure
 
-Each app is a self-contained folder in `frontend/`:
+Each app is a folder in `frontend/`:
 - **`index.html`** — the entire UI (semantic HTML + W3.CSS classes; optional small `<style>` block)
 - **`app.js`** — vanilla JS for interactivity (optional if no JS needed)
 - **No separate `.css` file** — keep styles in the HTML if needed
@@ -121,9 +121,8 @@ Provides:
 
 ### Code Reuse
 
-- **Duplication is OK.** Copy-paste HTML snippets if needed.
-- **No shared modules.** Each app is fully self-contained; don't over-abstract.
-- **No components library.** HTML is the component library.
+- **Share code instead of copy-pasting it.** Common helpers and styles may live in shared files that apps load via relative `<script src>` / `<link>` (e.g. `../shared/...`), so a bug is fixed and tested once.
+- Shared files must stay plain, no-build, and `file:///` compatible (classic scripts or relative paths that work without a server).
 
 ### Performance
 
@@ -206,8 +205,6 @@ There are no accounts in any app. If users need their data elsewhere:
 
 ## Maintenance
 
-- Each app should be **self-contained and independently maintainable**
-- No central state or shared code unless necessary
 - Code reviews: Is this solving one problem? <500 lines? No cruft?
 - Deprecation: If an app becomes unused or broken, remove it cleanly (don't leave stubs)
 
@@ -215,7 +212,7 @@ There are no accounts in any app. If users need their data elsewhere:
 
 - ❌ Don't add accounts, logins, or server-side anything—localStorage and P2P only
 - ❌ Don't add separate `.css` files or large decorative stylesheets—W3.CSS first, small inline `<style>` only when needed
-- ❌ Don't build a framework or component library
+- ❌ Don't build a framework
 - ❌ Don't add analytics, ads, or tracking
 - ❌ Don't support old browsers (>2 years old)
 - ❌ Don't solve multiple problems in one app
