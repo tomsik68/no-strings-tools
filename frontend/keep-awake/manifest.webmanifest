@@ -1,0 +1,22 @@
+{
+  "name": "Keep Screen Awake",
+  "short_name": "Keep Awake",
+  "description": "Keep awake online: one tap stops your phone or computer screen from sleeping or dimming. No app or install, no ads, works offline.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "../icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

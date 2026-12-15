@@ -1,0 +1,22 @@
+{
+  "name": "Chess Clock / Timer",
+  "short_name": "Chess Clock",
+  "description": "Online chess clock and chess timer for two players. Tap to end your move and start the opponent's clock. Works offline on phone or desktop.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "../icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

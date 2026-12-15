@@ -8,6 +8,8 @@
   <link rel="canonical" href="https://nostrings.tools/water-reminder/" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#ffffff" />
   <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
   <meta property="og:title" content="Drink Water — Free, Offline &amp; No Signup | nostrings.tools" />
   <meta property="og:description" content="Set reminders to drink water. Track daily intake and hydration goal progress." />
@@ -107,5 +109,8 @@
   </div>
 
   <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js');
+  </script>
 </body>
 </html>

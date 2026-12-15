@@ -8,6 +8,8 @@
   <link rel="canonical" href="https://nostrings.tools/stopwatch/" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#ffffff" />
   <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
   <meta property="og:title" content="Online Stopwatch with Laps – Works Offline | nostrings.tools" />
   <meta property="og:description" content="Free online stopwatch with lap times. Start, pause, reset and review laps. Keeps working offline, perfect for workouts and timing." />
@@ -81,5 +83,8 @@
       </p>
     </section>
   <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js');
+  </script>
 </body>
 </html>
