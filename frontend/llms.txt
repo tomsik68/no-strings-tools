@@ -61,12 +61,12 @@ Data a tool saves stays in the browser's localStorage on the user's device; the 
 - [Event QR](https://nostrings.tools/event-qr/): Calendar event as QR &amp; .ics file.
 - [EXIF Remover](https://nostrings.tools/exif-stripper/): Remove EXIF metadata and GPS location from photos. Files stay on your device, no upload, no tracking.
 - [Expense Log](https://nostrings.tools/expense-log/): Simple spending logbook with monthly total.
-- [Eyedropper](https://nostrings.tools/eyedropper/): Free online eye dropper tool: pick a color from anywhere on your screen and copy the HEX value.
+- [Eyedropper](https://nostrings.tools/eyedropper/): Free online eye dropper: pick a color from anywhere on your screen and copy its HEX or RGB value. No extension to install, no ads. Works in Chrome and Edge.
 - [Fasting Timer](https://nostrings.tools/fasting-timer/): Start a fast, track elapsed vs goal.
 - [Favicon Generator](https://nostrings.tools/favicon-generator/): All favicon sizes from one image.
 - [Financial Planner](https://nostrings.tools/financial-planner/): Month-by-month payments, income, and savings with a rolling balance.
 - [Flashcards](https://nostrings.tools/flashcards/): Local Q&A decks. Flip, know, again.
-- [Flashlight](https://nostrings.tools/flashlight/): Free online flashlight: turn your phone or computer screen into a bright light. Adjust brightness and color; the screen stays awake. Works offline.
+- [Flashlight](https://nostrings.tools/flashlight/): Online flashlight that turns your phone or computer screen into a bright light. No app to install, no ads, works offline. Adjust brightness and color.
 - [Fridge Expiry](https://nostrings.tools/fridge-expiry/): Use-by dates, sorted by urgency.
 - [Fuel Log](https://nostrings.tools/fuel-log/): Track fill-ups, L/100km and spend.
 - [Gamepad Tester](https://nostrings.tools/gamepad-tester/): Test controller buttons & sticks.
@@ -89,13 +89,13 @@ Data a tool saves stays in the browser's localStorage on the user's device; the 
 - [Invoice Generator](https://nostrings.tools/invoice-generator/): Line items, VAT, Pay by Square QR, reusable templates. Print-ready and XML-exportable.
 - [JSON Formatter](https://nostrings.tools/json-beautifier/): Paste messy JSON, get it formatted with syntax highlighting. Errors highlighted in red. Copy formatted result instantly.
 - [JWT Decoder](https://nostrings.tools/jwt-decoder/): Decode JWT tokens locally. The token never leaves your browser — inspect headers and payloads safely.
-- [Keep Screen Awake](https://nostrings.tools/keep-awake/): Keep your screen awake without installing anything: one tap stops your phone or computer from sleeping or dimming. Free, works offline.
+- [Keep Screen Awake](https://nostrings.tools/keep-awake/): Keep awake online: one tap stops your phone or computer screen from sleeping or dimming. No app or install, no ads, works offline.
 - [Keycode Viewer](https://nostrings.tools/keycode-viewer/): See JavaScript key event values, keycodes and key code tester. Press any key to view keycode, code and which values.
 - [Keystroke Test](https://nostrings.tools/keystroke-test/): Test keyboard speed and ghosting. Measure keys per second and per minute. Instant results, no calibration needed.
 - [Kitchen Timer](https://nostrings.tools/kitchen-timer/): Up to 4 named countdowns.
 - [Knot Guide](https://nostrings.tools/knot-guide/): Essential knot reference.
 - [LED Resistor](https://nostrings.tools/led-resistor/): Calculate resistor value for LED circuits. Free LED resistor calculator — works offline in your browser.
-- [Light Meter (Lux)](https://nostrings.tools/light-detector/): Free online light meter: measure ambient light in lux with your device's light sensor, or estimate brightness with the camera when there's no sensor. Useful for photography, plants, lighting design and accessibility.
+- [Light Meter (Lux)](https://nostrings.tools/light-detector/): Free lux meter online: measure light in lux with your phone's light sensor, or estimate it with the camera. No app, no ads, works offline. Great for plants and photos.
 - [Line Tools](https://nostrings.tools/line-tools/): Sort, dedupe & shuffle lines.
 - [Live Pad](https://nostrings.tools/live-pad/): Shared real-time scratchpad. Both can type. Vanishes when you close the tab.
 - [Loan Calculator](https://nostrings.tools/loan-calculator/): Calculate loan payments.
@@ -160,7 +160,7 @@ Data a tool saves stays in the browser's localStorage on the user's device; the 
 - [Slug Cleaner](https://nostrings.tools/slug-cleaner/): Title → url-friendly-slug.
 - [Sound Meter](https://nostrings.tools/sound-meter/): Free online sound level meter: measure decibels (dB) with your microphone. Live VU-style level bar with peak and average dB. Works offline.
 - [Speaker Test](https://nostrings.tools/speaker-test/): Left, right & sweep.
-- [Speaking Clock](https://nostrings.tools/speaking-clock/): Browser announces time.
+- [Speaking Clock](https://nostrings.tools/speaking-clock/): Online speaking clock that says the time out loud, on tap or every minute or hour. No app, no signup, no ads, works offline. Handy hands-free or for low vision.
 - [Speech to Text](https://nostrings.tools/speech-to-text/): Speak and let your browser transcribe it to text. Works in most browsers on most devices.
 - [Speed, Distance & Time](https://nostrings.tools/speed-distance-time/): Enter any two of speed, distance and time to get the third, plus pace. Metric and imperial units; time as minutes or h:mm:ss.
 - [Speed Reader](https://nostrings.tools/speed-reader/): Speed reading website: paste text, set your reading speed (WPM) and read one word at a time. Practice speed reading for free, offline.

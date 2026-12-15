@@ -333,7 +333,7 @@
     "id": "eyedropper",
     "title": "Eyedropper",
     "emoji": "🎨",
-    "description": "Free online eye dropper tool: pick a color from anywhere on your screen and copy the HEX value."
+    "description": "Free online eye dropper: pick a color from anywhere on your screen and copy its HEX or RGB value. No extension to install, no ads. Works in Chrome and Edge."
   },
   {
     "id": "fasting-timer",
@@ -363,7 +363,7 @@
     "id": "flashlight",
     "title": "Flashlight",
     "emoji": "🔦",
-    "description": "Free online flashlight: turn your phone or computer screen into a bright light. Adjust brightness and color; the screen stays awake. Works offline."
+    "description": "Online flashlight that turns your phone or computer screen into a bright light. No app to install, no ads, works offline. Adjust brightness and color."
   },
   {
     "id": "fridge-expiry",
@@ -501,7 +501,7 @@
     "id": "keep-awake",
     "title": "Keep Screen Awake",
     "emoji": "☕",
-    "description": "Keep your screen awake without installing anything: one tap stops your phone or computer from sleeping or dimming. Free, works offline."
+    "description": "Keep awake online: one tap stops your phone or computer screen from sleeping or dimming. No app or install, no ads, works offline."
   },
   {
     "id": "keystroke-test",
@@ -537,7 +537,7 @@
     "id": "light-detector",
     "title": "Light Meter (Lux)",
     "emoji": "💡",
-    "description": "Free online light meter: measure ambient light in lux with your device's light sensor, or estimate brightness with the camera when there's no sensor. Useful for photography, plants, lighting design and accessibility."
+    "description": "Free lux meter online: measure light in lux with your phone's light sensor, or estimate it with the camera. No app, no ads, works offline. Great for plants and photos."
   },
   {
     "id": "line-tools",
@@ -927,7 +927,7 @@
     "id": "speaking-clock",
     "title": "Speaking Clock",
     "emoji": "⏰",
-    "description": "Browser announces time."
+    "description": "Online speaking clock that says the time out loud, on tap or every minute or hour. No app, no signup, no ads, works offline. Handy hands-free or for low vision."
   },
   {
     "id": "speech-to-text",
