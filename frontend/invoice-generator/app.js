@@ -302,14 +302,14 @@ function renderPreview() {
 
   const hasPaymentInfo = paymentRows || qr;
 
-  const issuedByParts = [state.contact.name, state.contact.email, state.contact.phone].filter(Boolean).map(esc);
+  const issuedByParts = [state.contact.name, state.contact.email, state.contact.phone].filter(Boolean).map(nst.esc);
   const issuedByLine = issuedByParts.length ? `${t("issuedByLabel")}: ${issuedByParts.join(" · ")}` : "";
 
   const partyBlock = (party) => {
     const idLines = party.identifiers.filter((i) => i.type && i.value).map((i) => `${nst.esc(i.type)}: ${nst.esc(i.value)}`);
     const lines = [party.name, ...party.address, ...idLines].filter(Boolean);
-    const contactLine = [party.email, party.phone, party.web].filter(Boolean).map(esc).join(" · ");
-    return `<pre>${lines.map(esc).join("\n") || "—"}</pre>${contactLine ? `<div class="w3-small" style="margin-top:6px;">${contactLine}</div>` : ""}`;
+    const contactLine = [party.email, party.phone, party.web].filter(Boolean).map(nst.esc).join(" · ");
+    return `<pre>${lines.map(nst.esc).join("\n") || "—"}</pre>${contactLine ? `<div class="w3-small" style="margin-top:6px;">${contactLine}</div>` : ""}`;
   };
 
   el("preview").innerHTML = `

@@ -162,11 +162,7 @@ input.focus();
 copyBtn.addEventListener("click", async () => {
   const text = output.textContent;
   if (!text || text === "Paste SQL above…") return;
-  try {
-    if (!(await nst.copy(text))) throw new Error("copy failed");
-    feedback.textContent = "Copied";
-    setTimeout(() => (feedback.textContent = ""), 1500);
-  } catch {
-    feedback.textContent = "Couldn't copy";
-  }
+  if (!(await nst.copy(text))) return;
+  feedback.textContent = "Copied";
+  setTimeout(() => (feedback.textContent = ""), 1500);
 });

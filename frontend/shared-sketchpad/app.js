@@ -216,16 +216,27 @@ function hostHandleConnection(conn) {
   conn.on("error", (err) => console.error("[shared-sketchpad] guest error:", err));
 }
 
+// No second click while creating or joining: it would open a second session
+function setBusy(busy) {
+  createBtn.disabled = joinBtn.disabled = busy;
+}
+
 createBtn.addEventListener("click", () => {
   myName = getName();
   if (!myName) return;
   isHost = true;
+  setBusy(true);
   showStatus("Creating room...", "info");
   let ready = false;
   peer = p2p.host(ID_PREFIX, {
     onReady: (code) => { ready = true; showSketch(code); updateMembers([myName]); },
     onConnection: hostHandleConnection,
-    onError: (msg) => (ready ? showRoomStatus : showStatus)(msg, "error"),
+    onError: (msg) => {
+      if (ready) { showRoomStatus(msg, "error"); return; }
+      showStatus(msg, "error");
+      isHost = false;
+      setBusy(false);
+    },
   });
 });
 
@@ -234,9 +245,10 @@ joinBtn.addEventListener("click", () => {
   if (!myName) return;
   const code = p2p.normalize(codeInput.value);
   if (!code) { showStatus("Enter a room code, or click Create Room", "error"); codeInput.focus(); return; }
+  setBusy(true);
   showStatus("Connecting...", "info");
   peer = p2p.join(ID_PREFIX, code, {
-    onError: (msg) => { showStatus(msg, "error"); peer = null; },
+    onError: (msg) => { showStatus(msg, "error"); peer = null; setBusy(false); },
     onConnect: (conn) => {
       hostConn = conn;
       hostConn.on("open", () => { hostConn.send({ type: "join", name: myName }); showSketch(code); });

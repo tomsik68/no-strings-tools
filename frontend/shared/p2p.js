@@ -47,6 +47,7 @@
   function message(err, c) {
     switch (err?.type) {
       case "peer-unavailable": return `Code "${c}" not found — check it and try again`;
+      case "negotiation-failed": return "Couldn't connect to the other device — try again, or put both on the same Wi-Fi";
       case "unavailable-id": return "That code is taken — try again";
       case "network": case "server-error": case "socket-error": case "socket-closed": case "disconnected":
         return "Can't reach the connection server — check your internet and try again";
@@ -113,18 +114,19 @@
     const peer = new Peer({ config: ICE_CONFIG });
     s.set(peer);
     let live = false;
+    const fail = (err) => {
+      if (s.destroyed || live) return;
+      s.destroy();
+      onError?.(message(err, c), err);
+    };
     peer.on("open", () => {
       void s.id; // remember it
       const conn = peer.connect(prefix + c, { reliable: true });
       conn.on("open", () => { live = true; });
+      conn.on("error", fail); // e.g. no network route to the other device
       onConnect?.(conn);
     });
-    peer.on("error", (err) => {
-      if (s.destroyed) return;
-      if (live) return;
-      s.destroy();
-      onError?.(message(err, c), err);
-    });
+    peer.on("error", fail);
     return s;
   }
 

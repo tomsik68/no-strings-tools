@@ -241,14 +241,22 @@ function hostHandleConnection(conn) {
   conn.on("error", (err) => console.error("[p2p-chat] guest connection error:", err));
 }
 
+// No second click while creating or joining: it would open a second session
+function setBusy(busy) {
+  createBtn.disabled = joinBtn.disabled = busy;
+}
+
 createBtn.addEventListener("click", () => {
   myName = getName();
   if (!myName) return;
 
   isHost = true;
+  setBusy(true);
   showStatus("Creating room...", "info");
+  let ready = false;
   peer = p2p.host(ID_PREFIX, {
     onReady: (code) => {
+      ready = true;
       console.log("[p2p-chat] hosting room", code);
       showChat(code);
       updateMembers([myName]);
@@ -257,7 +265,10 @@ createBtn.addEventListener("click", () => {
     onConnection: hostHandleConnection,
     onError: (msg, err) => {
       console.error("[p2p-chat] peer error:", err.type, err);
+      if (ready) { addSystem(msg); return; } // room is open; only new guests are affected
       showStatus(msg, "error");
+      isHost = false;
+      setBusy(false);
     },
   });
 });
@@ -275,12 +286,14 @@ joinBtn.addEventListener("click", () => {
     return;
   }
 
+  setBusy(true);
   showStatus("Connecting...", "info");
   peer = p2p.join(ID_PREFIX, code, {
     onError: (msg, err) => {
       console.error("[p2p-chat] peer error:", err.type, err);
       showStatus(msg, "error");
       peer = null;
+      setBusy(false);
     },
     onConnect: (conn) => {
       console.log("[p2p-chat] joining room", code);

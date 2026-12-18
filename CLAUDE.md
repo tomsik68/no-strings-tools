@@ -141,9 +141,9 @@ Rules that prevent the bugs we found when the apps were unified:
 - **Dates:** `YYYY-MM-DD` strings in local time only — use `nst.today()` / `nst.isoDate(d)`. Never `toISOString().slice(0, 10)`: that is the UTC date and is a day off east of UTC.
 - **HTML:** every user value in a template goes through `nst.esc()`, including attribute values. Escaping via `div.textContent → innerHTML` does not escape quotes.
 - **Saved data:** `const s = nst.store(key, fallback)`; `s.get()` returns the fallback for missing, corrupt or wrong-shaped data instead of crashing the app on load. `s.set(v)` returns `false` when storage is full — check it if the app must react (it never throws). Plain-string values written by older versions (names, settings) stay on `localStorage` directly; `store` reads JSON only.
-- **Clipboard:** `if (!(await nst.copy(text))) return;` — only show "Copied" when it returns `true`.
+- **Clipboard:** `if (!(await nst.copy(text))) return;` — only show "Copied" when it returns `true`. On failure `nst.copy` shows its own error, so apps don't need one.
 - **Downloads:** `nst.download(filename, blobOrStringOrObject)`.
-- **P2P:** `p2p.host(prefix, { onCode, onReady, onConnection, onError })` and `p2p.join(prefix, code, { onConnect, onError })` return a session with `destroy()`. They retry taken codes, show friendly errors and clean up failed joins; don't call `new Peer` in apps.
+- **P2P:** `p2p.host(prefix, { onCode, onReady, onConnection, onError })` and `p2p.join(prefix, code, { onConnect, onError })` return a session with `destroy()` and `id` (this device's PeerJS id). They retry taken codes, show friendly errors and clean up failed joins; don't call `new Peer` in apps.
 
 Changing the shared layer:
 - Shared files must stay plain scripts (no ES modules — they don't load from `file:///`), no build step, one global each, frozen.

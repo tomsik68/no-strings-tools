@@ -58,13 +58,9 @@ function addToHistory(ssid) {
 }
 
 async function copyText(text, msg) {
-  try {
-    if (!(await nst.copy(text))) throw new Error("copy failed");
-    feedbackEl.textContent = msg;
-    setTimeout(() => feedbackEl.textContent = "", 1500);
-  } catch (e) {
-    feedbackEl.textContent = "Could not copy";
-  }
+  if (!(await nst.copy(text))) return;
+  feedbackEl.textContent = msg;
+  setTimeout(() => feedbackEl.textContent = "", 1500);
 }
 
 generateBtn.addEventListener("click", generate);

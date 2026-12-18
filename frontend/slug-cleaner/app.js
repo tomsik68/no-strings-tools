@@ -23,13 +23,9 @@ titleEl.addEventListener("input", render);
 document.getElementById("copy").addEventListener("click", async () => {
   const slug = slugEl.textContent;
   if (!slug || slug === "—") return;
-  try {
-    if (!(await nst.copy(slug))) throw new Error("copy failed");
-    fb.textContent = "Copied";
-    setTimeout(() => (fb.textContent = ""), 1500);
-  } catch {
-    fb.textContent = "Couldn't copy";
-  }
+  if (!(await nst.copy(slug))) return;
+  fb.textContent = "Copied";
+  setTimeout(() => (fb.textContent = ""), 1500);
 });
 
 titleEl.focus();

@@ -120,13 +120,34 @@
     };
   }
 
+  // One-line error at the bottom of the screen, for failures with no place of their own in the app.
+  let toast, toastTimer;
+  function showToast(message) {
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.id = "nst-toast";
+      toast.setAttribute("role", "alert");
+      toast.style.cssText = "position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;" +
+        "box-sizing:border-box;width:max-content;max-width:calc(100% - 32px);padding:10px 16px;" +
+        "border-radius:8px;background:#a4161a;color:#fff;font-weight:700";
+      document.body.appendChild(toast);
+    }
+    toast.textContent = message;
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { toast.hidden = true; }, 5000);
+  }
+
   // Copy text to the clipboard. Resolves true on success, false otherwise (never throws).
+  // On failure it tells the user itself, so apps only handle success.
   // Falls back to execCommand where the Clipboard API is unavailable (some file:/// cases).
   async function copy(text) {
     try {
       await navigator.clipboard.writeText(text);
+      if (toast) toast.hidden = true;
       return true;
     } catch {
+      const focused = document.activeElement;
       const ta = document.createElement("textarea");
       ta.value = text;
       ta.setAttribute("readonly", "");
@@ -141,6 +162,8 @@
         ok = false;
       }
       ta.remove();
+      focused?.focus({ preventScroll: true });
+      if (!ok) showToast("Couldn't copy — select the text and copy it yourself");
       return ok;
     }
   }

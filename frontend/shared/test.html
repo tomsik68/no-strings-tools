@@ -182,6 +182,12 @@
       FakePeer.all[0].emit("open"); FakePeer.all[0].emit("error", err("peer-unavailable"));
       eq([FakePeer.all[0].destroyed, s.destroyed, error], [true, true, 'Code "ABC234" not found — check it and try again']);
     });
+    test("a connection that fails before opening is a failed join", () => {
+      FakePeer.all = []; let error = null;
+      const s = p2p.join("T-", "ABC234", { onError: (m) => (error = m) });
+      FakePeer.all[0].emit("open"); FakePeer.all[0].conn.emit("error", err("negotiation-failed"));
+      eq([s.destroyed, error.startsWith("Couldn't connect")], [true, true]);
+    });
     test("join keeps an open connection when the server drops", () => {
       FakePeer.all = []; let error = null;
       p2p.join("T-", "ABC234", { onError: (m) => (error = m) });
