@@ -19,11 +19,12 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "IMEI Barcode Generator", "url": "https://nostrings.tools/imei-barcode/", "description": "Turn an IMEI into a barcode: validate the IMEI number and generate a scannable Code 128 barcode instantly. Works offline.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript", "author": {"@type": "Person", "name": "Tomáš Jašek", "url": "https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
   <style>
     #barcode { max-width: 100%; height: auto; }
-    .error { background: #ffcdd2; color: #a4161a; padding: 12px; border-radius: 4px; margin-top: 12px; }
-    .valid { background: #e8f5e9; color: #1b5e20; padding: 12px; border-radius: 4px; margin-top: 12px; }
+    .error { background: light-dark(#ffcdd2, var(--tint-red)); color: var(--red); padding: 12px; border-radius: 4px; margin-top: 12px; }
+    .valid { background: light-dark(#e8f5e9, var(--tint-green)); color: light-dark(#1b5e20, var(--green)); padding: 12px; border-radius: 4px; margin-top: 12px; }
   </style>
 </head>
 <body class="w3-light-grey">
@@ -48,7 +49,7 @@
       <svg id="barcode" aria-label="IMEI barcode"></svg>
     </div>
 
-    <section style="margin-top: 32px; padding-top: 24px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 24px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-large">Generate a barcode from an IMEI</h2>
       <p class="w3-text-grey w3-small">This IMEI barcode generator validates your 15-digit IMEI using the Luhn checksum, then creates a scannable Code 128 barcode. Useful for labeling devices, inventory or repair tickets. Everything runs in your browser — no data is uploaded.</p>
 

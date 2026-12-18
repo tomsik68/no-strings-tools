@@ -19,12 +19,13 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Document Scanner","url":"https://nostrings.tools/doc-scanner/","description":"Free online document scanner: photograph pages with your webcam or phone camera, straighten and clean them up, and save as one PDF. Nothing is uploaded.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"Requires JavaScript","author":{"@type":"Person","name":"Tomáš Jašek","url":"https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
     video, #crop { width: 100%; border-radius: 8px; background: #000; display: block; }
     #crop { touch-action: none; cursor: crosshair; }
     #pages { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
     .page { position: relative; width: 72px; }
-    .page img { width: 72px; border: 1px solid #ccc; display: block; cursor: grab; touch-action: none; user-select: none; }
+    .page img { width: 72px; border: 1px solid light-dark(#ccc, var(--rule)); display: block; cursor: grab; touch-action: none; user-select: none; }
     .page.dragging { opacity: .4; }
     .page.drop img { outline: 3px solid #2196F3; }
     .page button { position: absolute; top: 2px; right: 2px; padding: 0 6px; }
@@ -64,7 +65,7 @@
       <p id="status" class="w3-small w3-text-grey" aria-live="polite"></p>
     </section>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Frequently asked questions</h2>
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>How do I scan a document to PDF without an app?</summary>
@@ -80,7 +81,7 @@
       </details>
     </section>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Related tools</h2>
       <p class="w3-small w3-text-grey">
         <a href="../mirror/" class="w3-text-blue" style="text-decoration: none;">Mirror</a> ·

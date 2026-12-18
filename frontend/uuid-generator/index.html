@@ -19,9 +19,10 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "UUID Generator", "url": "https://nostrings.tools/uuid-generator/", "description": "Generate random UUIDs (v4) instantly and copy them with one click. Generated in your browser, nothing sent to a server.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript", "author": {"@type": "Person", "name": "Tomáš Jašek", "url": "https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
     .uuid-list {
-      background-color: #f9f9f9;
+      background-color: light-dark(#f9f9f9, var(--soft));
       border-radius: 4px;
       margin-top: 16px;
       max-height: 400px;
@@ -29,7 +30,7 @@
     }
     .uuid-item {
       padding: 12px;
-      border-bottom: 1px solid #eee;
+      border-bottom: 1px solid light-dark(#eee, var(--rule));
       display: flex;
       align-items: center;
       gap: 8px;
@@ -42,7 +43,7 @@
     .uuid-value {
       flex: 1;
       word-break: break-all;
-      color: #0e1525;
+      color: var(--ink);
     }
     .uuid-copy-btn {
       cursor: pointer;
@@ -79,7 +80,7 @@
 
     <div id="copy-feedback" class="w3-text-grey w3-small" style="margin-top: 8px; min-height: 20px;"></div>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Frequently asked questions</h2>
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>What is a UUID v4?</summary>
@@ -95,7 +96,7 @@
       </details>
     </section>
 
-    <section style="margin-top: 32px; padding-top: 24px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 24px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-large">Generate random UUIDs instantly</h2>
       <p class="w3-text-grey w3-small">This random UUID generator creates version 4 UUIDs locally in your browser. Use them for database keys, API identifiers, testing data, or anywhere you need unique IDs. Nothing is uploaded or stored.</p>
 

@@ -19,13 +19,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Keycode Viewer", "url": "https://nostrings.tools/keycode-viewer/", "description": "See JavaScript key event values, keycodes and key codes. Press any key to test keycode, code and which values — works offline.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript", "author": {"@type": "Person", "name": "Tomáš Jašek", "url": "https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
-    .prompt { text-align: center; font-size: 20px; color: #465065; margin: 60px 0; }
-    .key-display { text-align: center; font-size: 56px; font-weight: bold; font-family: monospace; margin: 24px 0; color: #0e1525; word-break: break-all; }
+    .prompt { text-align: center; font-size: 20px; color: var(--muted); margin: 60px 0; }
+    .key-display { text-align: center; font-size: 56px; font-weight: bold; font-family: monospace; margin: 24px 0; color: var(--ink); word-break: break-all; }
     .detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
-    .detail-box { background: white; padding: 12px; border-radius: 8px; border-left: 4px solid #2196f3; }
-    .detail-label { font-size: 11px; color: #465065; font-weight: 600; margin-bottom: 4px; }
-    .detail-value { font-family: monospace; font-size: 16px; color: #0e1525; word-break: break-all; }
+    .detail-box { background: var(--paper); padding: 12px; border-radius: 8px; border-left: 4px solid #2196f3; }
+    .detail-label { font-size: 11px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+    .detail-value { font-family: monospace; font-size: 16px; color: var(--ink); word-break: break-all; }
   </style>
 </head>
 <body class="w3-light-grey">
@@ -46,7 +47,7 @@
     </div>
   </div>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Frequently asked questions</h2>
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>What is the keyCode for Enter?</summary>
@@ -62,7 +63,7 @@
       </details>
     </section>
 
-    <section style="margin-top: 32px; padding-top: 24px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 24px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Related tools</h2>
       <p class="w3-small w3-text-grey">
         <a href="../keystroke-test/" class="w3-text-blue" style="text-decoration: none;">Keystroke Test</a> ·

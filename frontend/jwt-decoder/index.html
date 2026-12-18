@@ -19,6 +19,7 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "JWT Decoder", "url": "https://nostrings.tools/jwt-decoder/", "description": "Decode JWT tokens locally. The token never leaves your browser — inspect headers and payloads safely.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript", "author": {"@type": "Person", "name": "Tomáš Jašek", "url": "https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
     textarea {
       width: 100%;
@@ -26,7 +27,7 @@
       font-family: monospace;
       font-size: 12px;
       padding: 8px;
-      border: 1px solid #ddd;
+      border: 1px solid light-dark(#ddd, var(--rule));
       border-radius: 4px;
       resize: vertical;
     }
@@ -37,7 +38,7 @@
       margin-top: 16px;
     }
     .section {
-      background: white;
+      background: var(--paper);
       padding: 16px;
       border-radius: 8px;
       border-left: 4px solid #2196f3;
@@ -45,11 +46,11 @@
     .section h2 {
       margin-top: 0;
       font-size: 13px;
-      color: #465065;
+      color: var(--muted);
       font-weight: 600;
     }
     .json-output {
-      background: #f5f5f5;
+      background: light-dark(#f5f5f5, var(--soft));
       padding: 12px;
       border-radius: 4px;
       font-family: monospace;
@@ -60,8 +61,8 @@
       white-space: pre-wrap;
     }
     .error {
-      background: #ffcdd2;
-      color: #a4161a;
+      background: light-dark(#ffcdd2, var(--tint-red));
+      color: var(--red);
       padding: 12px;
       border-radius: 4px;
       margin-top: 16px;
@@ -73,12 +74,12 @@
       font-size: 13px;
     }
     .status.valid {
-      background: #c8e6c9;
-      color: #146c2e;
+      background: light-dark(#c8e6c9, var(--tint-green));
+      color: var(--green);
     }
     .status.invalid {
-      background: #ffcdd2;
-      color: #a4161a;
+      background: light-dark(#ffcdd2, var(--tint-red));
+      color: var(--red);
     }
   </style>
 </head>
@@ -112,7 +113,7 @@
       <div class="json-output" id="signature-output">--</div>
     </div>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Frequently asked questions</h2>
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>How do I decode a JWT?</summary>
@@ -128,7 +129,7 @@
       </details>
     </section>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Related tools</h2>
       <p class="w3-small w3-text-grey">
         <a href="../base64/" class="w3-text-blue" style="text-decoration: none;">Base64</a> ·

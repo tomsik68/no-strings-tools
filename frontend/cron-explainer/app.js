@@ -26,7 +26,7 @@ function explainCron(cronExpr) {
   const parts = cronExpr.trim().split(/\s+/);
 
   if (parts.length !== 5) {
-    return "<div style='color: #a4161a; padding: 12px; background: #ffcdd2; border-radius: 4px;'>❌ Need 5 fields: minute hour day month day-of-week</div>";
+    return "<div style='color: var(--red); padding: 12px; background: light-dark(#ffcdd2, var(--tint-red)); border-radius: 4px;'>❌ Need 5 fields: minute hour day month day-of-week</div>";
   }
 
   const [minute, hour, day, month, dayOfWeek] = parts;

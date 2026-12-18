@@ -19,22 +19,23 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Subscription Tracker","url":"https://nostrings.tools/subscription-tracker/","description":"Track subscriptions and recurring payments. See monthly total and what renews soon.","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"Requires JavaScript","author":{"@type":"Person","name":"Tomáš Jašek","url":"https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
     .card { max-width: 520px; margin: 0 auto; }
-    .summary-box { background: white; border-radius: 8px; padding: 16px 20px; margin-bottom: 16px; border: 1px solid #eee; display: flex; align-items: center; justify-content: space-between; }
-    .summary-total { font-size: 26px; font-weight: 700; color: #0e1525; }
-    .summary-label { font-size: 14px; color: #465065; margin-top: 2px; }
-    .summary-count { font-size: 13px; color: #465065; text-align: right; }
-    .sub-card { background: white; border-radius: 8px; padding: 13px 16px; margin-bottom: 8px; border: 1px solid #eee; display: flex; align-items: center; gap: 10px; }
+    .summary-box { background: var(--paper); border-radius: 8px; padding: 16px 20px; margin-bottom: 16px; border: 1px solid light-dark(#eee, var(--rule)); display: flex; align-items: center; justify-content: space-between; }
+    .summary-total { font-size: 26px; font-weight: 700; color: var(--ink); }
+    .summary-label { font-size: 14px; color: var(--muted); margin-top: 2px; }
+    .summary-count { font-size: 13px; color: var(--muted); text-align: right; }
+    .sub-card { background: var(--paper); border-radius: 8px; padding: 13px 16px; margin-bottom: 8px; border: 1px solid light-dark(#eee, var(--rule)); display: flex; align-items: center; gap: 10px; }
     .sub-info { flex: 1; min-width: 0; }
-    .sub-name { font-size: 14px; font-weight: 600; color: #0e1525; }
-    .sub-meta { font-size: 12px; color: #465065; margin-top: 2px; }
+    .sub-name { font-size: 14px; font-weight: 600; color: var(--ink); }
+    .sub-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
     .sub-right { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; flex-shrink: 0; }
-    .sub-cost { font-size: 14px; font-weight: 700; color: #0e1525; }
+    .sub-cost { font-size: 14px; font-weight: 700; color: var(--ink); }
     .status-badge { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 10px; white-space: nowrap; }
-    .status-badge.overdue { background: #fde8e8; color: #a4161a; }
-    .status-badge.soon    { background: #fff3e0; color: #8a4b00; }
-    .status-badge.ok      { background: #e8f5e9; color: #146c2e; }
+    .status-badge.overdue { background: light-dark(#fde8e8, var(--tint-red)); color: var(--red); }
+    .status-badge.soon    { background: light-dark(#fff3e0, var(--tint-amber)); color: light-dark(#8a4b00, var(--amber)); }
+    .status-badge.ok      { background: light-dark(#e8f5e9, var(--tint-green)); color: var(--green); }
     .renew-btn { font-size: 11px; cursor: pointer; white-space: nowrap; }
     .del-btn { cursor: pointer; flex-shrink: 0; }
     .add-form { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
@@ -43,11 +44,11 @@
     .form-row-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
     @media (max-width: 420px) { .form-row-3 { grid-template-columns: 1fr; } }
     .field { display: flex; flex-direction: column; gap: 4px; }
-    .field label { font-size: 14px; color: #465065; font-weight: 700; }
-    .field input, .field select { min-width: 0; width: 100%; padding: 9px 11px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; font-family: inherit; background: white; }
+    .field label { font-size: 14px; color: var(--muted); font-weight: 700; }
+    .field input, .field select { min-width: 0; width: 100%; padding: 9px 11px; border: 1px solid light-dark(#ccc, var(--rule)); border-radius: 6px; font-size: 14px; font-family: inherit; background: var(--paper); }
     .field input:focus, .field select:focus { outline: none; border-color: #1565c0; }
     .add-row { display: flex; justify-content: flex-end; }
-    .empty { text-align: center; color: #465065; padding: 32px 0; font-size: 14px; }
+    .empty { text-align: center; color: var(--muted); padding: 32px 0; font-size: 14px; }
   </style>
 </head>
 <body class="w3-light-grey">
@@ -87,7 +88,7 @@
       </div>
     </div>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Frequently asked questions</h2>
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>How much do I spend on subscriptions?</summary>
@@ -103,7 +104,7 @@
       </details>
     </section>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Related tools</h2>
       <p class="w3-small w3-text-grey">
         <a href="../bet-tracker/" class="w3-text-blue" style="text-decoration: none;">Bet Tracker</a> ·

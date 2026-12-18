@@ -11,7 +11,7 @@ function calculate() {
   const power = parseFloat(powerRating.value) || 0;
 
   if (supply <= led || current === 0) {
-    result.innerHTML = '<div style="color: #a4161a;">Invalid values</div>';
+    result.innerHTML = '<div style="color: var(--red);">Invalid values</div>';
     return;
   }
 
@@ -44,7 +44,7 @@ function calculate() {
     <div class="result-row"><span>Nearest Standard</span><span class="result-value">${nearestR} Ω</span></div>
     <div class="result-row"><span>Actual Current</span><span class="result-value">${actualCurrent.toFixed(1)} mA</span></div>
     <div class="result-row"><span>Power Dissipated</span><span class="result-value">${actualPower.toFixed(3)} W</span></div>
-    <div class="result-row"><span>Safety Margin</span><span class="result-value" style="color: ${safetyMargin > 20 ? '#2e7d32' : '#b35300'}">${safetyMargin.toFixed(0)}%</span></div>
+    <div class="result-row"><span>Safety Margin</span><span class="result-value" style="color: ${safetyMargin > 20 ? 'light-dark(#2e7d32, var(--green))' : 'light-dark(#b35300, var(--amber))'}">${safetyMargin.toFixed(0)}%</span></div>
   `;
 }
 

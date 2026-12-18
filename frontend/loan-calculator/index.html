@@ -19,9 +19,10 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Loan Calculator", "url": "https://nostrings.tools/loan-calculator/", "description": "Loan calculator: enter the amount, interest rate and term to see your monthly payment, total interest and total paid. For mortgages, car and personal loans.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript", "author": {"@type": "Person", "name": "Tomáš Jašek", "url": "https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
     .result-box {
-      background-color: #e3f2fd;
+      background-color: light-dark(#e3f2fd, var(--tint-blue));
       padding: 16px;
       border-radius: 8px;
       margin-top: 16px;
@@ -31,18 +32,18 @@
       display: flex;
       justify-content: space-between;
       padding: 8px 0;
-      border-bottom: 1px solid #bbdefb;
+      border-bottom: 1px solid light-dark(#bbdefb, var(--rule));
       font-size: 14px;
     }
     .result-row:last-child {
       border-bottom: none;
     }
     .result-label {
-      color: #465065;
+      color: var(--muted);
     }
     .result-value {
       font-weight: bold;
-      color: #0a4bc2;
+      color: var(--blue);
       font-family: monospace;
     }
     .input-row {
@@ -52,7 +53,7 @@
       display: block;
       margin-bottom: 4px;
       font-weight: 600;
-      color: #0e1525;
+      color: var(--ink);
       font-size: 13px;
     }
     input {
@@ -96,7 +97,7 @@
       </div>
     </div>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Frequently asked questions</h2>
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>How do I calculate a monthly loan payment?</summary>
@@ -112,7 +113,7 @@
       </details>
     </section>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Related tools</h2>
       <p class="w3-small w3-text-grey">
         <a href="../investment-calculator/" class="w3-text-blue" style="text-decoration: none;">Investment Calculator</a> ·

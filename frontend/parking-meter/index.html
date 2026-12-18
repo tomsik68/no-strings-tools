@@ -19,9 +19,10 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Parking Meter", "url": "https://nostrings.tools/parking-meter/", "description": "Parking cost calculator and parking meter timer: enter the rate and time to see what your parking will cost, or how long your budget lasts. Free, works offline.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript", "author": {"@type": "Person", "name": "Tomáš Jašek", "url": "https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
     .calculator {
-      background: white;
+      background: var(--paper);
       padding: 16px;
       border-radius: 8px;
       margin-bottom: 16px;
@@ -32,14 +33,14 @@
     .input-group label {
       display: block;
       font-size: 12px;
-      color: #465065;
+      color: var(--muted);
       margin-bottom: 4px;
       font-weight: 600;
     }
     input, select {
       width: 100%;
       padding: 8px;
-      border: 1px solid #ddd;
+      border: 1px solid light-dark(#ddd, var(--rule));
       border-radius: 4px;
       font-size: 13px;
     }
@@ -49,7 +50,7 @@
       gap: 12px;
     }
     .result-box {
-      background: #f5f5f5;
+      background: light-dark(#f5f5f5, var(--soft));
       padding: 16px;
       border-radius: 8px;
       margin-top: 16px;
@@ -57,17 +58,17 @@
     }
     .result-label {
       font-size: 12px;
-      color: #465065;
+      color: var(--muted);
       margin-bottom: 4px;
     }
     .result-value {
       font-size: 32px;
       font-weight: bold;
-      color: #0a4bc2;
+      color: var(--blue);
       font-family: monospace;
     }
     .breakdown {
-      background: #f0f8ff;
+      background: light-dark(#f0f8ff, var(--tint-blue));
       padding: 12px;
       border-radius: 4px;
       margin-top: 12px;
@@ -143,7 +144,7 @@
     </div>
   </div>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Frequently asked questions</h2>
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>How much will parking cost?</summary>
@@ -155,7 +156,7 @@
       </details>
     </section>
 
-    <section style="margin-top: 32px; padding-top: 24px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 24px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Related tools</h2>
       <p class="w3-small w3-text-grey">
         <a href="../fuel-log/" class="w3-text-blue" style="text-decoration: none;">Trip Calculator</a> ·

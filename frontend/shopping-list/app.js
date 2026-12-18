@@ -16,7 +16,7 @@ function render() {
   itemsList.innerHTML = items
     .map(
       (item, index) => `
-        <li style="padding: 12px 0; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #ddd;">
+        <li style="padding: 12px 0; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid light-dark(#ddd, var(--rule));">
           <input
             type="checkbox"
             ${item.bought ? "checked" : ""}

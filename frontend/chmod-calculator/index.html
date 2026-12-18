@@ -19,17 +19,18 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Chmod Calculator", "url": "https://nostrings.tools/chmod-calculator/", "description": "Convert between chmod notation and rwxrwxrwx permissions. Understand Unix file permission bits instantly.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript", "author": {"@type": "Person", "name": "Tomáš Jašek", "url": "https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
-    table { width: 100%; border-collapse: collapse; margin: 16px 0; background: white; border-radius: 8px; }
-    th, td { padding: 10px; text-align: center; border-bottom: 1px solid #eee; }
-    th { font-size: 12px; color: #465065; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; background: var(--paper); border-radius: 8px; }
+    th, td { padding: 10px; text-align: center; border-bottom: 1px solid light-dark(#eee, var(--rule)); }
+    th { font-size: 12px; color: var(--muted); }
     td:first-child { text-align: left; font-weight: 600; font-size: 14px; }
     input[type=checkbox] { width: 20px; height: 20px; cursor: pointer; }
     .octal-row { display: flex; gap: 12px; align-items: center; margin: 16px 0; }
-    .octal-row input { font-family: monospace; font-size: 24px; width: 100px; padding: 8px; border: 1px solid #ddd; border-radius: 4px; text-align: center; }
-    .result-box { background: white; padding: 12px; border-radius: 8px; border-left: 4px solid #2196f3; margin-top: 12px; }
-    .result-label { font-size: 11px; color: #465065; font-weight: 600; margin-bottom: 4px; }
-    .result-value { font-family: monospace; font-size: 18px; color: #0e1525; }
+    .octal-row input { font-family: monospace; font-size: 24px; width: 100px; padding: 8px; border: 1px solid light-dark(#ddd, var(--rule)); border-radius: 4px; text-align: center; }
+    .result-box { background: var(--paper); padding: 12px; border-radius: 8px; border-left: 4px solid #2196f3; margin-top: 12px; }
+    .result-label { font-size: 11px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+    .result-value { font-family: monospace; font-size: 18px; color: var(--ink); }
   </style>
 </head>
 <body class="w3-light-grey">
@@ -60,7 +61,7 @@
       <div class="result-value" id="command"></div>
     </div>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Frequently asked questions</h2>
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>What does chmod 755 mean?</summary>
@@ -76,7 +77,7 @@
       </details>
     </section>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Related tools</h2>
       <p class="w3-small w3-text-grey">
         <a href="../subnet-calculator/" class="w3-text-blue" style="text-decoration: none;">Subnet Calculator</a> ·

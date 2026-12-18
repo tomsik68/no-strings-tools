@@ -19,6 +19,7 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "JSON", "url": "https://nostrings.tools/json-beautifier/", "description": "Paste messy JSON, get it formatted with syntax highlighting. Errors highlighted in red. Copy formatted result instantly.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript", "author": {"@type": "Person", "name": "Tomáš Jašek", "url": "https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
     textarea {
       font-family: monospace;
@@ -26,7 +27,7 @@
       resize: vertical;
     }
     pre {
-      background-color: #f5f5f5;
+      background-color: light-dark(#f5f5f5, var(--soft));
       padding: 12px;
       border-radius: 4px;
       overflow-x: auto;
@@ -36,7 +37,7 @@
       line-height: 1.5;
     }
     .error {
-      color: #a4161a;
+      color: var(--red);
       font-weight: bold;
     }
   </style>
@@ -68,7 +69,7 @@
     </div>
   </div>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Frequently asked questions</h2>
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>How do I format JSON?</summary>
@@ -84,7 +85,7 @@
       </details>
     </section>
 
-    <section style="margin-top: 32px; padding-top: 24px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 24px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Related tools</h2>
       <p class="w3-small w3-text-grey">
         <a href="../csv-json/" class="w3-text-blue" style="text-decoration: none;">CSV ↔ JSON</a> ·

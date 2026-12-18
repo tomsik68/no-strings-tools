@@ -244,7 +244,7 @@ function renderParties() {
 function renderItems() {
   const hasVat = state.items.some((it) => parseFloat(it.vatRate) > 0);
   el("items-container").innerHTML = state.items.map((item, i) => `
-    <div style="border:1px solid #e0e0e0;border-radius:6px;padding:6px;margin-bottom:6px;">
+    <div style="border:1px solid light-dark(#e0e0e0, var(--rule));border-radius:6px;padding:6px;margin-bottom:6px;">
       <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:flex-start;">
         <input class="w3-input w3-border w3-round summary" data-i="${i}" value="${nst.esc(item.summary)}" placeholder="Description" style="flex:1.5;min-width:120px;" />
         <input type="number" class="w3-input w3-border w3-round qty" data-i="${i}" value="${item.quantity}" min="0" step="0.01" style="width:55px;" title="Qty" />

@@ -19,11 +19,12 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Speed Reader", "url": "https://nostrings.tools/speed-reader/", "description": "Speed reading website: paste text, set your reading speed (WPM) and read one word at a time. Practice speed reading for free, offline.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript", "author": {"@type": "Person", "name": "Tomáš Jašek", "url": "https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
     .reader {
       position: fixed;
       inset: 0;
-      background: #fafafa;
+      background: light-dark(#fafafa, var(--soft));
       display: none;
       z-index: 10;
       cursor: pointer;
@@ -39,12 +40,12 @@
     .reader .word {
       font-size: 9vw;
       font-weight: bold;
-      color: #0e1525;
+      color: var(--ink);
       line-height: 1.2;
     }
     .reader .next {
       font-size: 4vw;
-      color: #465065;
+      color: var(--muted);
       margin-top: 20px;
       min-height: 1.2em;
     }
@@ -62,7 +63,7 @@
       left: 0;
       right: 0;
       text-align: center;
-      color: #465065;
+      color: var(--muted);
     }
   </style>
 </head>
@@ -93,7 +94,7 @@
       <button id="start-btn" class="w3-button w3-green w3-round w3-large nst-btn nst-primary">▶ Start</button>
     </div>
 
-    <section style="margin-top: 32px; padding-top: 24px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 24px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-large">Free online speed reading tool</h2>
       <p class="w3-text-grey w3-small">This speed reader flashes words one at a time so your eyes stay focused and you read faster. Paste any article, paper or e-book, choose your WPM, and start reading. The next line preview helps you keep context. Everything runs offline in your browser.</p>
 

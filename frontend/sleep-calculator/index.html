@@ -19,16 +19,17 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Sleep Calculator", "url": "https://nostrings.tools/sleep-calculator/", "description": "Sleep calculator: find the best time to go to bed or wake up based on 90-minute sleep cycles, so you wake up refreshed instead of groggy.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript", "author": {"@type": "Person", "name": "Tomáš Jašek", "url": "https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
     .wake-row { display: flex; align-items: center; gap: 12px; margin: 16px 0; }
-    .wake-row input { font-size: 20px; padding: 8px; border: 1px solid #ddd; border-radius: 4px; }
+    .wake-row input { font-size: 20px; padding: 8px; border: 1px solid light-dark(#ddd, var(--rule)); border-radius: 4px; }
     .times { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-top: 12px; }
-    .time-box { background: white; padding: 16px 12px; border-radius: 8px; border-left: 4px solid #2196f3; text-align: center; }
+    .time-box { background: var(--paper); padding: 16px 12px; border-radius: 8px; border-left: 4px solid #2196f3; text-align: center; }
     .time-box.best { border-left-color: #4caf50; }
-    .time-value { font-size: 24px; font-weight: bold; font-family: monospace; color: #0e1525; }
-    .time-label { font-size: 11px; color: #465065; margin-top: 4px; }
+    .time-value { font-size: 24px; font-weight: bold; font-family: monospace; color: var(--ink); }
+    .time-label { font-size: 11px; color: var(--muted); margin-top: 4px; }
     h2 { font-size: 18px; margin-top: 28px; }
-    .note { font-size: 12px; color: #465065; margin-top: 20px; }
+    .note { font-size: 12px; color: var(--muted); margin-top: 20px; }
   </style>
 </head>
 <body class="w3-light-grey">
@@ -51,7 +52,7 @@
 
     <p class="note">Assumes ~15 minutes to fall asleep. Green = 5-6 full cycles (7.5-9 h), the sweet spot for most adults.</p>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Frequently asked questions</h2>
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>What time should I go to bed?</summary>
@@ -67,7 +68,7 @@
       </details>
     </section>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Related tools</h2>
       <p class="w3-small w3-text-grey">
         <a href="../sleep-log/" class="w3-text-blue" style="text-decoration: none;">Sleep Log</a> ·

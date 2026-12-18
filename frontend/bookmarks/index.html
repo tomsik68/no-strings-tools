@@ -19,16 +19,17 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Bookmarks Home","url":"https://nostrings.tools/bookmarks/","description": "Use this free 📑 bookmarks home directly in your browser. No signup, no ads, no tracking — works offline.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"Requires JavaScript","author":{"@type":"Person","name":"Tomáš Jašek","url":"https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
     .cols { columns: 260px; column-gap: 16px; }
-    .folder { break-inside: avoid; margin: 0 0 16px; background: #fff; border-radius: 6px; padding: 10px 12px; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
-    .folder h2 { font-size: 15px; margin: 0 0 6px; color: #0e1525; }
+    .folder { break-inside: avoid; margin: 0 0 16px; background: var(--paper); border-radius: 6px; padding: 10px 12px; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+    .folder h2 { font-size: 15px; margin: 0 0 6px; color: var(--ink); }
     .folder ul { list-style: none; margin: 0; padding: 0; }
     .folder li { display: flex; align-items: center; gap: 8px; padding: 3px 0; }
-    .folder li a { flex: 1; color: #0a4bc2; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .folder li a { flex: 1; color: var(--blue); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .folder li a:hover, .folder li a:focus { text-decoration: underline; }
     .ico { width: 20px; height: 20px; border-radius: 4px; color: #fff; font: 700 12px/20px sans-serif; text-align: center; flex: none; }
-    .del { background: none; border: none; color: #465065; cursor: pointer; font-size: 14px; padding: 0 4px; visibility: hidden; }
+    .del { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 14px; padding: 0 4px; visibility: hidden; }
     .folder li:hover .del, .del:focus { visibility: visible; }
     .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0 16px; }
     .bar input[type=search] { flex: 1; min-width: 200px; }
@@ -59,7 +60,7 @@
     <p id="msg" class="w3-text-grey" role="status"></p>
     <div id="cols" class="cols"></div>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd; max-width: 700px;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule)); max-width: 700px;">
       <h2 class="w3-medium">Frequently asked questions</h2>
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>How do I bring in my browser bookmarks?</summary>

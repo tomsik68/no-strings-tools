@@ -19,35 +19,36 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Shared Timer","url":"https://nostrings.tools/shared-timer/","description":"Start a countdown and share it with others. Everyone sees the same timer in real-time. Peer-to-peer, no server, no account.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"Requires JavaScript","author":{"@type":"Person","name":"Tomáš Jašek","url":"https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
     .card { max-width: 480px; margin: 0 auto; }
     .panel { margin-bottom: 12px; }
     .status { padding: 11px 14px; border-radius: 8px; font-size: 14px; margin-top: 14px; }
-    .status.info { background: #ede7f6; color: #4a148c; }
-    .status.success { background: #e8f5e9; color: #146c2e; }
-    .status.error { background: #ffebee; color: #a4161a; }
-    .field-label { font-size: 14px; color: #465065; font-weight: 700; margin-bottom: 8px; display: block; }
+    .status.info { background: light-dark(#ede7f6, var(--tint-violet)); color: light-dark(#4a148c, var(--violet)); }
+    .status.success { background: light-dark(#e8f5e9, var(--tint-green)); color: var(--green); }
+    .status.error { background: light-dark(#ffebee, var(--tint-red)); color: var(--red); }
+    .field-label { font-size: 14px; color: var(--muted); font-weight: 700; margin-bottom: 8px; display: block; }
     /* Duration picker */
     .preset-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
     .preset-btn { font-size: 15px; cursor: pointer; transition: border-color .12s, background .12s; }
     .custom-row { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; }
-    .custom-row input { width: 80px; padding: 10px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 15px; font-family: inherit; text-align: center; outline: none; }
-    .custom-row input:focus { border-color: #4a148c; }
+    .custom-row input { width: 80px; padding: 10px; border: 2px solid light-dark(#e0e0e0, var(--rule)); border-radius: 8px; font-size: 15px; font-family: inherit; text-align: center; outline: none; }
+    .custom-row input:focus { border-color: light-dark(#4a148c, var(--violet)); }
     .role-btns { display: flex; gap: 12px; flex-wrap: wrap; }
     .role-btns button { flex: 1; padding: 14px 10px; border-radius: 8px; border: none; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer; }
     /* Code display */
-    .sync-code-display { font-family: monospace; font-size: 42px; font-weight: 700; letter-spacing: 10px; text-align: center; padding: 16px 0 10px; color: #0e1525; }
+    .sync-code-display { font-family: monospace; font-size: 42px; font-weight: 700; letter-spacing: 10px; text-align: center; padding: 16px 0 10px; color: var(--ink); }
     .copy-row { display: flex; justify-content: center; gap: 8px; margin-bottom: 4px; }
     .copy-btn { font-size: 13px; cursor: pointer; }
     /* Join */
     .join-row { display: flex; gap: 8px; margin-top: 6px; }
-    .join-row input { flex: 1; min-width: 0; padding: 11px 14px; border: 2px solid #ccc; border-radius: 8px; font-size: 20px; font-family: monospace; letter-spacing: 6px; text-transform: uppercase; text-align: center; outline: none; }
-    .join-row input:focus { border-color: #4a148c; }
+    .join-row input { flex: 1; min-width: 0; padding: 11px 14px; border: 2px solid light-dark(#ccc, var(--rule)); border-radius: 8px; font-size: 20px; font-family: monospace; letter-spacing: 6px; text-transform: uppercase; text-align: center; outline: none; }
+    .join-row input:focus { border-color: light-dark(#4a148c, var(--violet)); }
     .join-row button { padding: 11px 20px; border-radius: 8px; border: none; background: #4a148c; color: white; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer; }
     .join-row button:hover { background: #38006b; }
     /* Timer */
-    #timer-display { font-family: monospace; font-size: 80px; font-weight: 700; text-align: center; letter-spacing: 4px; padding: 28px 0 20px; transition: color 0.5s; color: #0e1525; }
-    #timer-done-msg { display: none; text-align: center; font-size: 22px; font-weight: 700; color: #a4161a; margin-bottom: 6px; }
+    #timer-display { font-family: monospace; font-size: 80px; font-weight: 700; text-align: center; letter-spacing: 4px; padding: 28px 0 20px; transition: color 0.5s; color: var(--ink); }
+    #timer-done-msg { display: none; text-align: center; font-size: 22px; font-weight: 700; color: var(--red); margin-bottom: 6px; }
     .timer-controls { display: flex; gap: 12px; justify-content: center; }
     .timer-controls button { padding: 12px 28px; border-radius: 8px; border: none; font-size: 16px; font-weight: 700; font-family: inherit; cursor: pointer; }
     #start-btn:disabled { opacity: 0.4; cursor: default; }
@@ -71,7 +72,7 @@
       </div>
       <div class="custom-row">
         <input id="custom-min" type="number" min="1" max="999" placeholder="—" aria-label="Custom duration in minutes" />
-        <span style="color:#465065; font-size:14px;">min custom</span>
+        <span style="color:var(--muted); font-size:14px;">min custom</span>
       </div>
       <div class="role-btns">
         <button class="nst-btn nst-primary" id="start-host-btn">Start &amp; share</button>
@@ -111,7 +112,7 @@
       <div id="timer-guest-status" class="status success" hidden>Connected — timer is controlled by the host.</div>
     </div>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Frequently asked questions</h2>
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>How do I share a timer with others?</summary>
@@ -127,7 +128,7 @@
       </details>
     </section>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Related tools</h2>
       <p class="w3-small w3-text-grey">
         <a href="../stopwatch/" class="w3-text-blue" style="text-decoration: none;">Stopwatch</a> ·

@@ -19,6 +19,7 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Spirit Level", "url": "https://nostrings.tools/spirit-level/", "description": "Spirit level app in your browser: lay your phone on a surface to check if it's level, with live X and Y tilt angles. No install needed.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript", "author": {"@type": "Person", "name": "Tomáš Jašek", "url": "https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
     .level-display {
       display: grid;
@@ -27,23 +28,23 @@
       margin-top: 20px;
     }
     .level-axis {
-      background: #f5f5f5;
+      background: light-dark(#f5f5f5, var(--soft));
       padding: 20px;
       border-radius: 8px;
       text-align: center;
     }
     .axis-label {
       font-size: 12px;
-      color: #465065;
+      color: var(--muted);
       margin-bottom: 12px;
       font-weight: 600;
     }
     .bubble-container {
       position: relative;
       height: 200px;
-      background: linear-gradient(90deg, #e3f2fd 0%, #fff3e0 50%, #f3e5f5 100%);
+      background: linear-gradient(90deg, light-dark(#e3f2fd, var(--tint-blue)) 0%, light-dark(#fff3e0, var(--tint-amber)) 50%, light-dark(#f3e5f5, var(--tint-violet)) 100%);
       border-radius: 8px;
-      border: 2px solid #ddd;
+      border: 2px solid light-dark(#ddd, var(--rule));
       overflow: hidden;
       margin-bottom: 12px;
     }
@@ -65,7 +66,7 @@
     .angle-display {
       font-size: 24px;
       font-weight: bold;
-      color: #0e1525;
+      color: var(--ink);
       font-family: monospace;
     }
     .status-display {
@@ -73,21 +74,21 @@
       font-size: 18px;
       margin-top: 20px;
       padding: 20px;
-      background: #f5f5f5;
+      background: light-dark(#f5f5f5, var(--soft));
       border-radius: 8px;
     }
     .status-display.level {
-      background: #c8e6c9;
-      color: #146c2e;
+      background: light-dark(#c8e6c9, var(--tint-green));
+      color: var(--green);
       font-weight: bold;
     }
     .status-display.tilted {
-      background: #fff3e0;
-      color: #8a4b00;
+      background: light-dark(#fff3e0, var(--tint-amber));
+      color: light-dark(#8a4b00, var(--amber));
     }
     .permission-message {
       text-align: center;
-      color: #a4161a;
+      color: var(--red);
       margin-top: 20px;
     }
   </style>
@@ -121,7 +122,7 @@
     <div class="status-display" id="status-display">Waiting for motion data...</div>
     <div class="permission-message" id="permission-message"></div>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Frequently asked questions</h2>
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>Can I use my phone as a spirit level?</summary>
@@ -137,7 +138,7 @@
       </details>
     </section>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Related tools</h2>
       <p class="w3-small w3-text-grey">
         <a href="../seismometer/" class="w3-text-blue" style="text-decoration: none;">Seismometer</a> ·

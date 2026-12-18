@@ -19,33 +19,34 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Blood Pressure Log","url":"https://nostrings.tools/blood-pressure/","description": "Log and review with this free 🩸 blood pressure log. No signup, no ads, no tracking — works offline.","applicationCategory":"HealthApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"Requires JavaScript","author":{"@type":"Person","name":"Tomáš Jašek","url":"https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
     .card { max-width: 500px; margin: 0 auto; }
     .stats-row { display: flex; gap: 10px; margin-bottom: 16px; }
-    .stat { background: white; border-radius: 8px; padding: 12px 14px; flex: 1; text-align: center; border: 1px solid #eee; }
-    .stat-val { font-size: 18px; font-weight: 700; color: #0e1525; }
-    .stat-lbl { font-size: 14px; color: #465065; margin-top: 2px; }
-    .reading-row { display: flex; align-items: center; gap: 10px; padding: 11px 14px; background: white; border-radius: 8px; margin-bottom: 8px; border: 1px solid #eee; }
-    .reading-bp { font-size: 18px; font-weight: 700; color: #0e1525; flex-shrink: 0; }
+    .stat { background: var(--paper); border-radius: 8px; padding: 12px 14px; flex: 1; text-align: center; border: 1px solid light-dark(#eee, var(--rule)); }
+    .stat-val { font-size: 18px; font-weight: 700; color: var(--ink); }
+    .stat-lbl { font-size: 14px; color: var(--muted); margin-top: 2px; }
+    .reading-row { display: flex; align-items: center; gap: 10px; padding: 11px 14px; background: var(--paper); border-radius: 8px; margin-bottom: 8px; border: 1px solid light-dark(#eee, var(--rule)); }
+    .reading-bp { font-size: 18px; font-weight: 700; color: var(--ink); flex-shrink: 0; }
     .reading-info { flex: 1; min-width: 0; }
-    .reading-date { font-size: 12px; color: #465065; }
-    .reading-pulse { font-size: 12px; color: #465065; }
+    .reading-date { font-size: 12px; color: var(--muted); }
+    .reading-pulse { font-size: 12px; color: var(--muted); }
     .badge { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 10px; white-space: nowrap; flex-shrink: 0; }
-    .badge.normal   { background: #e8f5e9; color: #146c2e; }
-    .badge.elevated { background: #fff8e1; color: #8a4b00; }
-    .badge.high1    { background: #fff3e0; color: #8a4b00; }
-    .badge.high2    { background: #fde8e8; color: #a4161a; }
+    .badge.normal   { background: light-dark(#e8f5e9, var(--tint-green)); color: var(--green); }
+    .badge.elevated { background: light-dark(#fff8e1, var(--tint-amber)); color: light-dark(#8a4b00, var(--amber)); }
+    .badge.high1    { background: light-dark(#fff3e0, var(--tint-amber)); color: light-dark(#8a4b00, var(--amber)); }
+    .badge.high2    { background: light-dark(#fde8e8, var(--tint-red)); color: var(--red); }
     .badge.crisis   { background: #b71c1c; color: white; }
     .del-btn { cursor: pointer; flex-shrink: 0; }
     .add-form { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
     .form-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
     @media (max-width: 460px) { .form-grid { grid-template-columns: 1fr 1fr; } }
     .field { display: flex; flex-direction: column; gap: 4px; }
-    .field label { font-size: 14px; color: #465065; font-weight: 700; }
-    .field input { padding: 9px 11px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; font-family: inherit; }
+    .field label { font-size: 14px; color: var(--muted); font-weight: 700; }
+    .field input { padding: 9px 11px; border: 1px solid light-dark(#ccc, var(--rule)); border-radius: 6px; font-size: 14px; font-family: inherit; }
     .field input:focus { outline: none; border-color: #e53935; }
     .add-row { display: flex; justify-content: flex-end; }
-    .empty { text-align: center; color: #465065; padding: 32px 0; font-size: 14px; }
+    .empty { text-align: center; color: var(--muted); padding: 32px 0; font-size: 14px; }
   </style>
 </head>
 <body class="w3-light-grey">
@@ -81,7 +82,7 @@
       </div>
     </div>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Frequently asked questions</h2>
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>What is a normal blood pressure reading?</summary>
@@ -93,7 +94,7 @@
       </details>
     </section>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Related tools</h2>
       <p class="w3-small w3-text-grey">
         <a href="../bmr-tdee/" class="w3-text-blue" style="text-decoration: none;">BMR / TDEE</a> ·

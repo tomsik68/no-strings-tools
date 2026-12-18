@@ -16,6 +16,7 @@
   <meta property="og:type" content="website" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
     @media print {
       body * { visibility: hidden; }
@@ -24,48 +25,48 @@
       .no-print { display: none !important; }
       body { margin: 2cm; }
     }
-    .section-title { font-size: 14px; font-weight: 700; color: #465065; margin: 16px 0 8px 0; }
+    .section-title { font-size: 14px; font-weight: 700; color: var(--muted); margin: 16px 0 8px 0; }
     .field-group { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 12px; }
     .field { display: flex; flex-direction: column; gap: 4px; }
-    .field label { font-size: 14px; font-weight: 700; color: #465065; }
-    .field input, .field select { padding: 8px 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; font-family: inherit; background: white; }
+    .field label { font-size: 14px; font-weight: 700; color: var(--muted); }
+    .field input, .field select { padding: 8px 10px; border: 1px solid light-dark(#ccc, var(--rule)); border-radius: 6px; font-size: 14px; font-family: inherit; background: var(--paper); }
     .field input:focus, .field select:focus { outline: none; border-color: #1976d2; }
-    .section-box { border: 1px solid #e0e0e0; border-radius: 8px; padding: 12px; margin-bottom: 12px; background: #fafafa; }
+    .section-box { border: 1px solid light-dark(#e0e0e0, var(--rule)); border-radius: 8px; padding: 12px; margin-bottom: 12px; background: light-dark(#fafafa, var(--soft)); }
     .id-list { display: flex; flex-direction: column; gap: 8px; }
     .id-item { display: flex; gap: 8px; }
     .id-item input { flex: 1; }
     .id-item button { flex-shrink: 0; }
 
     /* Invoice preview: LaTeX-inspired layout */
-    #preview { background: white; padding: 32px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin: 20px 0; font-family: "Segoe UI", system-ui, sans-serif; color: #0e1525; }
+    #preview { color-scheme: light; background: var(--paper); padding: 32px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin: 20px 0; font-family: "Segoe UI", system-ui, sans-serif; color: var(--ink); }
     #preview .inv-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 1.2em; }
     #preview .inv-supplier-name { font-size: 20px; font-weight: 700; }
     #preview .inv-title { font-size: 26px; font-weight: 700; letter-spacing: 0.02em; text-align: right; }
     #preview .inv-number { margin-left: 6px; }
     #preview .parties { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 1em; }
-    #preview .party-box { flex: 1 1 260px; border: 1px solid #333; border-radius: 4px; padding: 12px 14px; }
-    #preview .party-box .party-label { font-size: 14px; font-weight: 700; color: #465065; margin-bottom: 6px; }
+    #preview .party-box { flex: 1 1 260px; border: 1px solid light-dark(#333, var(--ink)); border-radius: 4px; padding: 12px 14px; }
+    #preview .party-box .party-label { font-size: 14px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
     #preview .party-box pre { margin: 0; font-family: inherit; white-space: pre-wrap; font-size: 14px; }
-    #preview .dates-box { border: 1px solid #333; border-radius: 4px; padding: 10px 14px; margin-bottom: 1em; display: flex; gap: 24px; flex-wrap: wrap; font-size: 13px; }
+    #preview .dates-box { border: 1px solid light-dark(#333, var(--ink)); border-radius: 4px; padding: 10px 14px; margin-bottom: 1em; display: flex; gap: 24px; flex-wrap: wrap; font-size: 13px; }
     #preview .dates-box div { white-space: nowrap; }
     #preview table.items { width: 100%; border-collapse: collapse; margin-bottom: 1em; font-size: 13px; }
-    #preview table.items thead tr { border-top: 2px solid #1a1a1a; border-bottom: 1px solid #1a1a1a; }
-    #preview table.items tbody { border-bottom: 2px solid #1a1a1a; }
+    #preview table.items thead tr { border-top: 2px solid light-dark(#1a1a1a, var(--ink)); border-bottom: 1px solid light-dark(#1a1a1a, var(--ink)); }
+    #preview table.items tbody { border-bottom: 2px solid light-dark(#1a1a1a, var(--ink)); }
     #preview table.items th, #preview table.items td { padding: 8px 6px; text-align: left; }
     #preview table.items th { font-weight: 700; }
     @media (max-width: 600px) { #preview table.items { font-size: 11px; } #preview table.items th, #preview table.items td { padding: 6px 3px; } }
-    #preview table.items .item-desc { font-size: 11px; color: #465065; }
-    #preview .vat-note { font-style: italic; font-size: 13px; margin-bottom: 1em; color: #465065; }
+    #preview table.items .item-desc { font-size: 11px; color: var(--muted); }
+    #preview .vat-note { font-style: italic; font-size: 13px; margin-bottom: 1em; color: var(--muted); }
     #preview .totals { text-align: right; margin-bottom: 1.2em; }
     #preview .totals .grand { font-size: 18px; font-weight: 700; margin-top: 4px; }
-    #preview .payment-box { border: 1px solid #333; border-radius: 4px; padding: 12px 14px; display: flex; gap: 20px; flex-wrap: wrap; align-items: center; margin-bottom: 1.5em; }
+    #preview .payment-box { border: 1px solid light-dark(#333, var(--ink)); border-radius: 4px; padding: 12px 14px; display: flex; gap: 20px; flex-wrap: wrap; align-items: center; margin-bottom: 1.5em; }
     #preview .payment-details { flex: 1 1 220px; font-size: 13px; }
     #preview .payment-details div { margin-bottom: 3px; }
-    #preview .payment-qr { flex: 0 0 auto; text-align: center; font-size: 11px; color: #465065; }
+    #preview .payment-qr { flex: 0 0 auto; text-align: center; font-size: 11px; color: var(--muted); }
     #preview .signature-block { text-align: right; }
     #preview .signature-block img { max-height: 70px; max-width: 220px; }
-    #preview .signature-block .sig-name { font-size: 13px; border-top: 1px solid #999; padding-top: 4px; margin-top: 4px; display: inline-block; min-width: 160px; }
-    #preview .issued-by-footer { font-size: 11px; color: #465065; margin-top: 2em; border-top: 1px solid #ddd; padding-top: 8px; }
+    #preview .signature-block .sig-name { font-size: 13px; border-top: 1px solid light-dark(#999, var(--edge)); padding-top: 4px; margin-top: 4px; display: inline-block; min-width: 160px; }
+    #preview .issued-by-footer { font-size: 11px; color: var(--muted); margin-top: 2em; border-top: 1px solid light-dark(#ddd, var(--rule)); padding-top: 8px; }
   </style>
 </head>
 <body class="w3-light-grey">
@@ -150,7 +151,7 @@
           </div>
         </div>
         <div style="margin-top: 8px;">
-          <label style="font-size: 12px; font-weight: 700; color: #465065; text-transform: uppercase;">Identifiers (IČO, DIČ, IČ DPH, ...)</label>
+          <label style="font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase;">Identifiers (IČO, DIČ, IČ DPH, ...)</label>
           <div id="supplier-ids-container" class="id-list"></div>
           <button id="add-supplier-id" class="w3-button w3-small w3-border w3-round" style="margin-top: 6px;">+ Add identifier</button>
         </div>
@@ -187,7 +188,7 @@
           </div>
         </div>
         <div style="margin-top: 8px;">
-          <label style="font-size: 12px; font-weight: 700; color: #465065; text-transform: uppercase;">Identifiers (IČO, DIČ, IČ DPH, ...)</label>
+          <label style="font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase;">Identifiers (IČO, DIČ, IČ DPH, ...)</label>
           <div id="customer-ids-container" class="id-list"></div>
           <button id="add-customer-id" class="w3-button w3-small w3-border w3-round" style="margin-top: 6px;">+ Add identifier</button>
         </div>
@@ -288,7 +289,7 @@
 
     <div id="preview" class="w3-card"></div>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Frequently asked questions</h2>
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>How do I create an invoice for free?</summary>
@@ -304,7 +305,7 @@
       </details>
     </section>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Related tools</h2>
       <p class="w3-small w3-text-grey">
         <a href="../electricity-cost/" class="w3-text-blue" style="text-decoration: none;">Electricity Cost</a> ·

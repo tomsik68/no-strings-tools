@@ -19,17 +19,18 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Text Diff", "url": "https://nostrings.tools/text-diff/", "description": "Compare two texts or strings online and see the differences line by line, with color-coded additions and removals.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript", "author": {"@type": "Person", "name": "Tomáš Jašek", "url": "https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
     .input-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     @media (max-width: 700px) { .input-grid { grid-template-columns: 1fr; } }
-    textarea { width: 100%; height: 180px; font-family: monospace; font-size: 12px; border: 1px solid #ddd; border-radius: 4px; padding: 8px; box-sizing: border-box; }
-    .pane-label { font-size: 12px; font-weight: 600; color: #465065; margin-bottom: 4px; }
-    .diff-output { background: white; border: 1px solid #ddd; border-radius: 4px; margin-top: 16px; font-family: monospace; font-size: 12px; overflow-x: auto; }
+    textarea { width: 100%; height: 180px; font-family: monospace; font-size: 12px; border: 1px solid light-dark(#ddd, var(--rule)); border-radius: 4px; padding: 8px; box-sizing: border-box; }
+    .pane-label { font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    .diff-output { background: var(--paper); border: 1px solid light-dark(#ddd, var(--rule)); border-radius: 4px; margin-top: 16px; font-family: monospace; font-size: 12px; overflow-x: auto; }
     .diff-line { padding: 1px 8px; white-space: pre-wrap; word-break: break-all; }
-    .diff-line.del { background: #ffebee; color: #a4161a; }
-    .diff-line.add { background: #e8f5e9; color: #1b5e20; }
-    .diff-summary { font-size: 12px; color: #465065; margin-top: 8px; }
-    .error { background: #ffcdd2; color: #a4161a; padding: 12px; border-radius: 4px; margin-top: 16px; }
+    .diff-line.del { background: light-dark(#ffebee, var(--tint-red)); color: var(--red); }
+    .diff-line.add { background: light-dark(#e8f5e9, var(--tint-green)); color: light-dark(#1b5e20, var(--green)); }
+    .diff-summary { font-size: 12px; color: var(--muted); margin-top: 8px; }
+    .error { background: light-dark(#ffcdd2, var(--tint-red)); color: var(--red); padding: 12px; border-radius: 4px; margin-top: 16px; }
   </style>
 </head>
 <body class="w3-light-grey">
@@ -54,7 +55,7 @@
     <div class="error" id="error" style="display: none;"></div>
     <div class="diff-output" id="output" style="display: none;"></div>
 
-    <section style="margin-top: 32px; padding-top: 24px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 24px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-large">Compare strings and text online</h2>
       <p class="w3-text-grey w3-small">Use this free text diff tool to compare two strings, paragraphs, or code blocks side by side. It highlights added and removed lines as you type, so you can spot changes instantly. Everything runs in your browser — nothing is uploaded.</p>
 

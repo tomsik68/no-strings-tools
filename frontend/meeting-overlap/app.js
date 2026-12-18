@@ -59,7 +59,7 @@ function renderGrid() {
     const all = people.every((p) => isAwake(hourInTz(t, p.tz), p.start, p.end));
     const some = people.some((p) => isAwake(hourInTz(t, p.tz), p.start, p.end));
     const label = t.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
-    const bg = all ? "#c8e6c9" : some ? "#fff9c4" : "#eeeeee";
+    const bg = all ? "light-dark(#c8e6c9, var(--tint-green))" : some ? "light-dark(#fff9c4, var(--tint-amber))" : "light-dark(#eeeeee, var(--soft))";
     cells.push(`<div style="background:${bg}; padding: 8px 4px; text-align: center; border-radius: 4px; font-size: 11px;" title="${label}">${label}</div>`);
     if (all) good.push(t);
   }

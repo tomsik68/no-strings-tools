@@ -21,9 +21,10 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Tone Generator", "url": "https://nostrings.tools/tone-generator/", "description": "Free online tone generator: play a sine, square, triangle or sawtooth wave at any frequency in Hz. Use it as a test tone, pitch or signal generator. Works offline.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript", "author": {"@type": "Person", "name": "Tomáš Jašek", "url": "https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
-    .freq-display { text-align: center; font-size: 42px; font-weight: bold; font-family: monospace; margin: 20px 0; color: #0e1525; }
-    .freq-display input { font-size: 42px; font-weight: bold; font-family: monospace; width: 220px; text-align: right; border: none; background: transparent; color: #0e1525; }
+    .freq-display { text-align: center; font-size: 42px; font-weight: bold; font-family: monospace; margin: 20px 0; color: var(--ink); }
+    .freq-display input { font-size: 42px; font-weight: bold; font-family: monospace; width: 220px; text-align: right; border: none; background: transparent; color: var(--ink); }
     input[type=range] { width: 100%; margin: 16px 0; }
     .wave-buttons { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 8px; margin: 16px 0; }
     .wave-btn { cursor: pointer; font-size: 13px; }
@@ -53,7 +54,7 @@
     <button id="play-btn" class="w3-button w3-blue w3-round play-btn nst-btn nst-primary">▶ Play</button>
   </div>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Frequently asked questions</h2>
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>How do I generate a tone at a specific frequency?</summary>
@@ -69,7 +70,7 @@
       </details>
     </section>
 
-    <section style="margin-top: 32px; padding-top: 24px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 24px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Related tools</h2>
       <p class="w3-small w3-text-grey">
         <a href="../sound-meter/" class="w3-text-blue" style="text-decoration: none;">Sound Meter</a> ·

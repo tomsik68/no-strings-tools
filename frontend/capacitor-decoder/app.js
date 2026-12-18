@@ -72,7 +72,7 @@ function renderBands() {
     const color = bands[`band${i}`];
     const element = document.getElementById(bandId);
     element.style.backgroundColor = colors[color];
-    element.style.borderColor = selectedBand === `band${i}` ? "#333" : "#ddd";
+    element.style.borderColor = selectedBand === `band${i}` ? "light-dark(#333, var(--ink))" : "light-dark(#ddd, var(--rule))";
     element.style.borderWidth = selectedBand === `band${i}` ? "3px" : "2px";
   }
 }

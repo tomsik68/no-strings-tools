@@ -19,6 +19,7 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Color Palette", "url": "https://nostrings.tools/color-palette/", "description": "Generate color palettes instantly. Export as hex, RGB or CSS code for your projects.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript", "author": {"@type": "Person", "name": "Tomáš Jašek", "url": "https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
     .palette-grid {
       display: grid;
@@ -44,7 +45,7 @@
       transform: scale(1.05);
     }
     .color-info {
-      background: white;
+      background: var(--paper);
       padding: 8px;
       text-align: center;
       font-size: 12px;
@@ -56,7 +57,7 @@
     }
     .color-copy-feedback {
       font-size: 10px;
-      color: #146c2e;
+      color: var(--green);
       min-height: 14px;
     }
   </style>
@@ -73,7 +74,7 @@
 
     <div class="palette-grid" id="palette-grid"></div>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Frequently asked questions</h2>
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>How do I generate a color palette?</summary>
@@ -85,7 +86,7 @@
       </details>
     </section>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Related tools</h2>
       <p class="w3-small w3-text-grey">
         <a href="../contrast-checker/" class="w3-text-blue" style="text-decoration: none;">Contrast Checker</a> ·

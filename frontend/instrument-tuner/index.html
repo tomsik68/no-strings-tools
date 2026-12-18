@@ -19,16 +19,17 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Instrument Tuner", "url": "https://nostrings.tools/instrument-tuner/", "description": "Free online tuner for guitar, ukulele, violin, bass and voice: play a note into your microphone and see if it's flat or sharp in cents.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript", "author": {"@type": "Person", "name": "Tomáš Jašek", "url": "https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
-    .note-display { text-align: center; font-size: 84px; font-weight: bold; margin: 12px 0 0; color: #0e1525; min-height: 110px; }
-    .note-display.in-tune { color: #146c2e; }
-    .freq-display { text-align: center; font-size: 16px; color: #465065; font-family: monospace; min-height: 24px; }
-    .meter { position: relative; height: 50px; background: linear-gradient(90deg, #ffcdd2, #fff9c4 35%, #c8e6c9 45%, #c8e6c9 55%, #fff9c4 65%, #ffcdd2); border-radius: 8px; margin: 24px 0 8px; overflow: hidden; }
-    .needle { position: absolute; top: 0; bottom: 0; width: 3px; background: #333; left: 50%; transition: left 0.1s linear; }
-    .meter-labels { display: flex; justify-content: space-between; font-size: 11px; color: #465065; margin-bottom: 16px; }
-    .cents-display { text-align: center; font-size: 14px; color: #465065; min-height: 20px; }
+    .note-display { text-align: center; font-size: 84px; font-weight: bold; margin: 12px 0 0; color: var(--ink); min-height: 110px; }
+    .note-display.in-tune { color: var(--green); }
+    .freq-display { text-align: center; font-size: 16px; color: var(--muted); font-family: monospace; min-height: 24px; }
+    .meter { position: relative; height: 50px; background: linear-gradient(90deg, light-dark(#ffcdd2, var(--tint-red)), light-dark(#fff9c4, var(--tint-amber)) 35%, light-dark(#c8e6c9, var(--tint-green)) 45%, light-dark(#c8e6c9, var(--tint-green)) 55%, light-dark(#fff9c4, var(--tint-amber)) 65%, light-dark(#ffcdd2, var(--tint-red))); border-radius: 8px; margin: 24px 0 8px; overflow: hidden; }
+    .needle { position: absolute; top: 0; bottom: 0; width: 3px; background: light-dark(#333, var(--ink)); left: 50%; transition: left 0.1s linear; }
+    .meter-labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-bottom: 16px; }
+    .cents-display { text-align: center; font-size: 14px; color: var(--muted); min-height: 20px; }
     .start-btn { width: 100%; font-size: 18px; }
-    .error { background: #ffcdd2; color: #a4161a; padding: 12px; border-radius: 4px; margin-top: 16px; }
+    .error { background: light-dark(#ffcdd2, var(--tint-red)); color: var(--red); padding: 12px; border-radius: 4px; margin-top: 16px; }
   </style>
 </head>
 <body class="w3-light-grey">
@@ -50,7 +51,7 @@
     <button id="start-btn" class="w3-button w3-blue w3-round start-btn nst-btn nst-primary">🎤 Start tuning</button>
     <div class="error" id="error" style="display: none;"></div>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Frequently asked questions</h2>
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>How do I tune my guitar online?</summary>
@@ -66,7 +67,7 @@
       </details>
     </section>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Related tools</h2>
       <p class="w3-small w3-text-grey">
         <a href="../sound-meter/" class="w3-text-blue" style="text-decoration: none;">Sound Meter</a> ·

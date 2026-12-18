@@ -18,9 +18,10 @@
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "No Strings Tools", "url": "https://nostrings.tools/", "description": "Fast, free tools that work offline in your browser: converters, generators, calculators, testers and more. No accounts, no ads, no tracking. No strings attached.", "author": {"@type": "Person", "name": "Tomáš Jašek", "url": "https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="shared/theme.css" />
+  <script src="shared/theme.js"></script>
   <style>
     /* Dashboard layout only; colours, type and focus styles come from shared/theme.css */
-    :root { --star:#8a5a00; }
+    :root { --star:light-dark(#8a5a00,#f2c14e); }
     html { box-sizing: border-box; -webkit-text-size-adjust: 100%; overflow-x: hidden; }
     *, *::before, *::after { box-sizing: inherit; }
     body { margin: 0; }
@@ -40,7 +41,7 @@
     .app-card h3 a::after { content: ""; position: absolute; inset: 0; }
     .app-card h3 a:focus { outline: none; }
     .app-card p { margin: 0; font-size: .88rem; line-height: 1.4; color: var(--muted); }
-    .star-btn { position: absolute; top: 0; right: 0; z-index: 1; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; background: none; border: 0; font-size: 18px; line-height: 1; color: #9aa3b2; cursor: pointer; }
+    .star-btn { position: absolute; top: 0; right: 0; z-index: 1; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; background: none; border: 0; font-size: 18px; line-height: 1; color: light-dark(#9aa3b2,#6f7d97); cursor: pointer; }
     .app-card:hover .star-btn { color: var(--edge); }
     .star-btn.active { color: var(--star) !important; }
     .divider { border: 0; border-top: 1px solid var(--rule); margin: 24px 0 0; }

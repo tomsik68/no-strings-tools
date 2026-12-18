@@ -19,28 +19,29 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Expense Log","url":"https://nostrings.tools/expense-log/","description": "Log and review with this free 💸 expense log. No signup, no ads, no tracking — works offline.","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"Requires JavaScript","author":{"@type":"Person","name":"Tomáš Jašek","url":"https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
     .card { max-width: 500px; margin: 0 auto; }
-    .month-stat { background: white; border-radius: 8px; padding: 14px 18px; margin-bottom: 16px; border: 1px solid #eee; display: flex; align-items: baseline; gap: 8px; }
-    .month-val { font-size: 26px; font-weight: 700; color: #0e1525; }
-    .month-lbl { font-size: 13px; color: #465065; }
-    .expense-row { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: white; border-radius: 8px; margin-bottom: 6px; border: 1px solid #eee; }
+    .month-stat { background: var(--paper); border-radius: 8px; padding: 14px 18px; margin-bottom: 16px; border: 1px solid light-dark(#eee, var(--rule)); display: flex; align-items: baseline; gap: 8px; }
+    .month-val { font-size: 26px; font-weight: 700; color: var(--ink); }
+    .month-lbl { font-size: 13px; color: var(--muted); }
+    .expense-row { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: var(--paper); border-radius: 8px; margin-bottom: 6px; border: 1px solid light-dark(#eee, var(--rule)); }
     .expense-cat { font-size: 20px; flex-shrink: 0; }
     .expense-info { flex: 1; min-width: 0; }
-    .expense-note { font-size: 14px; color: #0e1525; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .expense-date { font-size: 11px; color: #465065; }
-    .expense-amount { font-size: 15px; font-weight: 700; color: #0e1525; flex-shrink: 0; }
+    .expense-note { font-size: 14px; color: var(--ink); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .expense-date { font-size: 11px; color: var(--muted); }
+    .expense-amount { font-size: 15px; font-weight: 700; color: var(--ink); flex-shrink: 0; }
     .del-btn { cursor: pointer; flex-shrink: 0; }
     .add-form { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     @media (max-width: 420px) { .form-row { grid-template-columns: 1fr; } }
     .field { display: flex; flex-direction: column; gap: 4px; }
-    .field label { font-size: 14px; color: #465065; font-weight: 700; }
-    .field input, .field select { padding: 9px 11px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; font-family: inherit; background: white; }
+    .field label { font-size: 14px; color: var(--muted); font-weight: 700; }
+    .field input, .field select { padding: 9px 11px; border: 1px solid light-dark(#ccc, var(--rule)); border-radius: 6px; font-size: 14px; font-family: inherit; background: var(--paper); }
     .field input:focus, .field select:focus { outline: none; border-color: #ff9800; }
     .add-row { display: flex; justify-content: space-between; align-items: center; }
     .clear-btn { font-size: 13px; cursor: pointer; }
-    .empty { text-align: center; color: #465065; padding: 32px 0; font-size: 14px; }
+    .empty { text-align: center; color: var(--muted); padding: 32px 0; font-size: 14px; }
   </style>
 </head>
 <body class="w3-light-grey">
@@ -84,7 +85,7 @@
       </div>
     </div>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Frequently asked questions</h2>
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>How do I track my spending?</summary>
@@ -96,7 +97,7 @@
       </details>
     </section>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Related tools</h2>
       <p class="w3-small w3-text-grey">
         <a href="../subscription-tracker/" class="w3-text-blue" style="text-decoration: none;">Subscription Tracker</a> ·

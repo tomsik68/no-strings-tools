@@ -19,27 +19,28 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Car Maintenance Log","url":"https://nostrings.tools/car-maintenance/","description":"Track car maintenance tasks. See what's overdue, log a service with one tap.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"Requires JavaScript","author":{"@type":"Person","name":"Tomáš Jašek","url":"https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
     .card { max-width: 540px; margin: 0 auto; }
-    .task-card { background: white; border-radius: 8px; padding: 14px 16px; margin-bottom: 10px; border: 1px solid #eee; }
+    .task-card { background: var(--paper); border-radius: 8px; padding: 14px 16px; margin-bottom: 10px; border: 1px solid light-dark(#eee, var(--rule)); }
     .task-top { display: flex; align-items: center; gap: 10px; }
-    .task-name { flex: 1; font-size: 15px; font-weight: 600; color: #0e1525; }
+    .task-name { flex: 1; font-size: 15px; font-weight: 600; color: var(--ink); }
     .status-badge { font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 12px; white-space: nowrap; flex-shrink: 0; }
-    .status-badge.overdue { background: #fde8e8; color: #a4161a; }
-    .status-badge.soon    { background: #fff3e0; color: #8a4b00; }
-    .status-badge.ok      { background: #e8f5e9; color: #146c2e; }
+    .status-badge.overdue { background: light-dark(#fde8e8, var(--tint-red)); color: var(--red); }
+    .status-badge.soon    { background: light-dark(#fff3e0, var(--tint-amber)); color: light-dark(#8a4b00, var(--amber)); }
+    .status-badge.ok      { background: light-dark(#e8f5e9, var(--tint-green)); color: var(--green); }
     .task-del { cursor: pointer; flex-shrink: 0; }
-    .task-meta { font-size: 12px; color: #465065; margin-top: 6px; }
+    .task-meta { font-size: 12px; color: var(--muted); margin-top: 6px; }
     .log-btn { margin-top: 10px; font-size: 12px; cursor: pointer; }
     .add-form { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     @media (max-width: 420px) { .form-row { grid-template-columns: 1fr; } }
     .field { display: flex; flex-direction: column; gap: 4px; }
-    .field label { font-size: 14px; color: #465065; font-weight: 700; }
-    .field input, .field select { padding: 9px 11px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; font-family: inherit; background: white; }
+    .field label { font-size: 14px; color: var(--muted); font-weight: 700; }
+    .field input, .field select { padding: 9px 11px; border: 1px solid light-dark(#ccc, var(--rule)); border-radius: 6px; font-size: 14px; font-family: inherit; background: var(--paper); }
     .field input:focus, .field select:focus { outline: none; border-color: #546e7a; }
     .add-row { display: flex; justify-content: flex-end; }
-    .empty { text-align: center; color: #465065; padding: 32px 0; font-size: 14px; }
+    .empty { text-align: center; color: var(--muted); padding: 32px 0; font-size: 14px; }
   </style>
 </head>
 <body class="w3-light-grey">
@@ -92,7 +93,7 @@
       </div>
     </div>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Frequently asked questions</h2>
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>How often should I change my oil?</summary>
@@ -104,7 +105,7 @@
       </details>
     </section>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Related tools</h2>
       <p class="w3-small w3-text-grey">
         <a href="../fuel-log/" class="w3-text-blue" style="text-decoration: none;">Fuel Log</a> ·

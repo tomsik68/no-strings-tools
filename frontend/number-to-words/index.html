@@ -19,11 +19,12 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Number to Words", "url": "https://nostrings.tools/number-to-words/", "description": "Write any number in words instantly: 114 is one hundred fourteen. Handles decimals, thousands separators and Indian lakh/crore grouping like 40,37,12,100.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript", "author": {"@type": "Person", "name": "Tomáš Jašek", "url": "https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
     .words-display {
       font-size: 24px;
-      background: white;
-      border: 1px solid #ddd;
+      background: var(--paper);
+      border: 1px solid light-dark(#ddd, var(--rule));
       border-radius: 8px;
       padding: 16px;
       margin-top: 16px;
@@ -53,7 +54,7 @@
     <button id="copy-btn" class="w3-button w3-blue w3-round" style="margin-top: 12px; display: none;">Copy</button>
     <span id="copy-feedback" class="w3-text-green"></span>
 
-    <section style="margin-top: 32px; padding-top: 24px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 24px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-large">Free number to words converter</h2>
       <p class="w3-text-grey w3-small">Write any number in words with this free converter — 1234 in words is “one thousand two hundred thirty-four”. It handles integers, decimals, thousands separators and large numbers up to 999 trillion. Type Indian grouping like 40,37,12,100 to get lakh and crore, all in your browser with no signup and no tracking.</p>
 

@@ -19,13 +19,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Voice Recorder", "url": "https://nostrings.tools/voice-recorder/", "description": "Free online voice and audio recorder: record from your microphone and download the clip. No sign-up, no limits, nothing uploaded.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript", "author": {"@type": "Person", "name": "Tomáš Jašek", "url": "https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
     .record-btn { width: 100%; font-size: 20px; margin-top: 16px; }
-    .timer { text-align: center; font-family: monospace; font-size: 42px; font-weight: bold; margin: 16px 0; color: #0e1525; }
-    .timer.recording { color: #a4161a; }
+    .timer { text-align: center; font-family: monospace; font-size: 42px; font-weight: bold; margin: 16px 0; color: var(--ink); }
+    .timer.recording { color: var(--red); }
     audio { width: 100%; margin-top: 16px; }
     .download-btn { width: 100%; font-size: 16px; margin-top: 8px; }
-    .error { background: #ffcdd2; color: #a4161a; padding: 12px; border-radius: 4px; margin-top: 16px; }
+    .error { background: light-dark(#ffcdd2, var(--tint-red)); color: var(--red); padding: 12px; border-radius: 4px; margin-top: 16px; }
   </style>
 </head>
 <body class="w3-light-grey">
@@ -44,7 +45,7 @@
       <a id="download-link" class="w3-button w3-green w3-round download-btn nst-btn nst-primary">⬇️ Download recording</a>
     </div>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Frequently asked questions</h2>
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>How do I record audio online?</summary>
@@ -56,7 +57,7 @@
       </details>
     </section>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Related tools</h2>
       <p class="w3-small w3-text-grey">
         <a href="../text-to-speech/" class="w3-text-blue" style="text-decoration: none;">Text to Speech</a> ·

@@ -19,13 +19,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Sound Meter", "url": "https://nostrings.tools/sound-meter/", "description": "Free online sound level meter: measure decibels (dB) with your microphone. Live VU-style level bar with peak and average dB. Works offline.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript", "author": {"@type": "Person", "name": "Tomáš Jašek", "url": "https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
     .level-num { font-size: 56px; font-weight: 700; text-align: center; margin-top: 16px; font-variant-numeric: tabular-nums; }
-    .bar-track { height: 28px; background: #e0e0e0; border-radius: 14px; margin-top: 8px; position: relative; overflow: hidden; }
+    .bar-track { height: 28px; background: light-dark(#e0e0e0, var(--soft)); border-radius: 14px; margin-top: 8px; position: relative; overflow: hidden; }
     .bar-fill { height: 100%; width: 0; background: #2e7d32; border-radius: 14px; transition: width 0.05s linear; }
     .peak-mark { position: absolute; top: 0; bottom: 0; width: 3px; background: #d32f2f; }
     .start-btn { width: 100%; font-size: 17px; margin-top: 16px; }
-    .error { background: #ffcdd2; color: #a4161a; padding: 12px; border-radius: 4px; margin-top: 16px; }
+    .error { background: light-dark(#ffcdd2, var(--tint-red)); color: var(--red); padding: 12px; border-radius: 4px; margin-top: 16px; }
   </style>
 </head>
 <body class="w3-light-grey">
@@ -45,7 +46,7 @@
     <button id="toggle-btn" class="w3-button w3-blue w3-round start-btn nst-btn nst-primary">🎙 Start listening</button>
     <div class="error" id="error" style="display: none;"></div>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Frequently asked questions</h2>
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>How do I measure decibels with my phone?</summary>
@@ -61,7 +62,7 @@
       </details>
     </section>
 
-    <section style="margin-top: 32px; padding-top: 24px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 24px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Related tools</h2>
       <p class="w3-small w3-text-grey">
         <a href="../tap-bpm/" class="w3-text-blue" style="text-decoration: none;">Tap BPM</a> ·

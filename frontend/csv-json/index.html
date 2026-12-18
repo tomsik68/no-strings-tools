@@ -19,11 +19,12 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "CSV ↔ JSON", "url": "https://nostrings.tools/csv-json/", "description": "Convert CSV to JSON or back. No upload, no size limits, no signup.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript", "author": {"@type": "Person", "name": "Tomáš Jašek", "url": "https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
-    textarea { width: 100%; height: 200px; font-family: monospace; font-size: 12px; border: 1px solid #ddd; border-radius: 4px; padding: 8px; box-sizing: border-box; }
+    textarea { width: 100%; height: 200px; font-family: monospace; font-size: 12px; border: 1px solid light-dark(#ddd, var(--rule)); border-radius: 4px; padding: 8px; box-sizing: border-box; }
     .buttons { display: flex; gap: 8px; margin: 12px 0; }
-    .error { background: #ffcdd2; color: #a4161a; padding: 12px; border-radius: 4px; margin-bottom: 12px; }
-    .pane-label { font-size: 12px; font-weight: 600; color: #465065; margin-bottom: 4px; }
+    .error { background: light-dark(#ffcdd2, var(--tint-red)); color: var(--red); padding: 12px; border-radius: 4px; margin-bottom: 12px; }
+    .pane-label { font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
   </style>
 </head>
 <body class="w3-light-grey">
@@ -46,7 +47,7 @@
     <textarea id="output" aria-label="Output" readonly spellcheck="false"></textarea>
   </div>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Frequently asked questions</h2>
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>How do I convert CSV to JSON?</summary>
@@ -62,7 +63,7 @@
       </details>
     </section>
 
-    <section style="margin-top: 32px; padding-top: 24px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 24px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Related tools</h2>
       <p class="w3-small w3-text-grey">
         <a href="../json-beautifier/" class="w3-text-blue" style="text-decoration: none;">JSON Beautifier</a> ·

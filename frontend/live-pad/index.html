@@ -19,27 +19,28 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Live Pad","url":"https://nostrings.tools/live-pad/","description":"Real-time shared scratchpad between devices. Peer-to-peer, no server, no account. Vanishes when you close the tab.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"Requires JavaScript","author":{"@type":"Person","name":"Tomáš Jašek","url":"https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
     .card { max-width: 560px; margin: 0 auto; }
     .panel { margin-bottom: 12px; }
-    .how-it-works { background: #e0f2f1; border-left: 4px solid #006064; border-radius: 0 8px 8px 0; padding: 12px 16px; font-size: 13px; color: #465065; line-height: 1.7; margin-bottom: 22px; }
+    .how-it-works { background: light-dark(#e0f2f1, var(--tint-green)); border-left: 4px solid light-dark(#006064, var(--green)); border-radius: 0 8px 8px 0; padding: 12px 16px; font-size: 13px; color: var(--muted); line-height: 1.7; margin-bottom: 22px; }
     .start-btns { display: flex; gap: 12px; flex-wrap: wrap; }
     .start-btns button { flex: 1; padding: 14px 10px; border-radius: 8px; border: none; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer; }
-    .sync-code-display { font-family: monospace; font-size: 42px; font-weight: 700; letter-spacing: 10px; text-align: center; padding: 20px 0 12px; color: #0e1525; }
+    .sync-code-display { font-family: monospace; font-size: 42px; font-weight: 700; letter-spacing: 10px; text-align: center; padding: 20px 0 12px; color: var(--ink); }
     .copy-row { display: flex; justify-content: center; gap: 8px; margin-bottom: 18px; }
     .copy-btn { font-size: 13px; cursor: pointer; }
     .join-row { display: flex; gap: 8px; margin-top: 6px; }
-    .join-row input { flex: 1; min-width: 0; padding: 11px 14px; border: 2px solid #ccc; border-radius: 8px; font-size: 20px; font-family: monospace; letter-spacing: 6px; text-transform: uppercase; text-align: center; }
-    .join-row input:focus { outline: none; border-color: #006064; }
+    .join-row input { flex: 1; min-width: 0; padding: 11px 14px; border: 2px solid light-dark(#ccc, var(--rule)); border-radius: 8px; font-size: 20px; font-family: monospace; letter-spacing: 6px; text-transform: uppercase; text-align: center; }
+    .join-row input:focus { outline: none; border-color: light-dark(#006064, var(--green)); }
     .join-row button { padding: 11px 20px; border-radius: 8px; border: none; background: #006064; color: white; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer; }
     .join-row button:hover { background: #004d40; }
     .status { margin-top: 14px; padding: 11px 14px; border-radius: 8px; font-size: 14px; }
-    .status.info { background: #e0f2f1; color: #006064; }
-    .status.success { background: #e8f5e9; color: #146c2e; }
-    .status.error { background: #ffebee; color: #a4161a; }
-    #pad { width: 100%; min-height: 320px; font-family: inherit; font-size: 15px; line-height: 1.6; border: 2px solid #e0e0e0; border-radius: 8px; padding: 14px; box-sizing: border-box; resize: vertical; outline: none; }
-    #pad:focus { border-color: #006064; }
-    .field-label { font-size: 14px; color: #465065; font-weight: 700; margin-bottom: 6px; display: block; }
+    .status.info { background: light-dark(#e0f2f1, var(--tint-green)); color: light-dark(#006064, var(--green)); }
+    .status.success { background: light-dark(#e8f5e9, var(--tint-green)); color: var(--green); }
+    .status.error { background: light-dark(#ffebee, var(--tint-red)); color: var(--red); }
+    #pad { width: 100%; min-height: 320px; font-family: inherit; font-size: 15px; line-height: 1.6; border: 2px solid light-dark(#e0e0e0, var(--rule)); border-radius: 8px; padding: 14px; box-sizing: border-box; resize: vertical; outline: none; }
+    #pad:focus { border-color: light-dark(#006064, var(--green)); }
+    .field-label { font-size: 14px; color: var(--muted); font-weight: 700; margin-bottom: 6px; display: block; }
   </style>
 </head>
 <body class="w3-light-grey">
@@ -90,7 +91,7 @@
       </div>
     </div>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Frequently asked questions</h2>
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>How do I share text between my phone and PC?</summary>
@@ -106,7 +107,7 @@
       </details>
     </section>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Related tools</h2>
       <p class="w3-small w3-text-grey">
         <a href="../data-sync/" class="w3-text-blue" style="text-decoration: none;">Data Sync</a> ·

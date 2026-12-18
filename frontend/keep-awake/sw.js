@@ -1,6 +1,6 @@
 // Offline cache for this app only. Serves from cache, refreshes in the background.
-const CACHE = 'keep-awake-v2';
-const FILES = ['./', './app.js', '../icon-192.png', '../shared/theme.css',
+const CACHE = 'keep-awake-v3';
+const FILES = ['./', './app.js', '../icon-192.png', '../shared/theme.css', '../shared/theme.js',
   'https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css'];
 
 self.addEventListener('install', e => {

@@ -19,14 +19,15 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Signal Mirror", "url": "https://nostrings.tools/signal-mirror/", "description": "Calculate signal mirror angles and performance. Useful for outdoor communication and navigation.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript", "author": {"@type": "Person", "name": "Tomáš Jašek", "url": "https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
-    input { width: 100%; padding: 8px; margin-bottom: 12px; border: 1px solid #ddd; border-radius: 4px; }
+    input { width: 100%; padding: 8px; margin-bottom: 12px; border: 1px solid light-dark(#ddd, var(--rule)); border-radius: 4px; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .result { background: #f5f5f5; padding: 16px; border-radius: 8px; margin-top: 16px; }
-    .result-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #ddd; }
+    .result { background: light-dark(#f5f5f5, var(--soft)); padding: 16px; border-radius: 8px; margin-top: 16px; }
+    .result-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid light-dark(#ddd, var(--rule)); }
     .result-row:last-child { border-bottom: none; }
     .result-value { font-weight: bold; }
-    .diagram { background: #f0f8ff; padding: 12px; border-radius: 4px; margin-top: 12px; border-left: 4px solid #2196f3; font-size: 12px; line-height: 1.6; }
+    .diagram { background: light-dark(#f0f8ff, var(--tint-blue)); padding: 12px; border-radius: 4px; margin-top: 12px; border-left: 4px solid #2196f3; font-size: 12px; line-height: 1.6; }
   </style>
 </head>
 <body class="w3-light-grey">
@@ -36,19 +37,19 @@
     <p class="w3-text-grey w3-small">Calculate with this free signal mirror calculator directly in your browser. No signup, no ads, no tracking — works offline.</p>
     <div class="grid-2">
       <div>
-        <label for="sun-angle" style="font-size: 12px; color: #465065;">Sun Angle from Horizon (°)</label>
+        <label for="sun-angle" style="font-size: 12px; color: var(--muted);">Sun Angle from Horizon (°)</label>
         <input id="sun-angle" type="number" value="45" min="0" max="90" />
       </div>
       <div>
-        <label for="distance" style="font-size: 12px; color: #465065;">Distance to Target (km)</label>
+        <label for="distance" style="font-size: 12px; color: var(--muted);">Distance to Target (km)</label>
         <input id="distance" type="number" value="10" min="1" />
       </div>
       <div>
-        <label for="mirror-size" style="font-size: 12px; color: #465065;">Mirror Size (cm)</label>
+        <label for="mirror-size" style="font-size: 12px; color: var(--muted);">Mirror Size (cm)</label>
         <input id="mirror-size" type="number" value="10" min="1" />
       </div>
       <div>
-        <label for="observer-angle" style="font-size: 12px; color: #465065;">Observer Angle (°)</label>
+        <label for="observer-angle" style="font-size: 12px; color: var(--muted);">Observer Angle (°)</label>
         <input id="observer-angle" type="number" value="30" min="0" max="90" />
       </div>
     </div>
@@ -57,7 +58,7 @@
       <strong>💡 Tip:</strong> Position mirror so sun reflects directly at target. Adjust angle to create 1-2 second flashes. Visible up to 160 km away on clear days.
     </div>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Frequently asked questions</h2>
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>How does a signal mirror work?</summary>
@@ -73,7 +74,7 @@
       </details>
     </section>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Related tools</h2>
       <p class="w3-small w3-text-grey">
         <a href="../knot-guide/" class="w3-text-blue" style="text-decoration: none;">Knot Guide</a> ·

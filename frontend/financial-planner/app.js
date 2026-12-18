@@ -224,7 +224,7 @@ function renderSankeySVG(layout) {
     const color = KIND_COLOR[f.kind];
     const path = ribbon(leftX, f.y0, f.y1, centerX0, f.cy0, f.cy1);
     const short = f.y1 - f.y0 < 14;
-    const label = short ? '' : `<text x="${leftX - 6}" y="${(f.y0 + f.y1) / 2}" text-anchor="end" font-size="11" dy="-2">${nst.esc(f.label)}</text><text x="${leftX - 6}" y="${(f.y0 + f.y1) / 2}" text-anchor="end" font-size="10" fill="#666" dy="10">${money(f.amount)}</text>`;
+    const label = short ? '' : `<text x="${leftX - 6}" y="${(f.y0 + f.y1) / 2}" text-anchor="end" font-size="11" dy="-2">${nst.esc(f.label)}</text><text x="${leftX - 6}" y="${(f.y0 + f.y1) / 2}" text-anchor="end" font-size="10" style="fill:light-dark(#666,var(--muted))" dy="10">${money(f.amount)}</text>`;
     return `<path d="${path}" fill="${color}" fill-opacity="0.5"><title>${nst.esc(f.label)}: ${money(f.amount)}</title></path>${label}`;
   }).join('');
 
@@ -232,17 +232,17 @@ function renderSankeySVG(layout) {
     const color = KIND_COLOR[f.kind];
     const path = ribbon(centerX1, f.cy0, f.cy1, rightX, f.y0, f.y1);
     const short = f.y1 - f.y0 < 14;
-    const label = short ? '' : `<text x="${rightX + 6}" y="${(f.y0 + f.y1) / 2}" text-anchor="start" font-size="11" dy="-2">${nst.esc(f.label)}</text><text x="${rightX + 6}" y="${(f.y0 + f.y1) / 2}" text-anchor="start" font-size="10" fill="#666" dy="10">${money(f.amount)}</text>`;
+    const label = short ? '' : `<text x="${rightX + 6}" y="${(f.y0 + f.y1) / 2}" text-anchor="start" font-size="11" dy="-2">${nst.esc(f.label)}</text><text x="${rightX + 6}" y="${(f.y0 + f.y1) / 2}" text-anchor="start" font-size="10" style="fill:light-dark(#666,var(--muted))" dy="10">${money(f.amount)}</text>`;
     return `<path d="${path}" fill="${color}" fill-opacity="0.5"><title>${nst.esc(f.label)}: ${money(f.amount)}</title></path>${label}`;
   }).join('');
 
   const shortfall = leftShortfall ? `<rect x="${centerX0 - 4}" y="${leftShortfall.cy0}" width="4" height="${leftShortfall.cy1 - leftShortfall.cy0}" fill="#e57373"><title>Shortfall: ${money(leftShortfall.amount)}</title></rect>` : '';
   const surplus = rightSurplus ? `<rect x="${centerX1}" y="${rightSurplus.cy0}" width="4" height="${rightSurplus.cy1 - rightSurplus.cy0}" fill="#bdbdbd"><title>Unallocated: ${money(rightSurplus.amount)}</title></rect>` : '';
-  const leftEmpty = leftFlows.length === 0 ? `<text x="${leftX}" y="${H / 2}" font-size="12" font-style="italic" fill="#999">No income yet</text>` : '';
-  const rightEmpty = rightFlows.length === 0 ? `<text x="${rightX}" y="${H / 2}" text-anchor="end" font-size="12" font-style="italic" fill="#999">No payments yet</text>` : '';
+  const leftEmpty = leftFlows.length === 0 ? `<text x="${leftX}" y="${H / 2}" font-size="12" font-style="italic" style="fill:light-dark(#999,var(--muted))">No income yet</text>` : '';
+  const rightEmpty = rightFlows.length === 0 ? `<text x="${rightX}" y="${H / 2}" text-anchor="end" font-size="12" font-style="italic" style="fill:light-dark(#999,var(--muted))">No payments yet</text>` : '';
 
-  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;max-height:340px;">
-    <rect x="${centerX0}" y="${centerY0}" width="${centerX1 - centerX0}" height="${Math.max(centerY1 - centerY0, 1)}" fill="#555" />
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;max-height:340px;fill:light-dark(#000,var(--ink));">
+    <rect x="${centerX0}" y="${centerY0}" width="${centerX1 - centerX0}" height="${Math.max(centerY1 - centerY0, 1)}" style="fill:light-dark(#555,var(--edge))" />
     <text x="${(centerX0 + centerX1) / 2}" y="${Math.max(centerY0 - 8, 12)}" text-anchor="middle" font-size="11" font-weight="bold">Month Balance</text>
     ${leftPaths}${rightPaths}${shortfall}${surplus}${leftEmpty}${rightEmpty}
   </svg>`;
@@ -281,7 +281,7 @@ function renderItems() {
     return;
   }
   list.innerHTML = m.items.map(it => `
-    <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #eee;">
+    <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid light-dark(#eee, var(--rule));">
       <input type="checkbox" class="status-cb" data-id="${it.id}" ${it.status === 'done' ? 'checked' : ''} title="Mark done" />
       <span class="w3-tag w3-small ${it.type === 'income' ? 'w3-green' : 'w3-orange'}" style="min-width:60px;text-align:center;">${it.type}</span>
       <span style="flex:1;">${nst.esc(it.name)}${it.recurringId ? ' 🔁' : ''}</span>

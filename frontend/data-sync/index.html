@@ -19,33 +19,34 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Data Sync","url":"https://nostrings.tools/data-sync/","description":"Sync your No Strings Tools data between devices. Peer-to-peer, no server, no account.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"Requires JavaScript","author":{"@type":"Person","name":"Tomáš Jašek","url":"https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
     .card { max-width: 460px; margin: 0 auto; }
     .panel { margin-bottom: 12px; }
-    .how-it-works { background: #f0f7ff; border-left: 4px solid #1565c0; border-radius: 0 8px 8px 0; padding: 12px 16px; font-size: 13px; color: #465065; line-height: 1.7; margin-bottom: 22px; }
+    .how-it-works { background: light-dark(#f0f7ff, var(--tint-blue)); border-left: 4px solid #1565c0; border-radius: 0 8px 8px 0; padding: 12px 16px; font-size: 13px; color: var(--muted); line-height: 1.7; margin-bottom: 22px; }
     .start-btns { display: flex; gap: 12px; flex-wrap: wrap; }
     .start-btns button { flex: 1; padding: 14px 10px; border-radius: 8px; border: none; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer; }
-    .sync-code-display { font-family: monospace; font-size: 42px; font-weight: 700; letter-spacing: 10px; text-align: center; padding: 20px 0 12px; color: #0e1525; }
+    .sync-code-display { font-family: monospace; font-size: 42px; font-weight: 700; letter-spacing: 10px; text-align: center; padding: 20px 0 12px; color: var(--ink); }
     .copy-row { display: flex; justify-content: center; gap: 8px; margin-bottom: 18px; }
     .copy-btn { font-size: 13px; cursor: pointer; }
     .join-row { display: flex; gap: 8px; margin-top: 6px; }
-    .join-row input { flex: 1; min-width: 0; padding: 11px 14px; border: 2px solid #ccc; border-radius: 8px; font-size: 20px; font-family: monospace; letter-spacing: 6px; text-transform: uppercase; text-align: center; }
+    .join-row input { flex: 1; min-width: 0; padding: 11px 14px; border: 2px solid light-dark(#ccc, var(--rule)); border-radius: 8px; font-size: 20px; font-family: monospace; letter-spacing: 6px; text-transform: uppercase; text-align: center; }
     .join-row input:focus { outline: none; border-color: #1565c0; }
     .join-row button { padding: 11px 20px; border-radius: 8px; border: none; background: #1565c0; color: white; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer; }
     .join-row button:hover { background: #0d47a1; }
     .status { margin-top: 14px; padding: 11px 14px; border-radius: 8px; font-size: 14px; }
-    .status.info { background: #e3f2fd; color: #0a4bc2; }
-    .status.success { background: #e8f5e9; color: #146c2e; }
-    .status.error { background: #ffebee; color: #a4161a; }
+    .status.info { background: light-dark(#e3f2fd, var(--tint-blue)); color: var(--blue); }
+    .status.success { background: light-dark(#e8f5e9, var(--tint-green)); color: var(--green); }
+    .status.error { background: light-dark(#ffebee, var(--tint-red)); color: var(--red); }
     .done-icon { font-size: 48px; text-align: center; margin-bottom: 8px; }
-    .done-title { font-size: 22px; font-weight: 700; text-align: center; margin-bottom: 8px; color: #0e1525; }
-    .done-sub { font-size: 14px; color: #465065; text-align: center; line-height: 1.6; margin-bottom: 20px; }
+    .done-title { font-size: 22px; font-weight: 700; text-align: center; margin-bottom: 8px; color: var(--ink); }
+    .done-sub { font-size: 14px; color: var(--muted); text-align: center; line-height: 1.6; margin-bottom: 20px; }
     .done-stats { display: flex; gap: 10px; margin-bottom: 20px; }
-    .done-stat { flex: 1; text-align: center; background: #f5f5f5; border-radius: 8px; padding: 10px; }
-    .done-stat-val { font-size: 24px; font-weight: 700; color: #0e1525; }
-    .done-stat-lbl { font-size: 14px; color: #465065; margin-top: 2px; }
+    .done-stat { flex: 1; text-align: center; background: light-dark(#f5f5f5, var(--soft)); border-radius: 8px; padding: 10px; }
+    .done-stat-val { font-size: 24px; font-weight: 700; color: var(--ink); }
+    .done-stat-lbl { font-size: 14px; color: var(--muted); margin-top: 2px; }
     #again-btn { width: 100%; font-size: 14px; cursor: pointer; }
-    .field-label { font-size: 14px; color: #465065; font-weight: 700; margin-bottom: 6px; display: block; }
+    .field-label { font-size: 14px; color: var(--muted); font-weight: 700; margin-bottom: 6px; display: block; }
   </style>
 </head>
 <body class="w3-light-grey">
@@ -106,7 +107,7 @@
       <button class="nst-btn nst-primary" id="again-btn">↺ Sync again</button>
     </div>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Frequently asked questions</h2>
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>How do I sync data between my phone and computer?</summary>
@@ -118,7 +119,7 @@
       </details>
     </section>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Related tools</h2>
       <p class="w3-small w3-text-grey">
         <a href="../backup/" class="w3-text-blue" style="text-decoration: none;">Backup</a> ·

@@ -19,30 +19,31 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Habit Tracker","url":"https://nostrings.tools/habit-tracker/","description": "Track easily with this free ✅ habit tracker. No signup, no ads, no tracking — works offline.","applicationCategory":"HealthApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"Requires JavaScript","author":{"@type":"Person","name":"Tomáš Jašek","url":"https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
     .card { max-width: 540px; margin: 0 auto; }
     .habit-card {
-      background: white; border-radius: 8px; padding: 14px 16px;
-      margin-bottom: 10px; border: 1px solid #eee;
+      background: var(--paper); border-radius: 8px; padding: 14px 16px;
+      margin-bottom: 10px; border: 1px solid light-dark(#eee, var(--rule));
     }
     .habit-top { display: flex; align-items: center; gap: 12px; }
     .habit-checkbox { width: 22px; height: 22px; cursor: pointer; flex-shrink: 0; }
-    .habit-name { flex: 1; font-size: 15px; font-weight: 600; color: #0e1525; }
-    .habit-name.done { text-decoration: line-through; color: #465065; }
+    .habit-name { flex: 1; font-size: 15px; font-weight: 600; color: var(--ink); }
+    .habit-name.done { text-decoration: line-through; color: var(--muted); }
     .streak { font-size: 13px; white-space: nowrap; }
-    .streak.on { color: #8a4b00; font-weight: 700; }
-    .streak.off { color: #5f697c; }
+    .streak.on { color: light-dark(#8a4b00, var(--amber)); font-weight: 700; }
+    .streak.off { color: light-dark(#5f697c, var(--muted)); }
     .habit-del { cursor: pointer; }
     .dots { display: flex; gap: 3px; margin-top: 10px; flex-wrap: nowrap; }
     .dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
     .dot.done { opacity: 1; }
-    .dot.miss { background: #e8e8e8 !important; }
-    .dot.today { outline: 2px solid #555; outline-offset: 1px; }
+    .dot.miss { background: light-dark(#e8e8e8, var(--soft)) !important; }
+    .dot.today { outline: 2px solid light-dark(#555, var(--ink)); outline-offset: 1px; }
     .add-row { display: flex; gap: 8px; margin-top: 14px; }
-    #new-habit { flex: 1; padding: 9px 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; font-family: inherit; }
+    #new-habit { flex: 1; padding: 9px 12px; border: 1px solid light-dark(#ccc, var(--rule)); border-radius: 6px; font-size: 14px; font-family: inherit; }
     #new-habit:focus { outline: none; border-color: #2196f3; }
-    .empty { text-align: center; color: #465065; padding: 32px 0; font-size: 14px; }
-    .date-label { font-size: 12px; color: #465065; text-align: right; margin-bottom: 8px; }
+    .empty { text-align: center; color: var(--muted); padding: 32px 0; font-size: 14px; }
+    .date-label { font-size: 12px; color: var(--muted); text-align: right; margin-bottom: 8px; }
   </style>
 </head>
 <body class="w3-light-grey">
@@ -59,7 +60,7 @@
       <button id="add-btn" class="w3-button w3-blue w3-round">Add</button>
     </div>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Frequently asked questions</h2>
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>How do I track a daily habit?</summary>
@@ -75,7 +76,7 @@
       </details>
     </section>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Related tools</h2>
       <p class="w3-small w3-text-grey">
         <a href="../reading-log/" class="w3-text-blue" style="text-decoration: none;">Reading Log</a> ·

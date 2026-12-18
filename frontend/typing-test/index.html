@@ -19,23 +19,24 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Typing Test", "url": "https://nostrings.tools/typing-test/", "description": "Measure typing speed (WPM) and accuracy in real-time. Results show your performance — compare sessions to track improvement.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript", "author": {"@type": "Person", "name": "Tomáš Jašek", "url": "https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
     .target-text {
       font-size: 20px;
       line-height: 1.6;
       font-family: "Courier New", monospace;
-      background: white;
-      border: 1px solid #ddd;
+      background: var(--paper);
+      border: 1px solid light-dark(#ddd, var(--rule));
       border-radius: 8px;
       padding: 16px;
       margin: 16px 0;
       user-select: none;
       -webkit-user-select: none;
     }
-    .target-text .ok { color: #146c2e; }
+    .target-text .ok { color: var(--green); }
     .target-text .bad { color: white; background: #d32f2f; border-radius: 2px; }
     .target-text .current { border-left: 2px solid #2196f3; margin-left: -2px; }
-    .live-stats { display: flex; gap: 24px; justify-content: center; font-size: 18px; color: #465065; margin-bottom: 8px; }
+    .live-stats { display: flex; gap: 24px; justify-content: center; font-size: 18px; color: var(--muted); margin-bottom: 8px; }
     .result-num { font-size: 64px; font-weight: bold; font-family: "Courier New", monospace; }
   </style>
 </head>
@@ -74,7 +75,7 @@
       <button id="restart-btn" class="w3-button w3-blue w3-round w3-large">New test</button>
     </div>
 
-    <section style="margin-top: 32px; padding-top: 24px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 24px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-large">Free online typing test</h2>
       <p class="w3-text-grey w3-small">Measure your typing speed and accuracy in words per minute (WPM). Type the shown text for 60 seconds, then see your final WPM and accuracy. No signup, no ads, no tracking — works offline.</p>
 

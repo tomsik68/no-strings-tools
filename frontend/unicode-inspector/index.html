@@ -19,6 +19,7 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Unicode Inspector", "url": "https://nostrings.tools/unicode-inspector/", "description": "Find illegal, invisible and non-printable characters in text: zero-width spaces, non-ASCII and hidden Unicode. Paste text to see every code point.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript", "author": {"@type": "Person", "name": "Tomáš Jašek", "url": "https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
     .char-list {
       display: flex;
@@ -27,18 +28,18 @@
       margin-top: 16px;
     }
     .char-cell {
-      border: 1px solid #ddd;
+      border: 1px solid light-dark(#ddd, var(--rule));
       border-radius: 6px;
       padding: 6px 8px;
       text-align: center;
-      background: white;
+      background: var(--paper);
       min-width: 52px;
     }
-    .char-cell.invisible-char { background: #fff3cd; border-color: #e0a800; }
+    .char-cell.invisible-char { background: light-dark(#fff3cd, var(--tint-amber)); border-color: #e0a800; }
     .char-cell .glyph { font-size: 22px; font-family: "Courier New", monospace; min-height: 26px; }
-    .char-cell .code { font-size: 11px; color: #465065; font-family: "Courier New", monospace; }
-    .char-cell .label { font-size: 10px; color: #8a4b00; }
-    .stats { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 12px; font-size: 14px; color: #465065; }
+    .char-cell .code { font-size: 11px; color: var(--muted); font-family: "Courier New", monospace; }
+    .char-cell .label { font-size: 10px; color: light-dark(#8a4b00, var(--amber)); }
+    .stats { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 12px; font-size: 14px; color: var(--muted); }
   </style>
 </head>
 <body class="w3-light-grey">
@@ -66,7 +67,7 @@
 
     <div class="char-list" id="char-list"></div>
 
-    <section style="margin-top: 32px; padding-top: 24px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 24px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-large">Detect invisible and hidden characters</h2>
       <p class="w3-text-grey w3-small">Paste any text to reveal every Unicode code point, including invisible characters, zero-width spaces, non-printable symbols and unusual whitespace. Useful for debugging, cleaning pasted text or finding hidden characters in strings.</p>
 

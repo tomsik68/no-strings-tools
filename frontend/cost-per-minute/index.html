@@ -19,10 +19,11 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Cost Per Minute Calculator","url":"https://nostrings.tools/cost-per-minute/","description":"Convert a salary or hourly rate into cost per minute, per hour, per day, per month and per year instantly. Based on 40-hour work weeks. Works offline.","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"Requires JavaScript","author":{"@type":"Person","name":"Tomáš Jašek","url":"https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
     #out td { font-variant-numeric: tabular-nums; }
     #out td:last-child { text-align: right; font-weight: 600; }
-    #out tr.hl { background: #e3f2fd; }
+    #out tr.hl { background: light-dark(#e3f2fd, var(--tint-blue)); }
   </style>
 </head>
 <body class="w3-light-grey">
@@ -54,7 +55,7 @@
 
     <p class="w3-text-grey w3-small">Working time: 8 h day · 5-day week · 52 weeks (2,080 h/year). Month = year ÷ 12.</p>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Frequently asked questions</h2>
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>How much do I earn per minute?</summary>
@@ -70,7 +71,7 @@
       </details>
     </section>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Related tools</h2>
       <p class="w3-small w3-text-grey">
         <a href="../bill-splitter/" class="w3-text-blue" style="text-decoration: none;">Bill Splitter</a> ·

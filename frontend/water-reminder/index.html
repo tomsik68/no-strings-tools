@@ -21,17 +21,18 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Drink Water Reminder","url":"https://nostrings.tools/water-reminder/","description": "Use this free 💧 drink water directly in your browser. No signup, no ads, no tracking — works offline.","applicationCategory":"HealthApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"Requires JavaScript","author":{"@type":"Person","name":"Tomáš Jašek","url":"https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
     .card { max-width: 480px; margin: 0 auto; }
     .drops { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 20px 0 12px; }
-    .drop { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #2196f3; background: white; transition: background .15s; }
+    .drop { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #2196f3; background: var(--paper); transition: background .15s; }
     .drop.filled { background: #1976d2; }
     progress { width: 100%; height: 8px; border-radius: 4px; overflow: hidden; display: block; margin: 0 0 10px; }
-    progress::-webkit-progress-bar { background: #e0e0e0; border-radius: 4px; }
+    progress::-webkit-progress-bar { background: light-dark(#e0e0e0, var(--soft)); border-radius: 4px; }
     progress::-webkit-progress-value { background: #1976d2; border-radius: 4px; transition: width .3s; }
     progress::-moz-progress-bar { background: #1976d2; border-radius: 4px; }
-    .count { text-align: center; font-size: 30px; font-weight: 700; color: #0e1525; }
-    .status { text-align: center; color: #465065; font-size: 14px; margin: 6px 0 0; min-height: 20px; }
+    .count { text-align: center; font-size: 30px; font-weight: 700; color: var(--ink); }
+    .status { text-align: center; color: var(--muted); font-size: 14px; margin: 6px 0 0; min-height: 20px; }
     .drink-btn {
       display: block; margin: 28px auto 6px;
       width: 100px; height: 100px; cursor: pointer;
@@ -39,13 +40,13 @@
       transition: transform .1s, box-shadow .1s;
     }
     .drink-btn:active { transform: scale(.92); }
-    .hint { text-align: center; color: #465065; font-size: 12px; }
+    .hint { text-align: center; color: var(--muted); font-size: 12px; }
     #drink-btn { display: flex !important; }
     #undo-btn { display: flex !important; width: fit-content; margin: 10px auto 0; cursor: pointer; font-size: 13px; }
     #undo-btn[hidden] { display: none !important; }
-    .goal-row { display: flex; align-items: center; gap: 10px; justify-content: center; margin-top: 28px; color: #465065; font-size: 14px; }
+    .goal-row { display: flex; align-items: center; gap: 10px; justify-content: center; margin-top: 28px; color: var(--muted); font-size: 14px; }
     .goal-btn { width: 30px; height: 30px; cursor: pointer; font-size: 18px; line-height: 1; display: flex; align-items: center; justify-content: center; }
-    #goal-val { font-weight: 700; color: #0e1525; min-width: 20px; text-align: center; }
+    #goal-val { font-weight: 700; color: var(--ink); min-width: 20px; text-align: center; }
   </style>
 </head>
 <body class="w3-light-grey">
@@ -80,7 +81,7 @@
       glasses
     </div>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Frequently asked questions</h2>
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>How much water should I drink?</summary>
@@ -100,7 +101,7 @@
       </details>
     </section>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Related tools</h2>
       <p class="w3-small w3-text-grey">
         <a href="../sleep-calculator/" class="w3-text-blue" style="text-decoration: none;">Sleep Calculator</a> ·

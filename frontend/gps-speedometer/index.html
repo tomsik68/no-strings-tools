@@ -19,16 +19,17 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "GPS Speedometer", "url": "https://nostrings.tools/gps-speedometer/", "description": "Track speed using GPS. See current, average and top speed. Perfect for athletics, driving or testing.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript", "author": {"@type": "Person", "name": "Tomáš Jašek", "url": "https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
-    .speed { text-align: center; font-size: 110px; font-weight: bold; font-family: monospace; margin: 20px 0 0; color: #0e1525; line-height: 1; }
-    .unit { text-align: center; font-size: 18px; color: #465065; margin-bottom: 4px; }
-    .mph { text-align: center; font-size: 15px; color: #465065; font-family: monospace; }
+    .speed { text-align: center; font-size: 110px; font-weight: bold; font-family: monospace; margin: 20px 0 0; color: var(--ink); line-height: 1; }
+    .unit { text-align: center; font-size: 18px; color: var(--muted); margin-bottom: 4px; }
+    .mph { text-align: center; font-size: 15px; color: var(--muted); font-family: monospace; }
     .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
-    .stat-box { background: white; padding: 12px; border-radius: 8px; border-left: 4px solid #2196f3; text-align: center; }
-    .stat-label { font-size: 11px; color: #465065; font-weight: 600; }
+    .stat-box { background: var(--paper); padding: 12px; border-radius: 8px; border-left: 4px solid #2196f3; text-align: center; }
+    .stat-label { font-size: 11px; color: var(--muted); font-weight: 600; }
     .stat-value { font-family: monospace; font-size: 18px; }
     .start-btn { width: 100%; font-size: 16px; margin-top: 16px; }
-    .error { background: #ffcdd2; color: #a4161a; padding: 12px; border-radius: 4px; margin-top: 16px; }
+    .error { background: light-dark(#ffcdd2, var(--tint-red)); color: var(--red); padding: 12px; border-radius: 4px; margin-top: 16px; }
   </style>
 </head>
 <body class="w3-light-grey">
@@ -50,7 +51,7 @@
       <div class="stat-box"><div class="stat-label">GPS accuracy</div><div class="stat-value" id="accuracy"></div></div>
     </div>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Frequently asked questions</h2>
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>How accurate is a GPS speedometer?</summary>
@@ -66,7 +67,7 @@
       </details>
     </section>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Related tools</h2>
       <p class="w3-small w3-text-grey">
         <a href="../one-rep-max/" class="w3-text-blue" style="text-decoration: none;">One Rep Max (1RM)</a> ·

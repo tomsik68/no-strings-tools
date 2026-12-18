@@ -103,7 +103,7 @@ function displayOutput(text) {
 
 function showFeedback(message, type = "success") {
   feedback.textContent = message;
-  feedback.style.color = type === "error" ? "#f44336" : "#4caf50";
+  feedback.style.color = type === "error" ? "light-dark(#f44336, var(--red))" : "light-dark(#4caf50, var(--green))";
   setTimeout(() => {
     feedback.textContent = "";
   }, 3000);

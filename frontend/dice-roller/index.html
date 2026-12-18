@@ -19,6 +19,7 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Dice Roller", "url": "https://nostrings.tools/dice-roller/", "description": "Roll any dice combination. See total and individual results. Perfect for tabletop games.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript", "author": {"@type": "Person", "name": "Tomáš Jašek", "url": "https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
     .dice-buttons {
       display: grid;
@@ -75,14 +76,14 @@
       cursor: pointer;
     }
     .log-list {
-      background-color: #f9f9f9;
+      background-color: light-dark(#f9f9f9, var(--soft));
       border-radius: 4px;
       max-height: 300px;
       overflow-y: auto;
     }
     .log-entry {
       padding: 12px;
-      border-bottom: 1px solid #eee;
+      border-bottom: 1px solid light-dark(#eee, var(--rule));
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -107,10 +108,10 @@
     }
     .log-entry .roll-result {
       font-weight: bold;
-      color: #0e1525;
+      color: var(--ink);
     }
     .log-entry .roll-timestamp {
-      color: #465065;
+      color: var(--muted);
       font-size: 12px;
       text-align: right;
     }
@@ -118,14 +119,14 @@
       padding: 5px 12px;
       font-size: 14px;
       font-weight: 700;
-      color: #465065;
-      background: #eee;
-      border-bottom: 1px solid #ddd;
+      color: var(--muted);
+      background: light-dark(#eee, var(--soft));
+      border-bottom: 1px solid light-dark(#ddd, var(--rule));
     }
     .log-empty {
       padding: 20px;
       text-align: center;
-      color: #465065;
+      color: var(--muted);
     }
   </style>
 </head>
@@ -161,7 +162,7 @@
       </div>
     </div>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Frequently asked questions</h2>
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>How do I roll a d20 online?</summary>
@@ -173,7 +174,7 @@
       </details>
     </section>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Related tools</h2>
       <p class="w3-small w3-text-grey">
         <a href="../random-picker/" class="w3-text-blue" style="text-decoration: none;">Random Picker</a> ·

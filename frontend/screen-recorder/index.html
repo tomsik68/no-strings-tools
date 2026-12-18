@@ -19,14 +19,15 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Screen Recorder", "url": "https://nostrings.tools/screen-recorder/", "description": "Record your screen with audio. Perfect for tutorials, screencasts or documentation. Download as video.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript", "author": {"@type": "Person", "name": "Tomáš Jašek", "url": "https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
     .record-btn { width: 100%; font-size: 20px; margin-top: 16px; }
     .preview-btn { width: 100%; font-size: 15px; margin-top: 8px; }
     video { width: 100%; border-radius: 8px; background: #000; margin-top: 16px; }
     .download-btn { width: 100%; font-size: 16px; margin-top: 8px; }
-    .rec-indicator { text-align: center; color: #a4161a; font-weight: bold; margin-top: 12px; font-size: 15px; }
-    .hint { background: #fff3cd; color: #856404; padding: 12px; border-radius: 4px; margin-top: 16px; }
-    .error { background: #ffcdd2; color: #a4161a; padding: 12px; border-radius: 4px; margin-top: 16px; }
+    .rec-indicator { text-align: center; color: var(--red); font-weight: bold; margin-top: 12px; font-size: 15px; }
+    .hint { background: light-dark(#fff3cd, var(--tint-amber)); color: light-dark(#856404, var(--amber)); padding: 12px; border-radius: 4px; margin-top: 16px; }
+    .error { background: light-dark(#ffcdd2, var(--tint-red)); color: var(--red); padding: 12px; border-radius: 4px; margin-top: 16px; }
   </style>
 </head>
 <body class="w3-light-grey">
@@ -55,7 +56,7 @@
     <video id="playback" style="display: none;" playsinline></video>
     <a id="download-link" class="w3-button w3-green w3-round download-btn nst-btn nst-primary" style="display: none;">⬇️ Download recording</a>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Frequently asked questions</h2>
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>How do I record my screen without software?</summary>
@@ -71,7 +72,7 @@
       </details>
     </section>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Related tools</h2>
       <p class="w3-small w3-text-grey">
         <a href="../voice-recorder/" class="w3-text-blue" style="text-decoration: none;">Voice Recorder</a> ·

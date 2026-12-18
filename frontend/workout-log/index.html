@@ -19,29 +19,30 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Workout Log","url":"https://nostrings.tools/workout-log/","description": "Log and review with this free 🏋️ workout log. No signup, no ads, no tracking — works offline.","applicationCategory":"HealthApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"Requires JavaScript","author":{"@type":"Person","name":"Tomáš Jašek","url":"https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
     .card { max-width: 520px; margin: 0 auto; }
     .day-block { margin-bottom: 16px; }
-    .day-heading { font-size: 14px; font-weight: 700; color: #465065; padding: 6px 14px; background: #eee; border-radius: 6px 6px 0 0; }
-    .exercise-row { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: white; border-bottom: 1px solid #f0f0f0; }
+    .day-heading { font-size: 14px; font-weight: 700; color: var(--muted); padding: 6px 14px; background: light-dark(#eee, var(--soft)); border-radius: 6px 6px 0 0; }
+    .exercise-row { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: var(--paper); border-bottom: 1px solid light-dark(#f0f0f0, var(--rule)); }
     .exercise-row:last-child { border-bottom: none; border-radius: 0 0 6px 6px; }
-    .exercise-name { font-size: 14px; font-weight: 600; color: #0e1525; flex: 1; }
-    .exercise-sets { font-size: 13px; color: #465065; flex-shrink: 0; }
+    .exercise-name { font-size: 14px; font-weight: 600; color: var(--ink); flex: 1; }
+    .exercise-sets { font-size: 13px; color: var(--muted); flex-shrink: 0; }
     .del-entry { cursor: pointer; }
-    .add-form { margin-top: 16px; background: white; border-radius: 8px; padding: 16px; border: 1px solid #eee; }
-    .form-title { font-size: 14px; font-weight: 700; color: #465065; margin-bottom: 10px; }
+    .add-form { margin-top: 16px; background: var(--paper); border-radius: 8px; padding: 16px; border: 1px solid light-dark(#eee, var(--rule)); }
+    .form-title { font-size: 14px; font-weight: 700; color: var(--muted); margin-bottom: 10px; }
     .form-row { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 8px; align-items: end; }
     @media (max-width: 480px) { .form-row { grid-template-columns: 1fr 1fr; } }
     .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-    .field label { font-size: 14px; color: #465065; font-weight: 700; }
-    .field input { padding: 8px 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; font-family: inherit; width: 100%; min-width: 0; box-sizing: border-box; }
+    .field label { font-size: 14px; color: var(--muted); font-weight: 700; }
+    .field input { padding: 8px 10px; border: 1px solid light-dark(#ccc, var(--rule)); border-radius: 6px; font-size: 14px; font-family: inherit; width: 100%; min-width: 0; box-sizing: border-box; }
     .field input:focus { outline: none; border-color: #f57c00; }
     .add-row { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
     .date-field { display: flex; flex-direction: column; gap: 4px; }
-    .date-field label { font-size: 14px; color: #465065; font-weight: 700; }
-    .date-field input { padding: 7px 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 13px; font-family: inherit; }
+    .date-field label { font-size: 14px; color: var(--muted); font-weight: 700; }
+    .date-field input { padding: 7px 10px; border: 1px solid light-dark(#ccc, var(--rule)); border-radius: 6px; font-size: 13px; font-family: inherit; }
     .date-field input:focus { outline: none; border-color: #f57c00; }
-    .empty { text-align: center; color: #465065; padding: 32px 0; font-size: 14px; }
+    .empty { text-align: center; color: var(--muted); padding: 32px 0; font-size: 14px; }
   </style>
 </head>
 <body class="w3-light-grey">
@@ -89,7 +90,7 @@
       </div>
     </div>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Frequently asked questions</h2>
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>How do I track my workouts?</summary>
@@ -105,7 +106,7 @@
       </details>
     </section>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Related tools</h2>
       <p class="w3-small w3-text-grey">
         <a href="../pace-calculator/" class="w3-text-blue" style="text-decoration: none;">Pace Calculator</a> ·

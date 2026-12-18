@@ -19,14 +19,15 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Where Am I", "url": "https://nostrings.tools/where-am-i/", "description": "Show your GPS coordinates and location. Get latitude and longitude instantly on any device.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript", "author": {"@type": "Person", "name": "Tomáš Jašek", "url": "https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
-    .coords { text-align: center; font-family: monospace; font-size: 26px; font-weight: bold; margin: 24px 0 8px; color: #0e1525; word-break: break-all; }
+    .coords { text-align: center; font-family: monospace; font-size: 26px; font-weight: bold; margin: 24px 0 8px; color: var(--ink); word-break: break-all; }
     .detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-top: 16px; }
-    .detail-box { background: white; padding: 12px; border-radius: 8px; border-left: 4px solid #2196f3; }
-    .detail-label { font-size: 11px; color: #465065; font-weight: 600; }
+    .detail-box { background: var(--paper); padding: 12px; border-radius: 8px; border-left: 4px solid #2196f3; }
+    .detail-label { font-size: 11px; color: var(--muted); font-weight: 600; }
     .detail-value { font-family: monospace; font-size: 15px; }
     .action-btn { width: 100%; font-size: 16px; margin-top: 16px; }
-    .error { background: #ffcdd2; color: #a4161a; padding: 12px; border-radius: 4px; margin-top: 16px; }
+    .error { background: light-dark(#ffcdd2, var(--tint-red)); color: var(--red); padding: 12px; border-radius: 4px; margin-top: 16px; }
   </style>
 </head>
 <body class="w3-light-grey">
@@ -51,7 +52,7 @@
     </div>
   </div>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Frequently asked questions</h2>
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>What are my GPS coordinates?</summary>
@@ -67,7 +68,7 @@
       </details>
     </section>
 
-    <section style="margin-top: 32px; padding-top: 24px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 24px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Related tools</h2>
       <p class="w3-small w3-text-grey">
         <a href="../gps-speedometer/" class="w3-text-blue" style="text-decoration: none;">GPS Speedometer</a> ·

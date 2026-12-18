@@ -19,26 +19,27 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "PDF Merger", "url": "https://nostrings.tools/pdf-merger/", "description": "Merge multiple PDFs into one. Your files stay on your device, no upload, no size limits.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript", "author": {"@type": "Person", "name": "Tomáš Jašek", "url": "https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
   <style>
     .drop-zone {
       display: block;
-      border: 2px dashed #aaa;
+      border: 2px dashed light-dark(#aaa, var(--rule));
       border-radius: 12px;
       padding: 40px 16px;
       text-align: center;
-      color: #465065;
+      color: var(--muted);
       cursor: pointer;
       margin-top: 12px;
     }
-    .drop-zone.dragover { border-color: #2196f3; background: #e3f2fd; }
+    .drop-zone.dragover { border-color: #2196f3; background: light-dark(#e3f2fd, var(--tint-blue)); }
     .file-row {
       display: flex;
       gap: 8px;
       align-items: center;
       padding: 8px 12px;
-      background: white;
-      border: 1px solid #ddd;
+      background: var(--paper);
+      border: 1px solid light-dark(#ddd, var(--rule));
       border-radius: 8px;
       margin-top: 8px;
     }
@@ -65,7 +66,7 @@
       <button id="merge-btn" class="w3-button w3-green w3-round w3-large" style="display: none;">Merge &amp; download</button>
     </div>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Frequently asked questions</h2>
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>How do I combine PDF files into one?</summary>
@@ -81,7 +82,7 @@
       </details>
     </section>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Related tools</h2>
       <p class="w3-small w3-text-grey">
         <a href="../pdf-tiler/" class="w3-text-blue" style="text-decoration: none;">PDF Tiler</a> ·

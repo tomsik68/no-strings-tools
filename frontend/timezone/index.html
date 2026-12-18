@@ -19,6 +19,7 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Timezone", "url": "https://nostrings.tools/timezone/", "description": "Convert meeting times, flight times and deadlines between timezones instantly. See time in both zones side-by-side.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript", "author": {"@type": "Person", "name": "Tomáš Jašek", "url": "https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
     .timezone-select-wrapper {
       position: relative;
@@ -28,15 +29,15 @@
     .timezone-input {
       width: 100%;
       padding: 8px;
-      border: 1px solid #ccc;
+      border: 1px solid light-dark(#ccc, var(--rule));
       border-radius: 4px;
       font-size: 16px;
     }
     .timezone-dropdown {
       display: none;
       position: absolute;
-      background-color: white;
-      border: 1px solid #ccc;
+      background-color: var(--paper);
+      border: 1px solid light-dark(#ccc, var(--rule));
       border-top: none;
       width: 100%;
       max-height: 200px;
@@ -51,7 +52,7 @@
       cursor: pointer;
     }
     .timezone-option:hover {
-      background-color: #f0f0f0;
+      background-color: light-dark(#f0f0f0, var(--soft));
     }
     .timezone-option.selected {
       background-color: #0062cc;
@@ -116,7 +117,7 @@
     </div>
   </div>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Frequently asked questions</h2>
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>How do I convert a time between time zones?</summary>
@@ -132,7 +133,7 @@
       </details>
     </section>
 
-    <section style="margin-top: 32px; padding-top: 24px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 24px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Related tools</h2>
       <p class="w3-small w3-text-grey">
         <a href="../world-clock/" class="w3-text-blue" style="text-decoration: none;">World Clock</a> ·

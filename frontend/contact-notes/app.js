@@ -44,7 +44,7 @@ function render() {
         <div class="section-label">Notes</div>
         <textarea class="notes-area" data-id="${c.id}" placeholder="Anything useful — preferences, allergies, things they mentioned…">${nst.esc(c.notes || '')}</textarea>
         <div class="section-label">Gift ideas</div>
-        ${giftsHtml || '<div style="color:#5f697c;font-size:13px;padding:4px 0;">No ideas yet.</div>'}
+        ${giftsHtml || '<div style="color:light-dark(#5f697c, var(--muted));font-size:13px;padding:4px 0;">No ideas yet.</div>'}
         <div class="gift-add-row">
           <input class="gift-input" data-contact-id="${c.id}" type="text" placeholder="Add a gift idea…" autocomplete="off" />
           <button class="gift-add-btn w3-button w3-round nst-btn nst-primary" data-contact-id="${c.id}" style="font-size:13px;padding:6px 12px;">Add</button>

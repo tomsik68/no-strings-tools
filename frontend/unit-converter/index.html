@@ -19,15 +19,16 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Unit Converter", "url": "https://nostrings.tools/unit-converter/", "description": "Convert length, weight, temperature, volume and more instantly. Switch between metric and imperial, no refresh needed.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript", "author": {"@type": "Person", "name": "Tomáš Jašek", "url": "https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
     .input-row { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 12px; margin-bottom: 12px; }
     .input-row > * { min-width: 0; width: 100%; }
-    input { padding: 8px; font-family: monospace; border: 1px solid #ddd; border-radius: 4px; }
-    select { padding: 8px; border: 1px solid #ddd; border-radius: 4px; }
+    input { padding: 8px; font-family: monospace; border: 1px solid light-dark(#ddd, var(--rule)); border-radius: 4px; }
+    select { padding: 8px; border: 1px solid light-dark(#ddd, var(--rule)); border-radius: 4px; }
     .unit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
-    .unit-box { background: white; padding: 12px; border-radius: 8px; border-left: 4px solid #2196f3; }
-    .unit-label { font-size: 11px; color: #465065; font-weight: 600; margin-bottom: 4px; }
-    .unit-value { font-family: monospace; font-size: 14px; word-break: break-all; color: #0e1525; }
+    .unit-box { background: var(--paper); padding: 12px; border-radius: 8px; border-left: 4px solid #2196f3; }
+    .unit-label { font-size: 11px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+    .unit-value { font-family: monospace; font-size: 14px; word-break: break-all; color: var(--ink); }
   </style>
 </head>
 <body class="w3-light-grey">
@@ -45,7 +46,7 @@
     <div class="unit-grid" id="results"></div>
   </div>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Frequently asked questions</h2>
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>How do I convert cm to inches?</summary>
@@ -61,7 +62,7 @@
       </details>
     </section>
 
-    <section style="margin-top: 32px; padding-top: 24px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 24px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Related tools</h2>
       <p class="w3-small w3-text-grey">
         <a href="../size-converter/" class="w3-text-blue" style="text-decoration: none;">Size Converter</a> ·

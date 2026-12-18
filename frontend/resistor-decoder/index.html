@@ -19,6 +19,7 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Resistor Decoder", "url": "https://nostrings.tools/resistor-decoder/", "description": "Identify resistor values from color bands. Supports 4-band, 5-band and 6-band resistors.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript", "author": {"@type": "Person", "name": "Tomáš Jašek", "url": "https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
     .color-name {
       font-weight: 600;
@@ -33,14 +34,14 @@
       gap: 8px;
       margin: 24px 0;
       padding: 20px;
-      background-color: #f5f5f5;
+      background-color: light-dark(#f5f5f5, var(--soft));
       border-radius: 8px;
     }
     .band {
       width: 30px;
       height: 120px;
       border-radius: 4px;
-      border: 2px solid #ddd;
+      border: 2px solid light-dark(#ddd, var(--rule));
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -66,7 +67,7 @@
       line-height: 1.2;
       font-size: 11px;
       font-weight: 600;
-      color: #465065;
+      color: var(--muted);
     }
     .color-grid {
       display: grid;
@@ -78,7 +79,7 @@
       width: 100%;
       aspect-ratio: 1;
       border-radius: 6px;
-      border: 2px solid #ddd;
+      border: 2px solid light-dark(#ddd, var(--rule));
       cursor: pointer;
       transition: all 0.2s ease;
       display: flex;
@@ -89,7 +90,7 @@
     }
     .color-option:hover {
       transform: scale(1.05);
-      border-color: #333;
+      border-color: light-dark(#333, var(--ink));
     }
     .color-option.light-text {
       color: white;
@@ -100,19 +101,19 @@
     .result {
       margin-top: 24px;
       padding: 20px;
-      background-color: #e8f5e9;
+      background-color: light-dark(#e8f5e9, var(--tint-green));
       border-radius: 8px;
       text-align: center;
     }
     .result-value {
       font-size: 32px;
       font-weight: bold;
-      color: #146c2e;
+      color: var(--green);
       font-family: monospace;
     }
     .result-tolerance {
       font-size: 14px;
-      color: #465065;
+      color: var(--muted);
       margin-top: 8px;
     }
     .mode-buttons {
@@ -151,7 +152,7 @@
       <div class="result-tolerance" id="result-tolerance"></div>
     </div>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Frequently asked questions</h2>
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>How do I read resistor color codes?</summary>
@@ -167,7 +168,7 @@
       </details>
     </section>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Related tools</h2>
       <p class="w3-small w3-text-grey">
         <a href="../led-resistor/" class="w3-text-blue" style="text-decoration: none;">LED Resistor</a> ·

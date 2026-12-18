@@ -19,6 +19,7 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Compass", "url": "https://nostrings.tools/compass/", "description": "Use your device compass to navigate. Get bearing and direction in real-time.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript", "author": {"@type": "Person", "name": "Tomáš Jašek", "url": "https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
     .compass-container {
       position: relative;
@@ -26,9 +27,9 @@
       height: 280px;
       margin: 30px auto;
       border-radius: 50%;
-      background: white;
+      background: var(--paper);
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
-      border: 3px solid #333;
+      border: 3px solid light-dark(#333, var(--ink));
     }
     .compass-inner {
       position: absolute;
@@ -71,7 +72,7 @@
       width: 20px;
       height: 20px;
       border-radius: 50%;
-      background: #333;
+      background: light-dark(#333, var(--ink));
       left: 50%;
       top: 50%;
       transform: translate(-50%, -50%);
@@ -83,17 +84,17 @@
       font-weight: bold;
       font-family: monospace;
       margin-top: 20px;
-      color: #0e1525;
+      color: var(--ink);
     }
     .direction-display {
       text-align: center;
       font-size: 24px;
-      color: #465065;
+      color: var(--muted);
       margin-top: 8px;
     }
     .permission-message {
       text-align: center;
-      color: #a4161a;
+      color: var(--red);
       margin-top: 20px;
       font-size: 14px;
     }
@@ -127,7 +128,7 @@
     <div class="permission-message" id="permission-message"></div>
     <button id="enable-btn" class="w3-button w3-blue w3-round w3-margin-top" hidden>Enable compass</button>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Frequently asked questions</h2>
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>Does the online compass work on my phone?</summary>
@@ -143,7 +144,7 @@
       </details>
     </section>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Related tools</h2>
       <p class="w3-small w3-text-grey">
         <a href="../compass-logger/" class="w3-text-blue" style="text-decoration: none;">Compass Logger</a> ·

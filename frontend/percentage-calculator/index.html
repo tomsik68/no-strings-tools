@@ -19,10 +19,11 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Percentage", "url": "https://nostrings.tools/percentage-calculator/", "description": "What is X% of Y? X is what percent of Y? Percentage change? Answered instantly, offline, free.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript", "author": {"@type": "Person", "name": "Tomáš Jašek", "url": "https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
-    .calc-row { background: white; padding: 16px; border-radius: 8px; border-left: 4px solid #2196f3; margin-top: 16px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 15px; }
-    .calc-row input { width: 90px; font-size: 15px; border: 1px solid #ddd; border-radius: 4px; padding: 8px; text-align: right; }
-    .calc-result { font-weight: bold; font-size: 18px; color: #0a4bc2; margin-left: auto; font-family: monospace; }
+    .calc-row { background: var(--paper); padding: 16px; border-radius: 8px; border-left: 4px solid #2196f3; margin-top: 16px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 15px; }
+    .calc-row input { width: 90px; font-size: 15px; border: 1px solid light-dark(#ddd, var(--rule)); border-radius: 4px; padding: 8px; text-align: right; }
+    .calc-result { font-weight: bold; font-size: 18px; color: var(--blue); margin-left: auto; font-family: monospace; }
   </style>
 </head>
 <body class="w3-light-grey">
@@ -50,7 +51,7 @@
       <span class="calc-result" id="r3"></span>
     </div>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Frequently asked questions</h2>
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>How do I calculate X% of a number?</summary>
@@ -66,7 +67,7 @@
       </details>
     </section>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Related tools</h2>
       <p class="w3-small w3-text-grey">
         <a href="../unit-price/" class="w3-text-blue" style="text-decoration: none;">Unit Price</a> ·

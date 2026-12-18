@@ -19,19 +19,20 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Speaking Clock", "url": "https://nostrings.tools/speaking-clock/", "description": "Talking clock that reads the time aloud: announce it on demand or automatically every minute or hour. Hands-free and accessible, works offline.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript", "author": {"@type": "Person", "name": "Tomáš Jašek", "url": "https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
     .clock-display {
       font-size: clamp(40px, 15vw, 64px);
       font-weight: bold;
       text-align: center;
       font-family: monospace;
-      color: #0e1525;
+      color: var(--ink);
       margin: 30px 0;
     }
     .date-display {
       text-align: center;
       font-size: 16px;
-      color: #465065;
+      color: var(--muted);
       margin-bottom: 20px;
     }
     .controls {
@@ -44,7 +45,7 @@
     .options {
       margin-top: 20px;
       padding: 16px;
-      background-color: #f5f5f5;
+      background-color: light-dark(#f5f5f5, var(--soft));
       border-radius: 4px;
     }
     .option-group {
@@ -83,7 +84,7 @@
     }
     .interval-control select {
       padding: 6px;
-      border: 1px solid #ccc;
+      border: 1px solid light-dark(#ccc, var(--rule));
       border-radius: 4px;
     }
   </style>
@@ -119,7 +120,7 @@
     </div>
   </div>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Frequently asked questions</h2>
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>Can the clock announce the time?</summary>
@@ -135,7 +136,7 @@
       </details>
     </section>
 
-    <section style="margin-top: 32px; padding-top: 24px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 24px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Related tools</h2>
       <p class="w3-small w3-text-grey">
         <a href="../world-clock/" class="w3-text-blue" style="text-decoration: none;">World Clock</a> ·

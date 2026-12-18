@@ -38,17 +38,17 @@ function testRegex() {
     }
 
     if (matches.length === 0) {
-      results.innerHTML = '<div style="color: #465065;">No matches found</div>';
+      results.innerHTML = '<div style="color: var(--muted);">No matches found</div>';
       return;
     }
 
-    let html = `<div style="margin-bottom: 12px; color: #146c2e; font-weight: 600;">✓ ${matches.length} match${matches.length !== 1 ? "es" : ""}</div>`;
+    let html = `<div style="margin-bottom: 12px; color: var(--green); font-weight: 600;">✓ ${matches.length} match${matches.length !== 1 ? "es" : ""}</div>`;
     html += '<div class="match-list">';
 
     matches.forEach((m, idx) => {
       html += `<div class="match-item">
-        <strong>#${idx + 1}:</strong> "${nst.esc(m.text)}" <span style="color: #465065;">(pos ${m.index})</span>
-        ${m.groups.length > 0 ? `<div style="margin-top: 4px; color: #465065;">Groups: ${m.groups.map((g, i) => `$${i + 1}="${nst.esc(g ?? "")}"`).join(", ")}</div>` : ""}
+        <strong>#${idx + 1}:</strong> "${nst.esc(m.text)}" <span style="color: var(--muted);">(pos ${m.index})</span>
+        ${m.groups.length > 0 ? `<div style="margin-top: 4px; color: var(--muted);">Groups: ${m.groups.map((g, i) => `$${i + 1}="${nst.esc(g ?? "")}"`).join(", ")}</div>` : ""}
       </div>`;
     });
 
@@ -65,7 +65,7 @@ function testRegex() {
     highlightedText += nst.esc(text.substring(cursor));
 
     html += `<h2 class="w3-large" style="margin-top: 16px;">Highlighted Text</h2>
-             <div style="background: white; padding: 12px; border-radius: 4px; border: 1px solid #ddd; font-size: 13px; line-height: 1.6; word-break: break-all;">${highlightedText}</div>`;
+             <div style="background: var(--paper); padding: 12px; border-radius: 4px; border: 1px solid light-dark(#ddd, var(--rule)); font-size: 13px; line-height: 1.6; word-break: break-all;">${highlightedText}</div>`;
 
     results.innerHTML = html;
   } catch (error) {

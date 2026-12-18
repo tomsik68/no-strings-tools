@@ -19,6 +19,7 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Phonetic Alphabet", "url": "https://nostrings.tools/phonetic-alphabet/", "description": "The NATO phonetic (spelling/telephone) alphabet: A for Alpha, B for Bravo, C for Charlie … Z for Zulu. Look up any letter or convert text to code words.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript", "author": {"@type": "Person", "name": "Tomáš Jašek", "url": "https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
     .phonetic-grid {
       display: grid;
@@ -27,7 +28,7 @@
       margin-top: 16px;
     }
     .phonetic-card {
-      background: white;
+      background: var(--paper);
       padding: 12px;
       border-radius: 6px;
       border-left: 4px solid #2196f3;
@@ -35,11 +36,11 @@
     .letter {
       font-weight: bold;
       font-size: 14px;
-      color: #0e1525;
+      color: var(--ink);
     }
     .word {
       font-size: 16px;
-      color: #0a4bc2;
+      color: var(--blue);
       font-weight: 600;
     }
   </style>
@@ -50,7 +51,7 @@
     <h1>NATO Phonetic Alphabet (Alpha Bravo Charlie)</h1>
     <p class="w3-text-grey w3-small">Use this free NATO phonetic alphabet directly in your browser. No signup, no ads, no tracking — works offline.</p><div class="phonetic-grid" id="phonetic-grid"></div>
 
-    <section style="margin-top: 32px; padding-top: 24px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 24px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-large">NATO phonetic alphabet reference</h2>
       <p class="w3-text-grey w3-small">The NATO phonetic alphabet assigns a code word to every letter so names and serials are understood clearly over radio or phone. Scroll down to look up any letter, or type text above to convert it to phonetic spelling. Works offline and without signup.</p>
 

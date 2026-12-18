@@ -19,13 +19,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Subnet Calculator", "url": "https://nostrings.tools/subnet-calculator/", "description": "Calculate subnet masks, CIDR notation and IP ranges. Essential for network design and configuration.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript", "author": {"@type": "Person", "name": "Tomáš Jašek", "url": "https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
-    input { width: 100%; font-family: monospace; font-size: 16px; border: 1px solid #ddd; border-radius: 4px; padding: 10px; box-sizing: border-box; }
+    input { width: 100%; font-family: monospace; font-size: 16px; border: 1px solid light-dark(#ddd, var(--rule)); border-radius: 4px; padding: 10px; box-sizing: border-box; }
     .subnet-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-top: 16px; }
-    .subnet-box { background: white; padding: 12px; border-radius: 8px; border-left: 4px solid #2196f3; }
-    .subnet-label { font-size: 11px; color: #465065; font-weight: 600; margin-bottom: 4px; }
-    .subnet-value { font-family: monospace; font-size: 14px; word-break: break-all; color: #0e1525; }
-    .error { background: #ffcdd2; color: #a4161a; padding: 12px; border-radius: 4px; margin-top: 16px; }
+    .subnet-box { background: var(--paper); padding: 12px; border-radius: 8px; border-left: 4px solid #2196f3; }
+    .subnet-label { font-size: 11px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+    .subnet-value { font-family: monospace; font-size: 14px; word-break: break-all; color: var(--ink); }
+    .error { background: light-dark(#ffcdd2, var(--tint-red)); color: var(--red); padding: 12px; border-radius: 4px; margin-top: 16px; }
   </style>
 </head>
 <body class="w3-light-grey">
@@ -40,7 +41,7 @@
     <div class="error" id="error" style="display: none;"></div>
     <div class="subnet-grid" id="results"></div>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Frequently asked questions</h2>
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>How many hosts are in a /24?</summary>
@@ -56,7 +57,7 @@
       </details>
     </section>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Related tools</h2>
       <p class="w3-small w3-text-grey">
         <a href="../unix-timestamp/" class="w3-text-blue" style="text-decoration: none;">Unix Timestamp Converter</a> ·

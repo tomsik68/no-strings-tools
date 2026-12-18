@@ -50,7 +50,7 @@ function renderTimer() {
   const display = document.getElementById('timer-display');
   display.textContent = fmtTime(r);
   const ratio = totalSeconds > 0 ? r / totalSeconds : 1;
-  display.style.color = r === 0 ? '#c62828' : ratio < 0.2 ? '#d32f2f' : ratio < 0.4 ? '#e65100' : '#222';
+  display.style.color = r === 0 ? 'light-dark(#c62828, var(--red))' : ratio < 0.2 ? 'light-dark(#d32f2f, var(--red))' : ratio < 0.4 ? 'light-dark(#e65100, var(--amber))' : 'light-dark(#222, var(--ink))';
 
   if (isHost) {
     const startBtn = document.getElementById('start-btn');

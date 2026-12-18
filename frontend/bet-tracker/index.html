@@ -19,22 +19,23 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Bet Tracker", "url": "https://nostrings.tools/bet-tracker/", "description": "Track friendly bets between friends: add outcomes, log who bet what, and see each person's payout and net win or loss. Free, no account, works offline.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript", "author": {"@type": "Person", "name": "Tomáš Jašek", "url": "https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
     h2 { font-size: 17px; margin: 24px 0 8px; }
     .add-row { display: flex; gap: 8px; flex-wrap: wrap; }
-    .add-row input, .add-row select { padding: 8px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px; }
+    .add-row input, .add-row select { padding: 8px; border: 1px solid light-dark(#ddd, var(--rule)); border-radius: 4px; font-size: 14px; }
     .add-row input[type=number] { width: 90px; }
-    table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; margin-top: 8px; }
-    th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid #eee; font-size: 14px; }
-    th { font-size: 14px; color: #465065; }
+    table { width: 100%; border-collapse: collapse; background: var(--paper); border-radius: 8px; margin-top: 8px; }
+    th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid light-dark(#eee, var(--rule)); font-size: 14px; }
+    th { font-size: 14px; color: var(--muted); }
     td.num, th.num { text-align: right; font-family: monospace; }
-    .odds { font-weight: bold; color: #0a4bc2; }
+    .odds { font-weight: bold; color: var(--blue); }
     .win-btn { font-size: 12px; }
     .remove-btn { cursor: pointer; }
-    .payout-pos { color: #146c2e; font-weight: bold; }
-    .payout-neg { color: #a4161a; }
-    .banner { padding: 12px; border-radius: 4px; margin-top: 16px; background: #c8e6c9; color: #146c2e; font-weight: bold; }
-    .muted { font-size: 12px; color: #465065; }
+    .payout-pos { color: var(--green); font-weight: bold; }
+    .payout-neg { color: var(--red); }
+    .banner { padding: 12px; border-radius: 4px; margin-top: 16px; background: light-dark(#c8e6c9, var(--tint-green)); color: var(--green); font-weight: bold; }
+    .muted { font-size: 12px; color: var(--muted); }
   </style>
 </head>
 <body class="w3-light-grey">
@@ -88,7 +89,7 @@
       <button id="reset-btn" class="w3-button w3-light-grey w3-round nst-btn" style="display: none;">Reset everything</button>
     </div>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Frequently asked questions</h2>
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>What is this for?</summary>
@@ -100,7 +101,7 @@
       </details>
     </section>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Related tools</h2>
       <p class="w3-small w3-text-grey">
         <a href="../invoice-generator/" class="w3-text-blue" style="text-decoration: none;">Invoice Generator</a> ·

@@ -19,20 +19,21 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Moon Phase", "url": "https://nostrings.tools/moon-phase/", "description": "See the current moon phase and moon position. Useful for photography, gardening or astronomy.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript", "author": {"@type": "Person", "name": "Tomáš Jašek", "url": "https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
     .moon-emoji { font-size: 120px; text-align: center; line-height: 1.2; }
     .phase-name { font-size: 28px; font-weight: bold; text-align: center; }
-    .phase-detail { text-align: center; font-size: 18px; color: #465065; margin-top: 4px; }
+    .phase-detail { text-align: center; font-size: 18px; color: var(--muted); margin-top: 4px; }
     .next-events { display: flex; gap: 12px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
     .next-event {
-      background: #f5f5f5;
+      background: light-dark(#f5f5f5, var(--soft));
       border-radius: 8px;
       padding: 12px 20px;
       text-align: center;
       font-size: 14px;
-      color: #465065;
+      color: var(--muted);
     }
-    .next-event b { display: block; font-size: 16px; color: #0e1525; }
+    .next-event b { display: block; font-size: 16px; color: var(--ink); }
   </style>
 </head>
 <body class="w3-light-grey">
@@ -53,7 +54,7 @@
       <div class="next-event">🌑 Next new moon<b id="next-new"></b></div>
     </div>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Frequently asked questions</h2>
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>What is the moon phase today?</summary>
@@ -69,7 +70,7 @@
       </details>
     </section>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Related tools</h2>
       <p class="w3-small w3-text-grey">
         <a href="../crop-factor/" class="w3-text-blue" style="text-decoration: none;">Crop Factor</a> ·

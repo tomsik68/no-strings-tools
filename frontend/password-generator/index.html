@@ -19,6 +19,7 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Password Generator", "url": "https://nostrings.tools/password-generator/", "description": "Deterministic password generator: derive a strong, unique password for every site from one master password. Nothing stored or sent anywhere.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript", "author": {"@type": "Person", "name": "Tomáš Jašek", "url": "https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
     .password-display {
       background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%);
@@ -81,7 +82,7 @@
       font-weight: 600;
     }
     .copy-feedback {
-      color: #146c2e;
+      color: var(--green);
       font-size: 12px;
       margin-top: 8px;
       min-height: 18px;
@@ -166,7 +167,7 @@
     <div class="copy-feedback" id="copy-feedback"></div>
   </div>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Frequently asked questions</h2>
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>Is my master password sent anywhere?</summary>
@@ -178,7 +179,7 @@
       </details>
     </section>
 
-    <section style="margin-top: 32px; padding-top: 24px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 24px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Related tools</h2>
       <p class="w3-small w3-text-grey">
         <a href="../hash-generator/" class="w3-text-blue" style="text-decoration: none;">Hash Generator</a> ·

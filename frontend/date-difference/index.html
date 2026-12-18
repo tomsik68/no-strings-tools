@@ -19,14 +19,15 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Date Difference", "url": "https://nostrings.tools/date-difference/", "description": "Date difference calculator: pick two dates to see the total days, weeks, and years, months and days between them. Free, instant, works offline.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript", "author": {"@type": "Person", "name": "Tomáš Jašek", "url": "https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
     .date-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .date-row label { font-size: 12px; font-weight: 600; color: #465065; display: block; margin-bottom: 4px; }
-    input[type=date] { width: 100%; font-size: 15px; border: 1px solid #ddd; border-radius: 4px; padding: 8px; box-sizing: border-box; }
+    .date-row label { font-size: 12px; font-weight: 600; color: var(--muted); display: block; margin-bottom: 4px; }
+    input[type=date] { width: 100%; font-size: 15px; border: 1px solid light-dark(#ddd, var(--rule)); border-radius: 4px; padding: 8px; box-sizing: border-box; }
     .result-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-top: 16px; }
-    .result-box { background: white; padding: 12px; border-radius: 8px; border-left: 4px solid #2196f3; }
-    .result-label { font-size: 11px; color: #465065; font-weight: 600; margin-bottom: 4px; }
-    .result-value { font-size: 18px; font-weight: bold; color: #0e1525; }
+    .result-box { background: var(--paper); padding: 12px; border-radius: 8px; border-left: 4px solid #2196f3; }
+    .result-label { font-size: 11px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+    .result-value { font-size: 18px; font-weight: bold; color: var(--ink); }
   </style>
 </head>
 <body class="w3-light-grey">
@@ -53,7 +54,7 @@
       <div class="result-box"><div class="result-label">Calendar breakdown</div><div class="result-value" id="breakdown"></div></div>
     </div>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Frequently asked questions</h2>
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>How many days are there between two dates?</summary>
@@ -65,7 +66,7 @@
       </details>
     </section>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Related tools</h2>
       <p class="w3-small w3-text-grey">
         <a href="../day-counter/" class="w3-text-blue" style="text-decoration: none;">Day Counter</a> ·

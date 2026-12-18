@@ -19,19 +19,20 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Regex Tester", "url": "https://nostrings.tools/regex-tester/", "description": "Test JavaScript regular expressions with live match highlighting. Test against sample text instantly, see all matches and groups.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript", "author": {"@type": "Person", "name": "Tomáš Jašek", "url": "https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
-    textarea { width: 100%; font-family: monospace; padding: 8px; border: 1px solid #ddd; border-radius: 4px; }
+    textarea { width: 100%; font-family: monospace; padding: 8px; border: 1px solid light-dark(#ddd, var(--rule)); border-radius: 4px; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
     .input-group { display: flex; flex-direction: column; }
-    .input-group label { font-size: 12px; color: #465065; margin-bottom: 4px; font-weight: 600; }
+    .input-group label { font-size: 12px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
     .flags { display: flex; gap: 12px; margin: 12px 0; }
     .flag-check { display: flex; align-items: center; gap: 4px; }
     .flag-check input { margin: 0; }
-    .results { background: #f5f5f5; padding: 16px; border-radius: 8px; margin-top: 16px; }
-    .match { background: #ffeb3b; padding: 2px 4px; border-radius: 2px; font-weight: 600; }
-    .error { background: #ffcdd2; color: #a4161a; padding: 12px; border-radius: 4px; }
+    .results { background: light-dark(#f5f5f5, var(--soft)); padding: 16px; border-radius: 8px; margin-top: 16px; }
+    .match { background: #ffeb3b; color: #0e1525; padding: 2px 4px; border-radius: 2px; font-weight: 600; }
+    .error { background: light-dark(#ffcdd2, var(--tint-red)); color: var(--red); padding: 12px; border-radius: 4px; }
     .match-list { max-height: 300px; overflow-y: auto; }
-    .match-item { background: white; padding: 8px; margin-bottom: 4px; border-radius: 4px; border-left: 3px solid #2196f3; font-size: 12px; font-family: monospace; }
+    .match-item { background: var(--paper); padding: 8px; margin-bottom: 4px; border-radius: 4px; border-left: 3px solid #2196f3; font-size: 12px; font-family: monospace; }
   </style>
 </head>
 <body class="w3-light-grey">
@@ -68,7 +69,7 @@
 
     <div class="results" id="results"></div>
 
-    <section style="margin-top: 32px; padding-top: 24px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 24px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-large">Test JavaScript regular expressions online</h2>
       <p class="w3-text-grey w3-small">This free regex tester lets you check JavaScript regular expressions against sample text in real time. Toggle global, case-insensitive and multiline flags and see every match highlighted. Your pattern and text stay in your browser — nothing is uploaded.</p>
 

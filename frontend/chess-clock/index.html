@@ -21,6 +21,7 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Chess Clock", "url": "https://nostrings.tools/chess-clock/", "description": "Online chess clock and chess timer for two players. Tap to end your move and start the opponent's clock. Works offline on phone or desktop.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript", "author": {"@type": "Person", "name": "Tomáš Jašek", "url": "https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
     html, body { height: 100%; margin: 0; }
     .clock { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
@@ -32,8 +33,8 @@
       font-family: "Courier New", monospace;
       font-size: min(13vh, 24vw);
       font-weight: bold;
-      background: #e0e0e0;
-      color: #0e1525;
+      background: light-dark(#e0e0e0, var(--soft));
+      color: var(--ink);
       border: none;
       cursor: pointer;
       user-select: none;
@@ -49,7 +50,7 @@
       justify-content: center;
       align-items: center;
       padding: 8px;
-      background: white;
+      background: var(--paper);
       flex-wrap: wrap;
     }
   </style>

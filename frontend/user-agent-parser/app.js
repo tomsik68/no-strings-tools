@@ -83,7 +83,7 @@ function render() {
   const bot = /bot|crawl|spider|slurp|facebookexternalhit|preview/i.test(ua);
 
   results.innerHTML = `
-    <table class="w3-table" style="background: white; border-radius: 8px;">
+    <table class="w3-table" style="background: var(--paper); border-radius: 8px;">
       ${row("Browser", `${browser.name} ${browser.version}`)}
       ${row("OS", os)}
       ${row("Device", device)}

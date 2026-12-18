@@ -19,22 +19,23 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Contrast Checker", "url": "https://nostrings.tools/contrast-checker/", "description": "Check color contrast and WCAG AA, AAA compliance. Enter two colors and see if they pass accessibility standards.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript", "author": {"@type": "Person", "name": "Tomáš Jašek", "url": "https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
     .color-row { display: flex; gap: 8px; align-items: center; margin-top: 12px; }
-    .color-row input[type="color"] { width: 48px; height: 40px; padding: 2px; border: 1px solid #ccc; border-radius: 6px; cursor: pointer; }
+    .color-row input[type="color"] { width: 48px; height: 40px; padding: 2px; border: 1px solid light-dark(#ccc, var(--rule)); border-radius: 6px; cursor: pointer; }
     .ratio-display {
       font-size: 56px;
       font-weight: bold;
       text-align: center;
       font-family: "Courier New", monospace;
       margin: 16px 0 8px 0;
-      color: #0e1525;
+      color: var(--ink);
     }
     .verdicts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 16px 0; }
     .verdict { border-radius: 6px; padding: 8px; text-align: center; font-weight: 600; color: white; }
     .verdict.pass { background: #2e7d32; }
     .verdict.fail { background: #d32f2f; }
-    .preview { border-radius: 8px; padding: 20px; margin-top: 8px; border: 1px solid #ddd; }
+    .preview { border-radius: 8px; padding: 20px; margin-top: 8px; border: 1px solid light-dark(#ddd, var(--rule)); }
   </style>
 </head>
 <body class="w3-light-grey">
@@ -73,7 +74,7 @@
       <span style="font-size: 24px; font-weight: bold;">Large text (24px bold)</span>
     </div>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Frequently asked questions</h2>
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>What contrast ratio does WCAG require?</summary>
@@ -89,7 +90,7 @@
       </details>
     </section>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Related tools</h2>
       <p class="w3-small w3-text-grey">
         <a href="../colorblind-simulator/" class="w3-text-blue" style="text-decoration: none;">Colorblind Simulator</a> ·

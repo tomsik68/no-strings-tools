@@ -19,10 +19,11 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Random SSID Generator", "url": "https://nostrings.tools/ssid-generator/", "description": "Generate random SSID names for your Wi-Fi network. Free random SSID generator — copy, refresh, and set a new network name instantly. No signup.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript", "author": {"@type": "Person", "name": "Tomáš Jašek", "url": "https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
     .ssid-display {
-      background: white;
-      border: 1px solid #ddd;
+      background: var(--paper);
+      border: 1px solid light-dark(#ddd, var(--rule));
       border-radius: 8px;
       padding: 20px;
       font-family: "Courier New", monospace;
@@ -38,10 +39,10 @@
       gap: 8px;
     }
     .history-item {
-      background: white;
+      background: var(--paper);
       padding: 10px 12px;
       border-radius: 6px;
-      border: 1px solid #eee;
+      border: 1px solid light-dark(#eee, var(--rule));
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -80,7 +81,7 @@
     <h2 class="w3-medium" style="margin-top: 24px;">History</h2>
     <div class="history" id="history"></div>
 
-    <section style="margin-top: 32px; padding-top: 24px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 24px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-large">Random SSID name generator</h2>
       <p class="w3-text-grey w3-small">Use this free random SSID generator to create unique Wi-Fi network names. Each name is built from short, pronounceable fragments so it is easy to read and share. Nothing is stored or uploaded.</p>
 

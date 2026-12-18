@@ -19,17 +19,18 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Eyedropper", "url": "https://nostrings.tools/eyedropper/", "description": "Free online eye dropper tool: pick a color from anywhere on your screen and copy the HEX value.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript", "author": {"@type": "Person", "name": "Tomáš Jašek", "url": "https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
     .pick-btn { width: 100%; font-size: 20px; margin-top: 16px; }
-    .swatch { width: 100%; height: 120px; border-radius: 8px; border: 1px solid #ddd; margin-top: 16px; }
+    .swatch { width: 100%; height: 120px; border-radius: 8px; border: 1px solid light-dark(#ddd, var(--rule)); margin-top: 16px; }
     .values { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
-    .value-box { background: white; padding: 12px; border-radius: 8px; border-left: 4px solid #2196f3; cursor: pointer; }
-    .value-label { font-size: 11px; color: #465065; font-weight: 600; }
+    .value-box { background: var(--paper); padding: 12px; border-radius: 8px; border-left: 4px solid #2196f3; cursor: pointer; }
+    .value-label { font-size: 11px; color: var(--muted); font-weight: 600; }
     .value-text { font-family: monospace; font-size: 16px; }
     .history { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
-    .history-swatch { width: 36px; height: 36px; border-radius: 6px; border: 1px solid #ddd; cursor: pointer; }
-    .error { background: #ffcdd2; color: #a4161a; padding: 12px; border-radius: 4px; margin-top: 16px; }
-    .hint { font-size: 12px; color: #465065; margin-top: 8px; }
+    .history-swatch { width: 36px; height: 36px; border-radius: 6px; border: 1px solid light-dark(#ddd, var(--rule)); cursor: pointer; }
+    .error { background: light-dark(#ffcdd2, var(--tint-red)); color: var(--red); padding: 12px; border-radius: 4px; margin-top: 16px; }
+    .hint { font-size: 12px; color: var(--muted); margin-top: 8px; }
   </style>
 </head>
 <body class="w3-light-grey">
@@ -53,7 +54,7 @@
     </div>
   </div>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Frequently asked questions</h2>
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>How do I pick a color from my screen?</summary>
@@ -69,7 +70,7 @@
       </details>
     </section>
 
-    <section style="margin-top: 32px; padding-top: 24px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 24px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Related tools</h2>
       <p class="w3-small w3-text-grey">
         <a href="../color-converter/" class="w3-text-blue" style="text-decoration: none;">Color Converter</a> ·

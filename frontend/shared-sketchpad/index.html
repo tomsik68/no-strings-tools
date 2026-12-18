@@ -19,24 +19,25 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Shared Sketchpad", "url": "https://nostrings.tools/shared-sketchpad/", "description": "Draw together in real-time with others. No server, no signup. Room lasts as long as the host tab.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript", "author": {"@type": "Person", "name": "Tomáš Jašek", "url": "https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
     body { margin: 0; padding: 0; }
-    .card-section { background: white; padding: 20px; border-radius: 8px; margin-bottom: 16px; }
-    .card-section h2 { margin-top: 0; color: #0e1525; }
+    .card-section { background: var(--paper); padding: 20px; border-radius: 8px; margin-bottom: 16px; }
+    .card-section h2 { margin-top: 0; color: var(--ink); }
     .status { padding: 12px; border-radius: 4px; margin-top: 12px; font-size: 13px; }
-    .status.connected { background: #c8e6c9; color: #146c2e; }
-    .status.error { background: #ffcdd2; color: #a4161a; }
-    .status.info { background: #bbdefb; color: #0a4bc2; }
-    .field-label { font-size: 13px; font-weight: 600; color: #0e1525; margin-top: 12px; display: block; }
-    input[type=text], input[type=number] { width: 100%; font-size: 14px; border: 1px solid #ddd; border-radius: 4px; padding: 10px; margin: 6px 0 12px 0; box-sizing: border-box; }
+    .status.connected { background: light-dark(#c8e6c9, var(--tint-green)); color: var(--green); }
+    .status.error { background: light-dark(#ffcdd2, var(--tint-red)); color: var(--red); }
+    .status.info { background: light-dark(#bbdefb, var(--tint-blue)); color: var(--blue); }
+    .field-label { font-size: 13px; font-weight: 600; color: var(--ink); margin-top: 12px; display: block; }
+    input[type=text], input[type=number] { width: 100%; font-size: 14px; border: 1px solid light-dark(#ddd, var(--rule)); border-radius: 4px; padding: 10px; margin: 6px 0 12px 0; box-sizing: border-box; }
     .action-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
     .room-header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
-    .room-code { font-family: monospace; font-size: 18px; font-weight: 700; background: #f5f5f5; border: 1px solid #ddd; border-radius: 4px; padding: 4px 10px; }
-    .members { font-size: 13px; color: #465065; margin-bottom: 12px; }
+    .room-code { font-family: monospace; font-size: 18px; font-weight: 700; background: light-dark(#f5f5f5, var(--soft)); border: 1px solid light-dark(#ddd, var(--rule)); border-radius: 4px; padding: 4px 10px; }
+    .members { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
     .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
-    .toolbar label { font-size: 13px; color: #0e1525; }
-    #pad { background: white; cursor: crosshair; touch-action: none; display: block; }
-    .canvas-wrap { overflow: auto; border: 1px solid #ddd; border-radius: 4px; background: #fafafa; }
+    .toolbar label { font-size: 13px; color: var(--ink); }
+    #pad { background: var(--paper); cursor: crosshair; touch-action: none; display: block; }
+    .canvas-wrap { overflow: auto; border: 1px solid light-dark(#ddd, var(--rule)); border-radius: 4px; background: light-dark(#fafafa, var(--soft)); }
     .size-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
     .size-row input[type=number] { width: 90px; margin: 0; }
   </style>
@@ -100,7 +101,7 @@
       </div>
     </div>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Frequently asked questions</h2>
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>How do I draw together online?</summary>
@@ -116,7 +117,7 @@
       </details>
     </section>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Related tools</h2>
       <p class="w3-small w3-text-grey">
         <a href="../live-pad/" class="w3-text-blue" style="text-decoration: none;">Live Pad</a> ·

@@ -19,17 +19,18 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Unit Price", "url": "https://nostrings.tools/unit-price/", "description": "Calculate price per unit to find the best value. Compare products and see real cost per unit.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript", "author": {"@type": "Person", "name": "Tomáš Jašek", "url": "https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
     .item-row { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
     .item-row .w3-input { flex: 1; }
-    .item-label { width: 20px; font-weight: bold; color: #465065; }
+    .item-label { width: 20px; font-weight: bold; color: var(--muted); }
     .result-row {
       display: flex;
       justify-content: space-between;
       padding: 10px 12px;
       border-radius: 8px;
       margin-top: 8px;
-      background: #f5f5f5;
+      background: light-dark(#f5f5f5, var(--soft));
       font-size: 18px;
     }
     .result-row.best { background: #2e7d32; color: white; font-weight: bold; }
@@ -60,7 +61,7 @@
 
     <div id="results" style="margin-top: 16px;"></div>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Frequently asked questions</h2>
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>How do I compare prices by unit?</summary>
@@ -76,7 +77,7 @@
       </details>
     </section>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Related tools</h2>
       <p class="w3-small w3-text-grey">
         <a href="../meeting-cost/" class="w3-text-blue" style="text-decoration: none;">Meeting Cost</a> ·

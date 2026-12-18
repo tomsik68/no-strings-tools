@@ -19,16 +19,17 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Morse Code", "url": "https://nostrings.tools/morse-code/", "description": "Convert text to Morse code or decode Morse back to text. See dots and dashes as you type.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript", "author": {"@type": "Person", "name": "Tomáš Jašek", "url": "https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
-    .tabs { display: flex; gap: 8px; margin-bottom: 16px; border-bottom: 2px solid #ddd; }
-    .tab { padding: 8px 16px; cursor: pointer; border-bottom: 3px solid transparent; font-weight: 600; color: #465065; }
-    .tab.active { border-bottom-color: #2196f3; color: #0a4bc2; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; border-bottom: 2px solid light-dark(#ddd, var(--rule)); }
+    .tab { padding: 8px 16px; cursor: pointer; border-bottom: 3px solid transparent; font-weight: 600; color: var(--muted); }
+    .tab.active { border-bottom-color: #2196f3; color: var(--blue); }
     .tab-content { display: none; }
     .tab-content.active { display: block; }
-    textarea { width: 100%; height: 100px; font-family: monospace; padding: 8px; border: 1px solid #ddd; border-radius: 4px; margin-bottom: 12px; }
-    .output { background: #f5f5f5; padding: 12px; border-radius: 4px; font-family: monospace; min-height: 60px; word-break: break-all; }
+    textarea { width: 100%; height: 100px; font-family: monospace; padding: 8px; border: 1px solid light-dark(#ddd, var(--rule)); border-radius: 4px; margin-bottom: 12px; }
+    .output { background: light-dark(#f5f5f5, var(--soft)); padding: 12px; border-radius: 4px; font-family: monospace; min-height: 60px; word-break: break-all; }
     .morse-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 12px; }
-    .morse-table td { padding: 6px; border: 1px solid #ddd; }
+    .morse-table td { padding: 6px; border: 1px solid light-dark(#ddd, var(--rule)); }
     @media (max-width: 600px) {
       .tabs { flex-wrap: wrap; }
       .tab { padding: 6px 12px; font-size: 13px; }
@@ -60,7 +61,7 @@
       <table class="morse-table" id="morse-table"></table>
     </div>
   </div>
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Frequently asked questions</h2>
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>How do I translate text to Morse code?</summary>
@@ -72,7 +73,7 @@
       </details>
     </section>
 
-    <section style="margin-top: 32px; padding-top: 24px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 24px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Related tools</h2>
       <p class="w3-small w3-text-grey">
         <a href="../phonetic-alphabet/" class="w3-text-blue" style="text-decoration: none;">Phonetic Alphabet</a> ·

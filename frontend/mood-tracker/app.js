@@ -26,7 +26,7 @@ function render() {
   moodBtns.forEach((btn, i) => {
     const active = i + 1 === selected;
     btn.classList.toggle('selected', active);
-    btn.style.borderColor = active ? MOODS[i].color : '#eee';
+    btn.style.borderColor = active ? MOODS[i].color : 'light-dark(#eee, var(--rule))';
     btn.style.background = active ? MOODS[i].color + '22' : '';
   });
 
@@ -41,7 +41,7 @@ function render() {
   });
   history.innerHTML = days.map(date => {
     const m = moods[date];
-    const bg = m ? MOODS[m.mood - 1].color : '#e8e8e8';
+    const bg = m ? MOODS[m.mood - 1].color : 'light-dark(#e8e8e8, var(--soft))';
     const tip = m ? `${date}: ${MOODS[m.mood - 1].label}${m.note ? ' — ' + m.note : ''}` : date;
     const cls = date === today ? ' today' : '';
     return `<div class="mood-dot${cls}" style="background:${bg}" title="${escAttr(tip)}"></div>`;

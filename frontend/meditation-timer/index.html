@@ -19,13 +19,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Meditation Timer", "url": "https://nostrings.tools/meditation-timer/", "description": "Free online meditation timer: pick a duration, sit, and a soft bell ends your session. No ads, no account, works offline.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript", "author": {"@type": "Person", "name": "Tomáš Jašek", "url": "https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
     .timer-display {
       font-size: 64px;
       font-weight: bold;
       text-align: center;
       font-family: monospace;
-      color: #0a4bc2;
+      color: var(--blue);
       margin: 40px 0;
       letter-spacing: 2px;
     }
@@ -49,7 +50,7 @@
     .status {
       text-align: center;
       font-size: 14px;
-      color: #465065;
+      color: var(--muted);
       margin-top: 20px;
     }
     input[type="range"] {
@@ -67,9 +68,9 @@
     <p class="w3-text-grey w3-small">Use this free 🧘 meditation timer directly in your browser. No signup, no ads, no tracking — works offline.</p><div class="preset-buttons" id="presets"></div>
 
     <div>
-      <label for="custom-slider" style="font-size: 12px; color: #465065; display: block; margin-bottom: 8px;">Custom Duration (minutes)</label>
+      <label for="custom-slider" style="font-size: 12px; color: var(--muted); display: block; margin-bottom: 8px;">Custom Duration (minutes)</label>
       <input id="custom-slider" type="range" min="1" max="60" value="5" />
-      <div style="text-align: center; color: #465065; font-size: 13px;" id="slider-value">5 minutes</div>
+      <div style="text-align: center; color: var(--muted); font-size: 13px;" id="slider-value">5 minutes</div>
     </div>
 
     <div class="timer-display" id="timer-display">05:00</div>
@@ -83,7 +84,7 @@
 
     <div class="status" id="status">Ready</div>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Frequently asked questions</h2>
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>How long should I meditate?</summary>
@@ -95,7 +96,7 @@
       </details>
     </section>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Related tools</h2>
       <p class="w3-small w3-text-grey">
         <a href="../fasting-timer/" class="w3-text-blue" style="text-decoration: none;">Fasting Timer</a> ·

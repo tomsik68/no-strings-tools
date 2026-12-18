@@ -19,49 +19,50 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"P2P File Transfer","url":"https://nostrings.tools/p2p-file-transfer/","description": "Send files directly between devices with this free P2P file transfer tool. No server, no account, no size limit — your files move peer-to-peer in your browser.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"Requires JavaScript","author":{"@type":"Person","name":"Tomáš Jašek","url":"https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
     .card { max-width: 520px; margin: 0 auto; }
     .panel { margin-bottom: 12px; }
-    .how-it-works { background: #e1f5fe; border-left: 4px solid #0277bd; border-radius: 0 8px 8px 0; padding: 12px 16px; font-size: 13px; color: #465065; line-height: 1.7; margin-bottom: 22px; }
+    .how-it-works { background: light-dark(#e1f5fe, var(--tint-blue)); border-left: 4px solid #0277bd; border-radius: 0 8px 8px 0; padding: 12px 16px; font-size: 13px; color: var(--muted); line-height: 1.7; margin-bottom: 22px; }
     /* Role buttons */
     .start-btns { display: flex; gap: 12px; flex-wrap: wrap; }
     .start-btns button { flex: 1; min-width: 0; padding: 14px 10px; border-radius: 8px; border: none; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer; }
     @media (max-width: 480px) { .start-btns { flex-direction: column; } }
     /* Code display */
-    .sync-code-display { font-family: monospace; font-size: 42px; font-weight: 700; letter-spacing: 10px; text-align: center; padding: 20px 0 12px; color: #0e1525; }
+    .sync-code-display { font-family: monospace; font-size: 42px; font-weight: 700; letter-spacing: 10px; text-align: center; padding: 20px 0 12px; color: var(--ink); }
     .copy-row { display: flex; justify-content: center; gap: 8px; margin-bottom: 18px; }
     .copy-btn { font-size: 13px; cursor: pointer; }
     /* Join input */
     .join-row { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
-    .join-row input { flex: 1; min-width: 0; padding: 11px 14px; border: 2px solid #ccc; border-radius: 8px; font-size: 20px; font-family: monospace; letter-spacing: 6px; text-transform: uppercase; text-align: center; outline: none; }
+    .join-row input { flex: 1; min-width: 0; padding: 11px 14px; border: 2px solid light-dark(#ccc, var(--rule)); border-radius: 8px; font-size: 20px; font-family: monospace; letter-spacing: 6px; text-transform: uppercase; text-align: center; outline: none; }
     .join-row input:focus { border-color: #0277bd; }
     .join-row button { padding: 11px 20px; border-radius: 8px; border: none; background: #0277bd; color: white; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer; }
     .join-row button:hover { background: #01579b; }
     @media (max-width: 480px) { .join-row input, .join-row button { width: 100%; flex: none; box-sizing: border-box; } }
     /* Status */
     .status { margin-top: 14px; padding: 11px 14px; border-radius: 8px; font-size: 14px; }
-    .status.info    { background: #e1f5fe; color: #0a4bc2; }
-    .status.success { background: #e8f5e9; color: #146c2e; }
-    .status.error   { background: #ffebee; color: #a4161a; }
-    .field-label { font-size: 14px; color: #465065; font-weight: 700; margin-bottom: 6px; display: block; }
+    .status.info    { background: light-dark(#e1f5fe, var(--tint-blue)); color: var(--blue); }
+    .status.success { background: light-dark(#e8f5e9, var(--tint-green)); color: var(--green); }
+    .status.error   { background: light-dark(#ffebee, var(--tint-red)); color: var(--red); }
+    .field-label { font-size: 14px; color: var(--muted); font-weight: 700; margin-bottom: 6px; display: block; }
     /* Drop zone */
-    .drop-zone { border: 2px dashed #ccc; border-radius: 10px; padding: 36px 24px; text-align: center; cursor: pointer; transition: border-color .15s, background .15s; background: #fafafa; }
-    .drop-zone:hover, .drop-zone.drag-over { border-color: #0277bd; background: #e1f5fe; }
+    .drop-zone { border: 2px dashed light-dark(#ccc, var(--rule)); border-radius: 10px; padding: 36px 24px; text-align: center; cursor: pointer; transition: border-color .15s, background .15s; background: light-dark(#fafafa, var(--soft)); }
+    .drop-zone:hover, .drop-zone.drag-over { border-color: #0277bd; background: light-dark(#e1f5fe, var(--tint-blue)); }
     .drop-zone.disabled { opacity: .45; pointer-events: none; }
     .drop-icon { font-size: 40px; margin-bottom: 10px; }
-    .drop-title { font-size: 15px; font-weight: 700; color: #0e1525; margin: 0 0 6px; }
-    .drop-sub   { font-size: 13px; color: #465065; margin: 0 0 16px; }
+    .drop-title { font-size: 15px; font-weight: 700; color: var(--ink); margin: 0 0 6px; }
+    .drop-sub   { font-size: 13px; color: var(--muted); margin: 0 0 16px; }
     .choose-btn { display: inline-block; font-size: 14px; cursor: pointer; }
     /* Transfer log */
     #transfer-log { margin-top: 12px; }
-    .tx-item { background: white; border: 1px solid #e0e0e0; border-radius: 8px; padding: 12px 14px; margin-bottom: 8px; }
+    .tx-item { background: var(--paper); border: 1px solid light-dark(#e0e0e0, var(--rule)); border-radius: 8px; padding: 12px 14px; margin-bottom: 8px; }
     .tx-name { font-size: 14px; font-weight: 600; margin-bottom: 6px; word-break: break-all; }
-    .tx-size { font-weight: 400; color: #465065; }
-    .tx-bar  { height: 5px; background: #e0e0e0; border-radius: 3px; overflow: hidden; margin-bottom: 5px; }
+    .tx-size { font-weight: 400; color: var(--muted); }
+    .tx-bar  { height: 5px; background: light-dark(#e0e0e0, var(--soft)); border-radius: 3px; overflow: hidden; margin-bottom: 5px; }
     .tx-fill { height: 100%; background: #0277bd; border-radius: 3px; width: 0%; transition: width .1s; }
     .tx-fill.done { background: #2e7d32; }
-    .tx-sub  { font-size: 12px; color: #465065; }
-    .tx-link { color: #0a4bc2; text-decoration: none; font-size: 13px; font-weight: 700; }
+    .tx-sub  { font-size: 12px; color: var(--muted); }
+    .tx-link { color: var(--blue); text-decoration: none; font-size: 13px; font-weight: 700; }
     .tx-link:hover { text-decoration: underline; }
     /* Disconnect */
     #new-session-btn { margin-top: 14px; width: 100%; font-size: 14px; cursor: pointer; }
@@ -123,7 +124,7 @@
       <button class="nst-btn" id="new-session-btn">↺ New session</button>
     </div>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Frequently asked questions</h2>
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>How do I send a large file without uploading it?</summary>
@@ -139,7 +140,7 @@
       </details>
     </section>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Related tools</h2>
       <p class="w3-small w3-text-grey">
         <a href="../shared-sketchpad/" class="w3-text-blue" style="text-decoration: none;">Shared Sketchpad</a> ·

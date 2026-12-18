@@ -19,29 +19,30 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Period Tracker","url":"https://nostrings.tools/period-tracker/","description":"Track your cycle privately. Log period start dates, predict your next period. Data stays on your device.","applicationCategory":"HealthApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"Requires JavaScript","author":{"@type":"Person","name":"Tomáš Jašek","url":"https://jasku.xyz"}}</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" />
   <link rel="stylesheet" href="../shared/theme.css" />
+  <script src="../shared/theme.js"></script>
   <style>
     .card { max-width: 460px; margin: 0 auto; }
-    .status-card { background: #fce4ec; border-radius: 10px; padding: 18px 20px; margin-bottom: 16px; text-align: center; }
-    .status-main { font-size: 20px; font-weight: 700; color: #880e4f; }
-    .status-sub { font-size: 13px; color: #ad1457; margin-top: 4px; }
-    .status-card.late { background: #fde8e8; }
-    .status-card.late .status-main { color: #a4161a; }
-    .status-card.late .status-sub { color: #a4161a; }
+    .status-card { background: light-dark(#fce4ec, var(--tint-red)); border-radius: 10px; padding: 18px 20px; margin-bottom: 16px; text-align: center; }
+    .status-main { font-size: 20px; font-weight: 700; color: light-dark(#880e4f, var(--red)); }
+    .status-sub { font-size: 13px; color: light-dark(#ad1457, var(--red)); margin-top: 4px; }
+    .status-card.late { background: light-dark(#fde8e8, var(--tint-red)); }
+    .status-card.late .status-main { color: var(--red); }
+    .status-card.late .status-sub { color: var(--red); }
     .stats-row { display: flex; gap: 10px; margin-bottom: 16px; }
-    .stat { background: white; border-radius: 8px; padding: 12px 14px; flex: 1; text-align: center; border: 1px solid #eee; }
-    .stat-val { font-size: 18px; font-weight: 700; color: #0e1525; }
-    .stat-lbl { font-size: 14px; color: #465065; margin-top: 2px; }
-    .period-row { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: white; border-radius: 8px; margin-bottom: 6px; border: 1px solid #eee; }
-    .period-date { flex: 1; font-size: 14px; font-weight: 600; color: #0e1525; }
-    .period-cycle { font-size: 12px; color: #465065; }
+    .stat { background: var(--paper); border-radius: 8px; padding: 12px 14px; flex: 1; text-align: center; border: 1px solid light-dark(#eee, var(--rule)); }
+    .stat-val { font-size: 18px; font-weight: 700; color: var(--ink); }
+    .stat-lbl { font-size: 14px; color: var(--muted); margin-top: 2px; }
+    .period-row { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: var(--paper); border-radius: 8px; margin-bottom: 6px; border: 1px solid light-dark(#eee, var(--rule)); }
+    .period-date { flex: 1; font-size: 14px; font-weight: 600; color: var(--ink); }
+    .period-cycle { font-size: 12px; color: var(--muted); }
     .del-btn { cursor: pointer; }
     .log-form { margin-top: 16px; display: flex; flex-direction: column; gap: 8px; }
     .field { display: flex; flex-direction: column; gap: 4px; }
-    .field label { font-size: 14px; color: #465065; font-weight: 700; }
-    .field input { padding: 9px 11px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; font-family: inherit; }
+    .field label { font-size: 14px; color: var(--muted); font-weight: 700; }
+    .field input { padding: 9px 11px; border: 1px solid light-dark(#ccc, var(--rule)); border-radius: 6px; font-size: 14px; font-family: inherit; }
     .field input:focus { outline: none; border-color: #e91e63; }
     .log-row { display: flex; gap: 8px; }
-    .empty { text-align: center; color: #465065; padding: 24px 0; font-size: 14px; }
+    .empty { text-align: center; color: var(--muted); padding: 24px 0; font-size: 14px; }
   </style>
 </head>
 <body class="w3-light-grey">
@@ -53,7 +54,7 @@
     <div id="status-card"></div>
     <div id="stats-row"></div>
 
-    <div style="font-size:12px;color:#465065;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px;">History</div>
+    <div style="font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px;">History</div>
     <div id="period-list"></div>
 
     <div class="log-form">
@@ -67,7 +68,7 @@
       </div>
     </div>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Frequently asked questions</h2>
       <details class="w3-small w3-text-grey" style="margin-bottom: 8px;">
         <summary>How is my next period predicted?</summary>
@@ -83,7 +84,7 @@
       </details>
     </section>
 
-    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd;">
+    <section style="margin-top: 32px; padding-top: 16px; border-top: 1px solid light-dark(#ddd, var(--rule));">
       <h2 class="w3-medium">Related tools</h2>
       <p class="w3-small w3-text-grey">
         <a href="../headache-log/" class="w3-text-blue" style="text-decoration: none;">Headache Log</a> ·

@@ -73,6 +73,7 @@ no-strings-tools/
 │   ├── index.html                   # Dashboard with search
 │   ├── shared/                      # Code and styles every app may load (see "Shared Layer")
 │   │   ├── theme.css                # Site theme on top of W3.CSS
+│   │   ├── theme.js                 # Day/night button
 │   │   ├── core.js                  # window.nst helpers
 │   │   ├── p2p.js                   # window.p2p, PeerJS session setup
 │   │   ├── test.html                # Tests for all of the above; open in a browser
@@ -119,7 +120,7 @@ Provides:
 1. Create a folder in `frontend/`: `mkdir frontend/new-app`
 2. Write `index.html` with semantic HTML + W3.CSS classes
 3. Add `app.js` if you need interactivity, loaded after `<script src="../shared/core.js"></script>` (see "Shared Layer")
-4. Link W3.CSS via CDN, then `<link rel="stylesheet" href="../shared/theme.css" />`; add a small `<style>` block only if W3 isn't enough
+4. Link W3.CSS via CDN, then `<link rel="stylesheet" href="../shared/theme.css" />` and `<script src="../shared/theme.js"></script>` (adds the day/night button); add a small `<style>` block only if W3 isn't enough
 5. Test offline (open as `file:///` or use local server)
 6. Add an entry to `frontend/apps.json`, then run `python3 scripts/generate.py` to regenerate `frontend/index.html` and the sitemap
 7. Push to `main` — GitHub Actions deploys `frontend/` to GitHub Pages automatically
@@ -132,13 +133,15 @@ Before writing a helper in an app, check whether `nst` or `p2p` already has it.
 | File | Global | Use it for |
 |---|---|---|
 | `theme.css` | — | All styling beyond W3.CSS. Change the look here, not per app. |
+| `theme.js` | — | The day/night button, next to the Back link. Every page loads it in `<head>`; apps add no markup for it. |
 | `core.js` | `nst` | `esc` (HTML escaping, attributes too), `id`, dates (`today`, `isoDate`, `parseDate`, `fmtDate`, `daysBetween`, `addDays`, `addMonths`), `fmtSize`, `store`, `copy`, `download`, `status` |
 | `p2p.js` | `p2p` | Peer-to-peer apps: `host`, `join`, `code`, `normalize`, `linkCode`, `inviteUrl`, `message` |
 
-Load order in `index.html`: W3.CSS → `theme.css`; then CDN libraries (PeerJS) → `core.js` → `p2p.js` → `app.js`.
+Load order in `index.html`: W3.CSS → `theme.css` → `theme.js` (in `<head>`, so there is no flash of the wrong theme); then CDN libraries (PeerJS) → `core.js` → `p2p.js` → `app.js`.
 
 Rules that prevent the bugs we found when the apps were unified:
 - **Dates:** `YYYY-MM-DD` strings in local time only — use `nst.today()` / `nst.isoDate(d)`. Never `toISOString().slice(0, 10)`: that is the UTC date and is a day off east of UTC.
+- **Colours:** use the tokens in `theme.css` (`var(--ink)`, `--muted`, `--paper`, `--rule`, `--soft`, `--tint-*`…), never a bare hex for text, surfaces or borders: the night theme follows the device setting (`prefers-color-scheme`) or the day/night button, and only tokens adapt. For a one-off day colour write `light-dark(#ddd, var(--rule))`. White text goes on `--blue-fill`, not `--blue`. Surfaces that must stay white (QR codes, printed documents) set `color-scheme: light` or a fixed `#fff`. Canvas and SVG attributes can't read tokens; use `style`.
 - **HTML:** every user value in a template goes through `nst.esc()`, including attribute values. Escaping via `div.textContent → innerHTML` does not escape quotes.
 - **Saved data:** `const s = nst.store(key, fallback)`; `s.get()` returns the fallback for missing, corrupt or wrong-shaped data instead of crashing the app on load. `s.set(v)` returns `false` when storage is full — check it if the app must react (it never throws). Plain-string values written by older versions (names, settings) stay on `localStorage` directly; `store` reads JSON only.
 - **Clipboard:** `if (!(await nst.copy(text))) return;` — only show "Copied" when it returns `true`. On failure `nst.copy` shows its own error, so apps don't need one.
@@ -182,7 +185,7 @@ Each app should have **opinionated, strong defaults:**
 - **Enter key** submits the form or performs the action
 - **Keyboard-friendly** — all interactive elements accessible via Tab; Enter/Space to activate buttons
 - **Immediate feedback** (results appear as you type, or after one click)
-- **No settings/options.** Bake in the right defaults instead.
+- **No settings/options.** Bake in the right defaults instead. (The shared day/night button is the one exception.)
 - **Clear outcome.** When the user acts, something visible happens.
 - **Mobile-first responsive** — test on phone first, then desktop. Works fluidly at any width.
 - **Accessible by default** — ARIA labels on icon buttons, sufficient color contrast (WCAG AA minimum), works with keyboard alone
