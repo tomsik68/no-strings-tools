@@ -89,6 +89,7 @@
     </footer>
   </div>
 
+  <script src="shared/core.js"></script>
   <script>
     // Links point at clean "./app/" URLs (one URL per page for search engines);
     // file:/// can't resolve directories, so append index.html when opened locally.
@@ -190,10 +191,10 @@
     }
 
     const FAVS_KEY = "nostrings-favs";
-    let favs = new Set(JSON.parse(localStorage.getItem(FAVS_KEY) || "[]").map(h => h.replace(/index\.html$/, "")));
+    let favs = new Set(nst.store(FAVS_KEY, []).get().filter(h => typeof h === "string").map(h => h.replace(/index\.html$/, "")));
 
     function saveFavs() {
-      localStorage.setItem(FAVS_KEY, JSON.stringify([...favs]));
+      nst.store(FAVS_KEY).set([...favs]);
     }
 
     function renderFavSection() {
