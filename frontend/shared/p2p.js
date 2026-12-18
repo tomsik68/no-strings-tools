@@ -58,9 +58,11 @@
 
   // Wrap a PeerJS Peer so apps can hold one object across retries and call destroy().
   function session() {
-    let peer = null, done = false;
+    let peer = null, id = null, done = false;
     return {
-      set(p) { peer = p; },
+      set(p) { peer = p; id = null; },
+      // This device's PeerJS id, once ready. Kept after a server drop, when PeerJS clears its own.
+      get id() { return (id ??= peer?.id ?? null); },
       get peer() { return peer; },
       get destroyed() { return done; },
       destroy() { done = true; try { peer?.destroy(); } catch { /* already gone */ } },
@@ -83,7 +85,7 @@
       onCode?.(c);
       const peer = new Peer(prefix + c, { config: ICE_CONFIG });
       s.set(peer);
-      peer.on("open", () => { live = true; onReady?.(c); });
+      peer.on("open", () => { live = true; void s.id; onReady?.(c); });
       peer.on("connection", (conn) => onConnection?.(conn));
       peer.on("error", (err) => {
         if (s.destroyed) return;
@@ -112,6 +114,7 @@
     s.set(peer);
     let live = false;
     peer.on("open", () => {
+      void s.id; // remember it
       const conn = peer.connect(prefix + c, { reliable: true });
       conn.on("open", () => { live = true; });
       onConnect?.(conn);

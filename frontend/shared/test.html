@@ -123,7 +123,7 @@
     // --- p2p.js, against a fake PeerJS ---
     class FakeConn { constructor() { this.h = {}; } on(e, f) { this.h[e] = f; } emit(e, x) { this.h[e]?.(x); } }
     class FakePeer {
-      constructor(id) { this.id = id; this.h = {}; this.destroyed = false; FakePeer.all.push(this); }
+      constructor(id) { this.id = typeof id === "string" ? id : null; this.h = {}; this.destroyed = false; FakePeer.all.push(this); }
       on(e, f) { this.h[e] = f; }
       emit(e, x) { this.h[e]?.(x); }
       connect(id) { this.conn = new FakeConn(); this.connId = id; return this.conn; }
@@ -187,6 +187,14 @@
       p2p.join("T-", "ABC234", { onError: (m) => (error = m) });
       FakePeer.all[0].emit("open"); FakePeer.all[0].conn.emit("open"); FakePeer.all[0].emit("error", err("disconnected"));
       eq([FakePeer.all[0].destroyed, error], [false, null]);
+    });
+    test("session.id is the PeerJS id and survives a server drop", () => {
+      FakePeer.all = [];
+      const s = p2p.join("T-", "ABC234", {});
+      eq(s.id, null);
+      FakePeer.all[0].id = "guest-1"; FakePeer.all[0].emit("open");
+      FakePeer.all[0].id = null;
+      eq(s.id, "guest-1");
     });
     test("no callbacks after destroy", () => {
       FakePeer.all = []; let error = null;
